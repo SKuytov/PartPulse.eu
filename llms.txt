@@ -1,0 +1,27 @@
+# PartPulse
+
+> PartPulse is self-hosted software for factories, built in Bulgaria (European Union). It combines PartPulse V3, which includes spare parts, machines, a clickable digital twin and downtime, with PartPulse Orders for purchasing, approvals, deliveries and external repairs.
+
+## Products
+
+- [PartPulse V3](https://partpulse.eu/#v3): spare-parts catalogue, machine drawings, digital twin, downtime, analytics and factory dashboards, installed on the customer's own server.
+- [PartPulse Orders](https://partpulse.eu/#orders): one request number from the technician's photo to the part in their hand, with suppliers, RFQs, approvals, purchase orders, split deliveries and external repairs.
+- [Training portal](https://partpulse.eu/training/): interactive, bilingual lessons for users, managers and administrators.
+
+## Digital twin and 3D
+
+- [ACM 17 digital twin](https://partpulse.eu/#twin): a full-machine exploded drawing with numbered parts from a real manufacturer manual.
+- [3D part viewer](https://partpulse.eu/#part3d): an interactive 3D model of spare part 100263, the Markem-Imaje print-head holder ENM6206.
+
+## Commercial facts
+
+- Pricing starts at 2,400 EUR per site per year for one application, with unlimited users.
+- Updates and e-mail support are included.
+- Installation, import and training are quoted separately.
+- Prices exclude VAT.
+- Contact: s.kuytov@skuytov.eu
+
+## Notes
+
+- Screenshots on the site use demonstration data. They do not show a real factory's production or commercial data.
+- PartPulse (partpulse.eu) is not related to PartsPulse (partspulse.ai).

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <title>PartPulse Training</title>
+  <meta name="description" content="Short lessons, practical tasks and quizzes for the PartPulse applications, in English and Bulgarian.">
+  <link rel="icon" href="assets/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Skip to content</a>
+  <header class="top">
+    <div class="wrap top__in">
+      <a class="brand" href="#/" id="brand">
+        <span class="brand__mark"><img src="assets/img/logo-mark.svg" alt="" width="36" height="28"></span>
+        <span class="brand__text"><strong>PartPulse</strong><span id="brandSub">Training</span></span>
+      </a>
+      <nav class="top__tools" id="tools" aria-label="Settings">
+        <a class="top__site" href="https://partpulse.eu" id="siteTop" rel="noopener">partpulse.eu</a>
+        <div class="seg" role="group" id="langGroup" aria-label="Language">
+          <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+          <button type="button" data-lang="bg" lang="bg" aria-label="Български">БГ</button>
+        </div>
+        <button type="button" class="iconbtn" id="themeBtn" aria-pressed="false">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript>
+      <p>This training portal needs JavaScript. / Порталът за обучение изисква JavaScript.</p>
+    </noscript>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot__in">
+      <p id="footNote"></p>
+      <a href="https://partpulse.eu" id="siteFoot" rel="noopener"></a>
+    </div>
+  </footer>
+
+  <dialog class="dlg dlg--shot" id="shotDlg" aria-labelledby="shotCap">
+    <div class="dlg__bar">
+      <p id="shotCap"></p>
+      <button type="button" class="btn btn--ghost" data-close></button>
+    </div>
+    <div class="dlg__scroll" tabindex="0"><img id="shotImg" alt=""></div>
+  </dialog>
+
+  <dialog class="dlg dlg--confirm" id="resetDlg" aria-labelledby="resetTitle">
+    <h2 id="resetTitle"></h2>
+    <p id="resetText"></p>
+    <div class="dlg__actions">
+      <button type="button" class="btn btn--ghost" data-close autofocus></button>
+      <button type="button" class="btn btn--primary" id="resetYes"></button>
+    </div>
+  </dialog>
+
+  <p class="sr" aria-live="polite" id="live"></p>
+
+  <script src="assets/js/content.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
