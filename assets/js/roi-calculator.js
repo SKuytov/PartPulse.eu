@@ -27,7 +27,7 @@
     var outPurchasingSavings = root.querySelector("#roi-purchasing-savings");
     var outPayback = root.querySelector("#roi-payback-weeks");
 
-    var SUITE_COST = 3900; // Factory Suite (V3 + Orders) EUR/site/year
+    var SUITE_COST = 5900; // Factory Suite (V3 + Orders) EUR/site/year, unlimited users
 
     function update() {
       var hrs = Number(downtimeHours.value) || 0;
