@@ -1,24 +1,26 @@
 # PartPulse
 
-> PartPulse is self-hosted software for factories, built in Bulgaria (European Union). It combines PartPulse V3, which includes spare parts, machines, a clickable digital twin and downtime, with PartPulse Orders for purchasing, approvals, deliveries and external repairs.
+> PartPulse — Zero-Blindspot Factory Control. Self-hosted software for factories, built in Bulgaria (European Union). It combines PartPulse V3 (spare parts, machines, clickable digital twin, 3D part viewer, and downtime) with PartPulse Orders (purchasing, RFQs, approvals, split deliveries, and external repairs).
 
 ## Products
 
-- [PartPulse V3](https://partpulse.eu/#v3): spare-parts catalogue, machine drawings, digital twin, downtime, analytics and factory dashboards, installed on the customer's own server.
-- [PartPulse Orders](https://partpulse.eu/#orders): one request number from the technician's photo to the part in their hand, with suppliers, RFQs, approvals, purchase orders, split deliveries and external repairs.
-- [Training portal](https://partpulse.eu/training/): interactive, bilingual lessons for users, managers and administrators.
+- [PartPulse V3](https://partpulse.eu/#v3): spare-parts catalogue, machine drawings, clickable digital twin, 3D part viewer, downtime, analytics, and workshop wallboards, installed on the customer's own server.
+- [PartPulse Orders](https://partpulse.eu/#orders): one request number from the technician's photo to the part in their hand, with suppliers, RFQs, approvals, purchase orders, split deliveries, and external repairs.
+- [Training portal](https://partpulse.eu/training/): interactive, bilingual (EN/BG) lessons for users, managers, and administrators.
 
 ## Digital twin and 3D
 
-- [ACM 17 digital twin](https://partpulse.eu/#twin): a full-machine exploded drawing with numbered parts from a real manufacturer manual.
+- [ACM 17 digital twin](https://partpulse.eu/#twin): a full-machine exploded drawing with 29 numbered positions and 36 part references from a real manufacturer manual.
 - [3D part viewer](https://partpulse.eu/#part3d): an interactive 3D model of spare part 100263, the Markem-Imaje print-head holder ENM6206.
 
-## Commercial facts
+## Commercial facts (2026 Enterprise Pricing)
 
-- Pricing starts at 2,400 EUR per site per year for one application, with unlimited users.
-- Updates and e-mail support are included.
-- Installation, import and training are quoted separately.
-- Prices exclude VAT.
+- PartPulse V3: 3,900 EUR per site per year (unlimited users).
+- PartPulse Orders: 3,200 EUR per site per year (unlimited users).
+- Factory Suite (V3 + Orders Bundle): 5,900 EUR per site per year (unlimited users, saves 1,200 EUR/year).
+- Turnkey Onboarding Pack: 2,000 EUR one-time (server install, initial CSV catalogue import, 1-day training).
+- Updates and e-mail support are included. Prices exclude VAT.
+- Founding Partner Program: 25% locked-in discount for the first 5-10 pilot factories.
 - Contact: s.kuytov@skuytov.eu
 
 ## Notes
