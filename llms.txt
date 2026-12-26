@@ -13,6 +13,10 @@
 - [ACM 17 digital twin](https://partpulse.eu/#twin): a full-machine exploded drawing with 29 numbered positions and 36 part references from a real manufacturer manual.
 - [3D part viewer](https://partpulse.eu/#part3d): an interactive 3D model of spare part 100263, the Markem-Imaje print-head holder ENM6206.
 
+## Integrations
+
+- SAP and other ERP systems: ready-made SAP and ERP connectors are in development. Today an API key can be issued for read-only JSON access to the V3 and Orders data, so your ERP can sync what it needs. Lists and reports also export to CSV.
+
 ## Commercial facts (2026 Enterprise Pricing)
 
 - PartPulse V3: 3,900 EUR per site per year (unlimited users).
