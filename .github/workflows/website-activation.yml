@@ -1,0 +1,117 @@
+name: Integrate and audit PartPulse website
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/website-activation.yml]
+permissions:
+  contents: write
+jobs:
+  activate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install beautifulsoup4==4.12.3
+      - name: Integrate pages and verify source
+        shell: bash
+        run: |
+          git switch -c website-activation
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+          report = ['# PartPulse activation audit', '', '## Scope', 'Source inspection and automated markup checks, not browser rendering or a security audit.', 'The public homepage previously served older content than main. No server deployment is configured by this change.', 'Original logo, twin, 3D viewer, contact and existing video are preserved.', 'Generated video/PDF are not uploaded or linked.', 'The earlier makeover-v2 CSS/JS are superseded by activation.css/activation.js for the new sections.', '', '## Automated checks']
+          for lang, file in [('en','index.html'), ('bg','bg/index.html')]:
+              p = Path(file)
+              soup = BeautifulSoup(p.read_text(), 'html.parser')
+              original_ids = {x.get('id') for x in soup.select('[id]')}
+              original_videos = [str(x) for x in soup.find_all('video')]
+              logo = soup.select_one('.brand img')['src']
+              bg = lang == 'bg'
+              prefix = '../' if bg else './'
+              hero = soup.select_one('.hero-copy')
+              assert hero and soup.select_one('#pricing') and soup.select_one('#contact'), 'Required integration anchors missing'
+              hero.select_one('.eyebrow').string = 'Контрол над фабриката без слепи петна' if bg else 'Zero-Blindspot Factory Control'
+              h = hero.select_one('h1')
+              h.clear()
+              h.append('Спрете да губите часове в търсене на части и проследяване на поръчки.' if bg else 'Stop losing hours searching for spare parts and chasing orders.')
+              hero.select_one('.lede').string = 'Всяка част. Всяка минута. На вашия сървър. Софтуер за поддръжка, дигитален близнак, престои и снабдяване с неограничени потребители.' if bg else 'Every part. Every minute. On your own server. Self-hosted maintenance, digital twin, downtime and purchasing software with unlimited users.'
+              primary = hero.select_one('a.btn-primary')
+              primary.clear()
+              primary.append('Запазете 20-минутна демонстрация' if bg else 'Book a 20-minute walkthrough')
+              secondary = hero.select_one('a.text-link')
+              if secondary:
+                  secondary['href'] = '#twin'
+                  secondary.string = 'Изпробвайте дигиталния близнак' if bg else 'Try the interactive digital twin'
+              title = 'PartPulse: поддръжка и снабдяване на собствен сървър' if bg else 'PartPulse | Self-Hosted Maintenance & Purchasing Software'
+              soup.title.string = title
+              desc = str(hero.select_one('.lede').get_text())
+              soup.select_one('meta[name="description"]')['content'] = desc
+              for selector in ['meta[property="og:title"]','meta[name="twitter:title"]']:
+                  node = soup.select_one(selector)
+                  if node: node['content'] = 'PartPulse — Zero-Blindspot Factory Control'
+              for selector in ['meta[property="og:description"]','meta[name="twitter:description"]']:
+                  node = soup.select_one(selector)
+                  if node: node['content'] = desc
+              for node in soup.select('meta[property="og:image:alt"]'):
+                  node['content'] = 'PartPulse'
+              roles = [('За ръководители','Табло за цеха и разходи по машини без такси на потребител.'),('За поддръжката','Открийте частта върху чертежа. Прегледайте 3D модела и историята на престоя.'),('За снабдяване и финанси','Заявки, оферти, одобрения и разделени доставки с проследима история.')] if bg else [('For plant directors','Workshop visibility and cost per machine without per-seat fees.'),('For maintenance','Find the part on the drawing. Inspect its 3D model and review downtime records.'),('For purchasing and finance','Requests, RFQs, approvals and split deliveries with a traceable history.')]
+              role_html = '<section class="section pp-activation" id="decision-makers"><div class="wrap"><h2>'+('Контрол за целия екип.' if bg else 'Control for every team.')+'</h2><div class="pp-grid">'+''.join('<article class="pp-card"><h3>'+a+'</h3><p>'+b+'</p></article>' for a,b in roles)+'</div></div></section>'
+              soup.select_one('.hero').insert_after(BeautifulSoup(role_html,'html.parser'))
+              annual = ' / завод / год.' if bg else ' / site / year'
+              cards = [('PartPulse V3','3,900','Резервни части, дигитален близнак, 3D преглед и престои.' if bg else 'Spare parts, digital twin, 3D viewer and downtime.'),('Factory Suite','5,900','V3 + Orders. Спестявате 1 200 EUR годишно.' if bg else 'V3 + Orders. Save EUR 1,200 per year.'),('PartPulse Orders','3,200','Заявки, оферти, одобрения, доставки и външни ремонти.' if bg else 'Requests, RFQs, approvals, deliveries and external repairs.')]
+              pricing = '<section class="section pp-activation" id="pricing"><div class="wrap"><span class="eyebrow">'+('Прозрачно лицензиране' if bg else 'Transparent licensing')+'</span><h2>'+('Един лиценз на завод. Неограничени потребители.' if bg else 'One flat site license. Unlimited users.')+'</h2><div class="pp-grid">'
+              for i,(name,price,copy) in enumerate(cards):
+                  pricing += '<article class="pp-card '+('pp-featured' if i==1 else '')+'"><h3>'+name+'</h3><p class="pp-price">EUR '+price+'<small>'+annual+'</small></p><p>'+copy+'</p><a class="btn btn-primary" href="#contact">'+('Заявете демонстрация' if bg else 'Request a demo')+'</a></article>'
+              pricing += '</div><p>'+('Включени обновявания и имейл поддръжка. Цените са без ДДС. Пакет внедряване: 2 000 EUR еднократно за инсталация, първоначален CSV импорт и един ден обучение. Попитайте за 25% пилотна отстъпка.' if bg else 'Updates and email support included. Prices exclude VAT. Onboarding: EUR 2,000 once for installation, initial CSV import and one day of training. Ask about the 25% Founding Partner pilot rate.')+'</p></div></section>'
+              soup.select_one('#pricing').replace_with(BeautifulSoup(pricing,'html.parser'))
+              labels = ['Престой (часа/месец)','Разход за час (EUR)','Годишни разходи за части (EUR)','Допускане: намаление на престоя (%)','Допускане: намаление на разходите за части (%)','Внедряване (EUR)'] if bg else ['Downtime (hours/month)','Cost per hour (EUR)','Annual spare-parts spend (EUR)','Assumed downtime reduction (%)','Assumed parts-spend reduction (%)','Onboarding cost (EUR)']
+              defaults = [20,1200,150000,10,5,2000]
+              names = ['hours','cost','spend','down','parts','setup']
+              inputs = ''.join('<label for="pp-'+n+'">'+label+'<input id="pp-'+n+'" name="'+n+'" type="number" min="0" '+('max="100" ' if n in ['down','parts'] else '')+'step="any" value="'+str(v)+'" required></label>' for n,label,v in zip(names,labels,defaults))
+              roi = '<section class="section pp-activation" id="roi"><div class="wrap"><h2>'+('Оценете потенциалния ефект.' if bg else 'Build your own business case.')+'</h2><p>'+('Илюстративен сценарий, не гаранция. Променете допусканията според вашите данни. Избягвайте двойно отчитане на икономиите. Не са включени разходите за вашия сървър и вътрешен труд.' if bg else 'Illustrative scenario, not a guarantee. Change assumptions to match your data and avoid double counting savings. Server costs and internal implementation time are excluded.')+'</p><form data-pp-roi data-lang="'+lang+'" class="pp-inputs">'+inputs+'</form><output data-pp-result aria-live="polite"></output><noscript>'+('Активирайте JavaScript за изчисленията.' if bg else 'Enable JavaScript to calculate this scenario.')+'</noscript></div></section>'
+              soup.select_one('#pricing').insert_before(BeautifulSoup(roi,'html.parser'))
+              for block in soup.find_all('script',type='application/ld+json'):
+                  data = json.loads(block.string)
+                  for node in data.get('@graph',[data]):
+                      if node.get('@type') == 'SoftwareApplication':
+                          price = '3200' if 'orders' in node.get('@id','').lower() else '3900'
+                          node['offers'] = {'@type':'Offer','price':price,'priceCurrency':'EUR','description':'Annual per-site licence; unlimited users; VAT excluded.'}
+                      if node.get('@type') == 'WebPage':
+                          node['name'] = title
+                          node['description'] = desc
+                  block.string = json.dumps(data,ensure_ascii=False,separators=(',',':'))
+              for old in soup.select('link[href*="makeover-v2.css"],script[src*="roi-calculator.js"]'): old.decompose()
+              link = soup.new_tag('link', rel='stylesheet', href=prefix+'assets/css/activation.css?v=20261226')
+              soup.head.append(link)
+              script = soup.new_tag('script',src=prefix+'assets/js/activation.js?v=20261226',defer='')
+              soup.body.append(script)
+              for video in soup.find_all('video'): video['preload'] = 'none'
+              # Check local assets and duplicate IDs before saving.
+              ids = [x['id'] for x in soup.select('[id]')]
+              assert len(ids)==len(set(ids)), 'Duplicate IDs in '+file
+              assert soup.select_one('.brand img')['src']==logo
+              assert len(soup.find_all('video'))==len(original_videos)
+              for node in soup.select('img[src],script[src],link[rel="stylesheet"][href]'):
+                  url = node.get('src',node.get('href','')).split('?')[0]
+                  if url and not re.match(r'^(https?:|data:|//)',url) and 'activation.' not in url:
+                      target = Path(url.lstrip('/')) if url.startswith('/') else p.parent / url
+                      assert target.exists(), 'Missing asset: '+str(target)
+              text = str(soup)
+              assert 'EUR 5,900' in text and 'data-pp-roi' in text and 'activation.css' in text
+              assert 'API' in soup.get_text() and 'SAP' in soup.get_text()
+              stale = sorted(set(re.findall(r'.{0,55}(?:2,400|2 400|2400|2\.400).{0,90}',soup.get_text(' ',strip=True))))
+              report += ['', '### '+file, '- Hero, role cards, pricing, editable ROI scenario, metadata and application offers integrated.', '- Original logo retained; local asset references and duplicate IDs checked.', '- SAP/API messaging retained.', '- Remaining legacy-price matches: '+str(stale)]
+              p.write_text(text,encoding='utf-8')
+          Path('assets/css/activation.css').write_text('''/* Use existing PartPulse brand tokens and original logo. */
+          .hero h1{max-width:20ch;font-size:clamp(2.4rem,4.4vw,4.5rem);line-height:1.04}.pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px 0}.pp-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.pp-card h3{margin-bottom:16px}.pp-card p{color:var(--muted);margin:16px 0}.pp-featured{border-top:3px solid var(--orange)}.pp-card .pp-price{font-size:2rem;color:var(--heading);font-weight:650}.pp-price small{display:block;font-size:.8rem;font-weight:400}.pp-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:26px 0}.pp-inputs label{font-size:.9rem;color:var(--muted)}.pp-inputs input{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid var(--line-strong);border-radius:3px;background:var(--surface);color:var(--ink)}[data-pp-result]{display:block;padding:24px;border-left:3px solid var(--orange);background:var(--bg-soft);white-space:pre-line;font-variant-numeric:tabular-nums}@media(max-width:850px){.pp-grid,.pp-inputs{grid-template-columns:1fr}.hero h1{max-width:100%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hotspot{animation:none!important}}
+          ''',encoding='utf-8')
+          Path('assets/js/activation.js').write_text('''(()=>{"use strict";const f=document.querySelector('[data-pp-roi]'),o=document.querySelector('[data-pp-result]');if(!f||!o)return;const bg=f.dataset.lang==='bg',money=n=>new Intl.NumberFormat(bg?'bg-BG':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);function update(){if(!f.checkValidity()){o.textContent=bg?'Проверете въведените стойности.':'Check the input values.';return;}const v=Object.fromEntries(new FormData(f)),savings=+v.hours*12*(+v.cost)*(+v.down)/100+(+v.spend)*(+v.parts)/100,first=5900+(+v.setup),net=savings-first,weeks=savings>0?Math.ceil(first/savings*52):null;o.textContent=(bg?'Илюстративни годишни икономии: ':'Illustrative annual savings: ')+money(savings)+'\\n'+(bg?'Лиценз и внедряване за първата година: ':'First-year licence and onboarding: ')+money(first)+'\\n'+(bg?'Нетен ефект за първата година: ':'First-year net benefit: ')+money(net)+'\\n'+(weeks===null?(bg?'Няма възвръщаемост при тези допускания.':'No payback under these assumptions.'):(bg?'Илюстративна възвръщаемост: ':'Illustrative payback: ')+weeks+(bg?' седмици':' weeks'));}f.addEventListener('input',update);f.addEventListener('submit',e=>e.preventDefault());update();})();''',encoding='utf-8')
+          report += ['', '## Release limitations', '- Run desktop/mobile browser and keyboard tests before deployment.', '- No accessibility certification, performance benchmark or full product capability audit is claimed.', '- Existing twin and 3D interactions must be manually tested.', '- Inspect remaining legacy price matches above before merging.', '- Deploy the repository root to the actual website document root; an old /NEW/ directory is not automatically updated.', '- No hosting credentials or production deployment are used by this workflow.']
+          Path('ACTIVATION-AUDIT.md').write_text('\n'.join(report),encoding='utf-8')
+          PY
+          node --check assets/js/activation.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html bg/index.html assets/css/activation.css assets/js/activation.js ACTIVATION-AUDIT.md
+          git commit -m "Integrate EN/BG messaging pricing roles and ROI; record source audit"
+          git push origin website-activation
