@@ -1,0 +1,70 @@
+name: One-off SAP/ERP FAQ update
+
+on:
+  push:
+    branches: [makeover-v2]
+    paths:
+      - .github/workflows/sap-erp-faq-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace the SAP answer in both pages
+        run: |
+          python3 - <<'PY'
+          import html, json, re, sys
+
+          NEW = {
+              "index.html": "Ready-made SAP and ERP connectors are in development. Today an API key can be issued for read-only JSON access to the V3 and Orders data, so your ERP can sync what it needs. Lists and reports also export to CSV.",
+              "bg/index.html": "Готови конектори за SAP и други ERP системи са в процес на разработка. Още сега може да се издаде API ключ за достъп само за четене в JSON формат до данните на V3 и Orders, така че вашата ERP система да синхронизира нужното. Списъците и отчетите се експортират и в CSV.",
+          }
+
+          for path, new in NEW.items():
+              with open(path, encoding="utf-8", newline="") as f:
+                  src = f.read()
+              old = None
+              for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', src, re.S):
+                  data = json.loads(m.group(1))
+                  nodes = data.get("@graph", [data]) if isinstance(data, dict) else data
+                  for node in nodes:
+                      if node.get("@type") == "FAQPage":
+                          for q in node.get("mainEntity", []):
+                              if "SAP" in q.get("name", ""):
+                                  old = q["acceptedAnswer"]["text"]
+              if not old:
+                  sys.exit(path + ": SAP question not found in the FAQ structured data")
+              if old == new:
+                  print(path + ": already up to date")
+                  continue
+              pairs = {
+                  (old, new),
+                  (html.escape(old, quote=False), html.escape(new, quote=False)),
+                  (json.dumps(old)[1:-1], json.dumps(new)[1:-1]),
+                  (json.dumps(old, ensure_ascii=False)[1:-1], json.dumps(new, ensure_ascii=False)[1:-1]),
+              }
+              count = 0
+              for o, n in pairs:
+                  c = src.count(o)
+                  if c:
+                      src = src.replace(o, n)
+                      count += c
+              print(path + ": replaced " + str(count) + " occurrence(s)")
+              with open(path, "w", encoding="utf-8", newline="") as f:
+                  f.write(src)
+          PY
+      - name: Commit the change
+        run: |
+          if git diff --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html bg/index.html
+          git commit -m "Update SAP/ERP FAQ answer in index.html and bg/index.html"
+          git push
