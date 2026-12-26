@@ -1,1007 +1,933 @@
-<!doctype html>
-<html lang="en" dir="ltr" data-theme="light">
+<!DOCTYPE html>
+
+<html data-theme="light" dir="ltr" lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PartPulse: maintenance and purchasing software</title>
-  <meta name="description" content="PartPulse brings spare parts, machine downtime and purchasing into one family of self-hosted apps. Explore the digital twin, the 3D part viewer and PartPulse Orders.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#1B3A5F">
-  <link rel="canonical" href="https://partpulse.eu/">
-  <link rel="alternate" hreflang="en" href="https://partpulse.eu/">
-  <link rel="alternate" hreflang="bg" href="https://partpulse.eu/bg/">
-  <link rel="alternate" hreflang="x-default" href="https://partpulse.eu/">
-  <link rel="icon" href="./assets/img/logo-mark.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./assets/img/logo-mark.svg">
-  <link rel="preload" href="./assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="./assets/fonts/inter-cyrillic-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/css/style.css">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="PartPulse">
-  <meta property="og:url" content="https://partpulse.eu/">
-  <meta property="og:title" content="PartPulse: every part. Every minute. One pulse.">
-  <meta property="og:description" content="Self-hosted software for factories: spare parts, digital twin, downtime and purchasing. Built in Bulgaria, installed on your server.">
-  <meta property="og:image" content="https://partpulse.eu/assets/img/og-partpulse.jpg">
-  <meta property="og:image:alt" content="Every part. Every minute. One pulse.">
-  <meta property="og:locale" content="en_GB">
-  <meta property="og:locale:alternate" content="bg_BG">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PartPulse: every part. Every minute. One pulse.">
-  <meta name="twitter:description" content="Self-hosted software for factories: spare parts, digital twin, downtime and purchasing. Built in Bulgaria, installed on your server.">
-  <meta name="twitter:image" content="https://partpulse.eu/assets/img/og-partpulse.jpg">
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>PartPulse | Self-Hosted Maintenance &amp; Purchasing Software</title>
+<meta content="Every part. Every minute. On your own server. Self-hosted maintenance, digital twin, downtime and purchasing software with unlimited users." name="description"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#1B3A5F" name="theme-color"/>
+<link href="https://partpulse.eu/" rel="canonical"/>
+<link href="https://partpulse.eu/" hreflang="en" rel="alternate"/>
+<link href="https://partpulse.eu/bg/" hreflang="bg" rel="alternate"/>
+<link href="https://partpulse.eu/" hreflang="x-default" rel="alternate"/>
+<link href="./assets/img/logo-mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="./assets/img/logo-mark.svg" rel="apple-touch-icon"/>
+<link as="font" crossorigin="" href="./assets/fonts/inter-latin-opsz-normal.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="./assets/fonts/inter-cyrillic-opsz-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="./assets/css/style.css" rel="stylesheet"/>
+<meta content="website" property="og:type"/>
+<meta content="PartPulse" property="og:site_name"/>
+<meta content="https://partpulse.eu/" property="og:url"/>
+<meta content="PartPulse — Zero-Blindspot Factory Control" property="og:title"/>
+<meta content="Every part. Every minute. On your own server. Self-hosted maintenance, digital twin, downtime and purchasing software with unlimited users." property="og:description"/>
+<meta content="https://partpulse.eu/assets/img/og-partpulse.jpg" property="og:image"/>
+<meta content="PartPulse" property="og:image:alt"/>
+<meta content="en_GB" property="og:locale"/>
+<meta content="bg_BG" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="PartPulse — Zero-Blindspot Factory Control" name="twitter:title"/>
+<meta content="Every part. Every minute. On your own server. Self-hosted maintenance, digital twin, downtime and purchasing software with unlimited users." name="twitter:description"/>
+<meta content="https://partpulse.eu/assets/img/og-partpulse.jpg" name="twitter:image"/>
+<script>
     document.documentElement.classList.add("js");
     try {
       var savedTheme = localStorage.getItem("pp-theme");
       if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
     } catch (error) {}
   </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://partpulse.eu/#organization","name":"PartPulse","url":"https://partpulse.eu/","logo":"https://partpulse.eu/assets/img/logo-mark.svg","email":"s.kuytov@skuytov.eu","address":{"@type":"PostalAddress","addressCountry":"BG"},"description":"Self-hosted software for factories: spare parts, digital twin, downtime and purchasing."},{"@type":"WebSite","@id":"https://partpulse.eu/#website","url":"https://partpulse.eu/","name":"PartPulse","inLanguage":["en","bg"],"publisher":{"@id":"https://partpulse.eu/#organization"}},{"@type":"WebPage","@id":"https://partpulse.eu/#webpage","url":"https://partpulse.eu/","name":"PartPulse: maintenance and purchasing software","description":"PartPulse brings spare parts, machine downtime and purchasing into one family of self-hosted apps. Explore the digital twin, the 3D part viewer and PartPulse Orders.","isPartOf":{"@id":"https://partpulse.eu/#website"},"inLanguage":"en","about":[{"@id":"https://partpulse.eu/#v3"},{"@id":"https://partpulse.eu/#orders"}]},{"@type":"SoftwareApplication","@id":"https://partpulse.eu/#v3","name":"PartPulse V3","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["en","bg"],"description":"Spare-parts catalogue, machines, digital twin and downtime on your own server.","publisher":{"@id":"https://partpulse.eu/#organization"}},{"@type":"SoftwareApplication","@id":"https://partpulse.eu/#orders","name":"PartPulse Orders","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["en","bg"],"description":"Requests, RFQs, approvals, purchase orders, deliveries and external repairs in one system.","publisher":{"@id":"https://partpulse.eu/#organization"}},{"@type":"FAQPage","@id":"https://partpulse.eu/#faq","mainEntity":[{"@type":"Question","name":"Is PartPulse cloud or self-hosted?","acceptedAnswer":{"@type":"Answer","text":"Self-hosted on your server. You control the database, the files and the backups. There is no mandatory cloud subscription."}},{"@type":"Question","name":"How many users can we add?","acceptedAnswer":{"@type":"Answer","text":"Unlimited users per application. Roles decide what each person can see and change."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"PartPulse runs on your server, and workshop devices need a connection to it. Orders keeps unfinished requests on the device, but sending them needs a connection."}},{"@type":"Question","name":"Can you import our spare-parts list?","acceptedAnswer":{"@type":"Answer","text":"Yes. Catalogue data can be imported during installation, and drawings or 3D models can be attached to the part record. Installation, import and training are quoted separately."}},{"@type":"Question","name":"Does it connect to SAP?","acceptedAnswer":{"@type":"Answer","text":"Ready-made SAP and ERP connectors are in development. Today an API key can be issued for read-only JSON access to the V3 and Orders data, so your ERP can sync what it needs. Lists and reports also export to CSV."}},{"@type":"Question","name":"Is the approval legally binding?","acceptedAnswer":{"@type":"Answer","text":"The approval is an internal electronic record with an audit trail. It is not a qualified electronic signature (QES/КЕП)."}},{"@type":"Question","name":"Do supplier suggestions use AI?","acceptedAnswer":{"@type":"Answer","text":"No. They are ranked from your own order history, with the reasons shown. The buyer decides."}},{"@type":"Question","name":"Is Downtime a separate product?","acceptedAnswer":{"@type":"Answer","text":"No. Downtime is part of PartPulse V3."}},{"@type":"Question","name":"Can V3 and Orders share one database?","acceptedAnswer":{"@type":"Answer","text":"They are separate products with separate databases by design. A problem in one does not stop the other."}},{"@type":"Question","name":"What about support?","acceptedAnswer":{"@type":"Answer","text":"Updates and email support are included. Installation, data import and training are quoted separately."}}]}]}</script>
-</head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://partpulse.eu/#organization","name":"PartPulse","url":"https://partpulse.eu/","logo":"https://partpulse.eu/assets/img/logo-mark.svg","email":"s.kuytov@skuytov.eu","address":{"@type":"PostalAddress","addressCountry":"BG"},"description":"Self-hosted software for factories: spare parts, digital twin, downtime and purchasing."},{"@type":"WebSite","@id":"https://partpulse.eu/#website","url":"https://partpulse.eu/","name":"PartPulse","inLanguage":["en","bg"],"publisher":{"@id":"https://partpulse.eu/#organization"}},{"@type":"WebPage","@id":"https://partpulse.eu/#webpage","url":"https://partpulse.eu/","name":"PartPulse | Self-Hosted Maintenance & Purchasing Software","description":"Every part. Every minute. On your own server. Self-hosted maintenance, digital twin, downtime and purchasing software with unlimited users.","isPartOf":{"@id":"https://partpulse.eu/#website"},"inLanguage":"en","about":[{"@id":"https://partpulse.eu/#v3"},{"@id":"https://partpulse.eu/#orders"}]},{"@type":"SoftwareApplication","@id":"https://partpulse.eu/#v3","name":"PartPulse V3","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["en","bg"],"description":"Spare-parts catalogue, machines, digital twin and downtime on your own server.","publisher":{"@id":"https://partpulse.eu/#organization"},"offers":{"@type":"Offer","price":"3900","priceCurrency":"EUR","description":"Annual per-site licence; unlimited users; VAT excluded."}},{"@type":"SoftwareApplication","@id":"https://partpulse.eu/#orders","name":"PartPulse Orders","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["en","bg"],"description":"Requests, RFQs, approvals, purchase orders, deliveries and external repairs in one system.","publisher":{"@id":"https://partpulse.eu/#organization"},"offers":{"@type":"Offer","price":"3200","priceCurrency":"EUR","description":"Annual per-site licence; unlimited users; VAT excluded."}},{"@type":"FAQPage","@id":"https://partpulse.eu/#faq","mainEntity":[{"@type":"Question","name":"Is PartPulse cloud or self-hosted?","acceptedAnswer":{"@type":"Answer","text":"Self-hosted on your server. You control the database, the files and the backups. There is no mandatory cloud subscription."}},{"@type":"Question","name":"How many users can we add?","acceptedAnswer":{"@type":"Answer","text":"Unlimited users per application. Roles decide what each person can see and change."}},{"@type":"Question","name":"Does it work offline?","acceptedAnswer":{"@type":"Answer","text":"PartPulse runs on your server, and workshop devices need a connection to it. Orders keeps unfinished requests on the device, but sending them needs a connection."}},{"@type":"Question","name":"Can you import our spare-parts list?","acceptedAnswer":{"@type":"Answer","text":"Yes. Catalogue data can be imported during installation, and drawings or 3D models can be attached to the part record. Installation, import and training are quoted separately."}},{"@type":"Question","name":"Does it connect to SAP?","acceptedAnswer":{"@type":"Answer","text":"Ready-made SAP and ERP connectors are in development. Today an API key can be issued for read-only JSON access to the V3 and Orders data, so your ERP can sync what it needs. Lists and reports also export to CSV."}},{"@type":"Question","name":"Is the approval legally binding?","acceptedAnswer":{"@type":"Answer","text":"The approval is an internal electronic record with an audit trail. It is not a qualified electronic signature (QES/КЕП)."}},{"@type":"Question","name":"Do supplier suggestions use AI?","acceptedAnswer":{"@type":"Answer","text":"No. They are ranked from your own order history, with the reasons shown. The buyer decides."}},{"@type":"Question","name":"Is Downtime a separate product?","acceptedAnswer":{"@type":"Answer","text":"No. Downtime is part of PartPulse V3."}},{"@type":"Question","name":"Can V3 and Orders share one database?","acceptedAnswer":{"@type":"Answer","text":"They are separate products with separate databases by design. A problem in one does not stop the other."}},{"@type":"Question","name":"What about support?","acceptedAnswer":{"@type":"Answer","text":"Updates and email support are included. Installation, data import and training are quoted separately."}}]}]}</script>
+<link href="./assets/css/activation.css?v=20261226" rel="stylesheet"/></head>
 <body id="top">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="./" aria-label="PartPulse home">
-      <img src="./assets/img/logo-mark.svg" alt="" width="28" height="22">
-      <span>PartPulse</span>
-    </a>
-    <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="#v3">V3</a>
-      <a href="#twin">Digital twin</a>
-      <a href="#orders">Orders</a>
-      <a href="#training">Training</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="header-actions">
-      <div class="lang-switch" aria-label="Switch language">
-        <a href="./" class="is-active" aria-current="page">EN</a>
-        <a href="bg/">BG</a>
-      </div>
-      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false" title="Switch colour theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.2 8.2 0 0 1 9.5 3.5 8.3 8.3 0 1 0 20.5 14.5Z"></path></svg>
-      </button>
-      <a class="btn btn-primary header-cta" href="#contact">Request a demo</a>
-      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
-      </button>
-    </div>
-  </div>
+<div class="wrap header-inner">
+<a aria-label="PartPulse home" class="brand" href="./">
+<img alt="" height="22" src="./assets/img/logo-mark.svg" width="28"/>
+<span>PartPulse</span>
+</a>
+<nav aria-label="Primary" class="nav" id="site-nav">
+<a href="#v3">V3</a>
+<a href="#twin">Digital twin</a>
+<a href="#orders">Orders</a>
+<a href="#training">Training</a>
+<a href="#pricing">Pricing</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="header-actions">
+<div aria-label="Switch language" class="lang-switch">
+<a aria-current="page" class="is-active" href="./">EN</a>
+<a href="bg/">BG</a>
+</div>
+<button aria-label="Switch colour theme" aria-pressed="false" class="icon-btn theme-toggle" title="Switch colour theme" type="button">
+<svg aria-hidden="true" class="icon-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg aria-hidden="true" class="icon-moon" viewbox="0 0 24 24"><path d="M20.5 14.5A8.2 8.2 0 0 1 9.5 3.5 8.3 8.3 0 1 0 20.5 14.5Z"></path></svg>
+</button>
+<a class="btn btn-primary header-cta" href="#contact">Request a demo</a>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Open menu" class="icon-btn menu-toggle" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+</button>
+</div>
+</div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div class="hero-copy reveal">
-      <span class="eyebrow">Self-hosted factory software</span>
-      <h1 id="hero-title"><span>Every part.</span><span>Every minute.</span><span class="accent">One pulse.</span></h1>
-      <p class="lede">PartPulse brings spare parts, machine downtime and purchasing into one family of self-hosted apps. The catalogue, the drawing, the request and the order finally share the same story.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Request a demo <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="text-link" href="#family">See it working <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <ul class="trust-list">
-        <li>Self-hosted on your server</li><li>Unlimited users</li><li>Built in Bulgaria (EU)</li>
-      </ul>
-    </div>
-    <div class="hero-visual reveal">
-      <figure class="app-frame hero-main">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">V3 · machine status</span>
-    <span class="chip">Demonstration data</span>
-  </div>
-  <img src="./assets/img/v3-overview.png" alt="PartPulse V3 machine status screen with production machines and open calls, demonstration data" width="1600" height="1000" loading="eager" decoding="async" fetchpriority="high">
-</figure>
-      <figure class="app-frame hero-float">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">Orders · split delivery</span>
-    <span class="chip">Demonstration data</span>
-  </div>
-  <img src="./assets/img/orders-balances.png" alt="PartPulse Orders split delivery screen showing one request supplied by two suppliers, demonstration data" width="1440" height="1030" loading="lazy" decoding="async">
-</figure>
-      <div class="hero-caption">Real application screens. Demonstration data.</div>
-    </div>
-  </div>
-</section>
-<div class="signal-strip" aria-hidden="true">
-  <div class="wrap signal-inner">
-    <span class="signal-item">Spare parts</span><span class="signal-item">Machines</span><span class="signal-item">Digital twin</span><span class="signal-item">Downtime</span><span class="signal-item">Orders</span><span class="signal-item">Training</span>
-  </div>
+<section aria-labelledby="hero-title" class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy reveal">
+<span class="eyebrow">Zero-Blindspot Factory Control</span>
+<h1 id="hero-title">Stop losing hours searching for spare parts and chasing orders.</h1>
+<p class="lede">Every part. Every minute. On your own server. Self-hosted maintenance, digital twin, downtime and purchasing software with unlimited users.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#contact">Book a 20-minute walkthrough</a>
+<a class="text-link" href="#twin">Try the interactive digital twin</a>
 </div>
-<section class="section" id="family" aria-labelledby="family-title">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">The family</span>
-      <h2 id="family-title">Two products. One factory language.</h2>
-      <p class="lede">V3 runs the maintenance and spare-parts world. Orders runs the purchasing story. They share the same design, the same vocabulary and the same promise: the record follows the part.</p>
-    </div>
-    <div class="family-grid">
-      <article class="family-card reveal">
-        <div class="card-top">
-          <span class="card-num">01</span>
-          <span class="card-kicker">Maintenance and spares</span>
-        </div>
-        <div>
-          <h3>PartPulse V3</h3>
-          <p>Spare parts, machines, the digital twin and downtime in one place. See what a machine needs, what it costs and why it stopped.</p>
-          <ul class="check-list">
-            <li>Spare-parts catalogue</li><li>Clickable digital twin</li><li>Downtime and analytics</li>
-          </ul>
-        </div>
-        <div class="card-actions">
-          <a class="text-link" href="#v3">Explore V3 <span class="arrow" aria-hidden="true">→</span></a>
-          <span class="note-pill">Includes Downtime</span>
-        </div>
-        <figure>
-          <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">PartPulse V3</span>
-    <span class="chip">Demonstration data</span>
-  </div>
-  <img src="./assets/img/v3-overview.png" alt="PartPulse V3 machine status board, demonstration data" width="1600" height="1000" loading="lazy" decoding="async">
+<ul class="trust-list">
+<li>Self-hosted on your server</li><li>Unlimited users</li><li>Built in Bulgaria (EU)</li>
+</ul>
+</div>
+<div class="hero-visual reveal">
+<figure class="app-frame hero-main">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">V3 · machine status</span>
+<span class="chip">Demonstration data</span>
+</div>
+<img alt="PartPulse V3 machine status screen with production machines and open calls, demonstration data" decoding="async" fetchpriority="high" height="1000" loading="eager" src="./assets/img/v3-overview.png" width="1600"/>
 </figure>
-          <figcaption><span>Machine status · demonstration data</span><span>V3</span></figcaption>
-        </figure>
-      </article>
+<figure class="app-frame hero-float">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">Orders · split delivery</span>
+<span class="chip">Demonstration data</span>
+</div>
+<img alt="PartPulse Orders split delivery screen showing one request supplied by two suppliers, demonstration data" decoding="async" height="1030" loading="lazy" src="./assets/img/orders-balances.png" width="1440"/>
+</figure>
+<div class="hero-caption">Real application screens. Demonstration data.</div>
+</div>
+</div>
+</section><section class="section pp-activation" id="decision-makers"><div class="wrap"><h2>Control for every team.</h2><div class="pp-grid"><article class="pp-card"><h3>For plant directors</h3><p>Workshop visibility and cost per machine without per-seat fees.</p></article><article class="pp-card"><h3>For maintenance</h3><p>Find the part on the drawing. Inspect its 3D model and review downtime records.</p></article><article class="pp-card"><h3>For purchasing and finance</h3><p>Requests, RFQs, approvals and split deliveries with a traceable history.</p></article></div></div></section>
+<div aria-hidden="true" class="signal-strip">
+<div class="wrap signal-inner">
+<span class="signal-item">Spare parts</span><span class="signal-item">Machines</span><span class="signal-item">Digital twin</span><span class="signal-item">Downtime</span><span class="signal-item">Orders</span><span class="signal-item">Training</span>
+</div>
+</div>
+<section aria-labelledby="family-title" class="section" id="family">
+<div class="wrap">
+<div class="section-head reveal">
+<span class="eyebrow">The family</span>
+<h2 id="family-title">Two products. One factory language.</h2>
+<p class="lede">V3 runs the maintenance and spare-parts world. Orders runs the purchasing story. They share the same design, the same vocabulary and the same promise: the record follows the part.</p>
+</div>
+<div class="family-grid">
 <article class="family-card reveal">
-        <div class="card-top">
-          <span class="card-num">02</span>
-          <span class="card-kicker">Purchasing</span>
-        </div>
-        <div>
-          <h3>PartPulse Orders</h3>
-          <p>One request number, from the technician's photo to the part in their hand. RFQs, approvals, purchase orders, deliveries and external repairs.</p>
-          <ul class="check-list">
-            <li>Requests and RFQs</li><li>Approvals and POs</li><li>Deliveries and repairs</li>
-          </ul>
-        </div>
-        <div class="card-actions">
-          <a class="text-link" href="#orders">Explore Orders <span class="arrow" aria-hidden="true">→</span></a>
-          <span class="note-pill">December 2026 release</span>
-        </div>
-        <figure>
-          <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">PartPulse Orders</span>
-    <span class="chip">Demonstration data</span>
-  </div>
-  <img src="./assets/img/orders-balances.png" alt="PartPulse Orders supplier balances screen, demonstration data" width="1440" height="1030" loading="lazy" decoding="async">
+<div class="card-top">
+<span class="card-num">01</span>
+<span class="card-kicker">Maintenance and spares</span>
+</div>
+<div>
+<h3>PartPulse V3</h3>
+<p>Spare parts, machines, the digital twin and downtime in one place. See what a machine needs, what it costs and why it stopped.</p>
+<ul class="check-list">
+<li>Spare-parts catalogue</li><li>Clickable digital twin</li><li>Downtime and analytics</li>
+</ul>
+</div>
+<div class="card-actions">
+<a class="text-link" href="#v3">Explore V3 <span aria-hidden="true" class="arrow">→</span></a>
+<span class="note-pill">Includes Downtime</span>
+</div>
+<figure>
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">PartPulse V3</span>
+<span class="chip">Demonstration data</span>
+</div>
+<img alt="PartPulse V3 machine status board, demonstration data" decoding="async" height="1000" loading="lazy" src="./assets/img/v3-overview.png" width="1600"/>
 </figure>
-          <figcaption><span>Supplier balances · demonstration data</span><span>ORDERS</span></figcaption>
-        </figure>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="section section-v3" id="v3" aria-labelledby="v3-title">
-  <div class="wrap">
-    <div class="split-head reveal">
-      <div>
-        <span class="eyebrow">01 / PartPulse V3</span>
-        <h2 id="v3-title">The machine knows what it needs.</h2>
-      </div>
-      <div class="split-side">
-        <p class="lede">A spare-parts catalogue, a clickable digital twin and a downtime record that share one machine. Find the part on the drawing, take it with a card, and see the cost and the stop that made it necessary.</p>
-        <span class="status-pill">Downtime is now part of V3</span>
-      </div>
-    </div>
-    <div class="tabs-shell reveal">
-      <div class="tabs" role="tablist" data-tabs aria-label="01 / PartPulse V3">
-        <button class="tab" id="en-v3-tab-0" type="button" role="tab" aria-selected="true" aria-controls="en-v3-panel-0" tabindex="0">Machine status</button><button class="tab" id="en-v3-tab-1" type="button" role="tab" aria-selected="false" aria-controls="en-v3-panel-1" tabindex="-1">Downtime analytics</button><button class="tab" id="en-v3-tab-2" type="button" role="tab" aria-selected="false" aria-controls="en-v3-panel-2" tabindex="-1">Workshop board</button><button class="tab" id="en-v3-tab-3" type="button" role="tab" aria-selected="false" aria-controls="en-v3-panel-3" tabindex="-1">Station at the machine</button>
-      </div>
-      <div class="tab-panels">
-        <div role="tabpanel" id="en-v3-panel-0" aria-labelledby="en-v3-tab-0" >
-          <figure class="shot">
-            <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">V3 · Machine status</span>
-    <span class="chip">Demonstration data</span>
-  </div>
-  <img src="./assets/img/v3-overview.png" alt="PartPulse V3 machine status board with production machines, demonstration data" width="1600" height="1000" loading="eager" decoding="async">
+<figcaption><span>Machine status · demonstration data</span><span>V3</span></figcaption>
 </figure>
-            <figcaption>
-              <span class="shot-caption">Every machine and every open call on one board. Demonstration data.</span>
-              <span class="chip">Demonstration data</span>
-            </figcaption>
-          </figure>
-        </div>
-<div role="tabpanel" id="en-v3-panel-1" aria-labelledby="en-v3-tab-1" hidden>
-          <figure class="shot">
-            <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">V3 · Downtime analytics</span>
-    <span class="chip">Demonstration data</span>
-  </div>
-  <img src="./assets/img/v3-analytics.png" alt="PartPulse V3 downtime analytics dashboard, demonstration data" width="1600" height="1000" loading="lazy" decoding="async">
+</article>
+<article class="family-card reveal">
+<div class="card-top">
+<span class="card-num">02</span>
+<span class="card-kicker">Purchasing</span>
+</div>
+<div>
+<h3>PartPulse Orders</h3>
+<p>One request number, from the technician's photo to the part in their hand. RFQs, approvals, purchase orders, deliveries and external repairs.</p>
+<ul class="check-list">
+<li>Requests and RFQs</li><li>Approvals and POs</li><li>Deliveries and repairs</li>
+</ul>
+</div>
+<div class="card-actions">
+<a class="text-link" href="#orders">Explore Orders <span aria-hidden="true" class="arrow">→</span></a>
+<span class="note-pill">December 2026 release</span>
+</div>
+<figure>
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">PartPulse Orders</span>
+<span class="chip">Demonstration data</span>
+</div>
+<img alt="PartPulse Orders supplier balances screen, demonstration data" decoding="async" height="1030" loading="lazy" src="./assets/img/orders-balances.png" width="1440"/>
 </figure>
-            <figcaption>
-              <span class="shot-caption">Where the minutes go, by machine, department and cause. Demonstration data.</span>
-              <span class="chip">Demonstration data</span>
-            </figcaption>
-          </figure>
-        </div>
-<div role="tabpanel" id="en-v3-panel-2" aria-labelledby="en-v3-tab-2" hidden>
-          <figure class="shot">
-            <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">V3 · Workshop board</span>
-    <span class="chip">Demonstration data</span>
-  </div>
-  <img src="./assets/img/v3-tv.png" alt="PartPulse V3 workshop wallboard in light theme, demonstration data" width="1920" height="1080" loading="lazy" decoding="async">
+<figcaption><span>Supplier balances · demonstration data</span><span>ORDERS</span></figcaption>
 </figure>
-            <figcaption>
-              <span class="shot-caption">A board the whole shift can read from across the workshop. Demonstration data.</span>
-              <span class="chip">Demonstration data</span>
-            </figcaption>
-          </figure>
-        </div>
-<div role="tabpanel" id="en-v3-panel-3" aria-labelledby="en-v3-tab-3" hidden>
-          <figure class="shot">
-            <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">V3 · Station at the machine</span>
-    <span class="chip">Demonstration data</span>
-  </div>
-  <img src="./assets/img/v3-station.png" alt="PartPulse V3 machine station screen on a tablet, demonstration data" width="1280" height="900" loading="lazy" decoding="async">
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="v3-title" class="section section-v3" id="v3">
+<div class="wrap">
+<div class="split-head reveal">
+<div>
+<span class="eyebrow">01 / PartPulse V3</span>
+<h2 id="v3-title">The machine knows what it needs.</h2>
+</div>
+<div class="split-side">
+<p class="lede">A spare-parts catalogue, a clickable digital twin and a downtime record that share one machine. Find the part on the drawing, take it with a card, and see the cost and the stop that made it necessary.</p>
+<span class="status-pill">Downtime is now part of V3</span>
+</div>
+</div>
+<div class="tabs-shell reveal">
+<div aria-label="01 / PartPulse V3" class="tabs" data-tabs="" role="tablist">
+<button aria-controls="en-v3-panel-0" aria-selected="true" class="tab" id="en-v3-tab-0" role="tab" tabindex="0" type="button">Machine status</button><button aria-controls="en-v3-panel-1" aria-selected="false" class="tab" id="en-v3-tab-1" role="tab" tabindex="-1" type="button">Downtime analytics</button><button aria-controls="en-v3-panel-2" aria-selected="false" class="tab" id="en-v3-tab-2" role="tab" tabindex="-1" type="button">Workshop board</button><button aria-controls="en-v3-panel-3" aria-selected="false" class="tab" id="en-v3-tab-3" role="tab" tabindex="-1" type="button">Station at the machine</button>
+</div>
+<div class="tab-panels">
+<div aria-labelledby="en-v3-tab-0" id="en-v3-panel-0" role="tabpanel">
+<figure class="shot">
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">V3 · Machine status</span>
+<span class="chip">Demonstration data</span>
+</div>
+<img alt="PartPulse V3 machine status board with production machines, demonstration data" decoding="async" height="1000" loading="eager" src="./assets/img/v3-overview.png" width="1600"/>
 </figure>
-            <figcaption>
-              <span class="shot-caption">The operator calls a technician without leaving the line. Demonstration data.</span>
-              <span class="chip">Demonstration data</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-    <div class="feature-grid reveal">
-      <article class="feature">
-        <h3>One catalogue for the whole plant</h3>
-        <p>One internal code links every brand, manufacturer number, photo, drawing, 3D model, shelf location and stock record. Technicians search in Bulgarian or English, Cyrillic or Latin, and the system forgives typing mistakes.</p>
-      </article><article class="feature">
-        <h3>The part on the drawing</h3>
-        <p>Open the exploded assembly, click a balloon and see the part, its number and how many the machine needs. The same record can carry a 3D model you can turn and measure.</p>
-      </article><article class="feature">
-        <h3>Downtime inside the same product</h3>
-        <p>Andon calls, station tablets, shift reports, tasks, preventive maintenance and analytics are part of V3. The stop, the repair and the part live in the same system.</p>
-      </article><article class="feature">
-        <h3>Cost per machine, not just stock value</h3>
-        <p>See what was issued to each machine and what it cost, separate from lost production. Technicians never see prices.</p>
-      </article>
-    </div>
-    <div class="modules reveal">
-      <span class="modules-label">Also inside V3</span>
-      <span class="module-tag">Scanner</span><span class="module-tag">Spare parts</span><span class="module-tag">Machines</span><span class="module-tag">Digital twin</span><span class="module-tag">Suppliers</span><span class="module-tag">Requests and quotes</span><span class="module-tag">Downtime</span><span class="module-tag">Knowledge</span><span class="module-tag">Reports</span><span class="module-tag">Users and roles</span>
-    </div>
-    <p class="section-note">Screenshots use demonstration data.</p>
-  </div>
+<figcaption>
+<span class="shot-caption">Every machine and every open call on one board. Demonstration data.</span>
+<span class="chip">Demonstration data</span>
+</figcaption>
+</figure>
+</div>
+<div aria-labelledby="en-v3-tab-1" hidden="" id="en-v3-panel-1" role="tabpanel">
+<figure class="shot">
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">V3 · Downtime analytics</span>
+<span class="chip">Demonstration data</span>
+</div>
+<img alt="PartPulse V3 downtime analytics dashboard, demonstration data" decoding="async" height="1000" loading="lazy" src="./assets/img/v3-analytics.png" width="1600"/>
+</figure>
+<figcaption>
+<span class="shot-caption">Where the minutes go, by machine, department and cause. Demonstration data.</span>
+<span class="chip">Demonstration data</span>
+</figcaption>
+</figure>
+</div>
+<div aria-labelledby="en-v3-tab-2" hidden="" id="en-v3-panel-2" role="tabpanel">
+<figure class="shot">
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">V3 · Workshop board</span>
+<span class="chip">Demonstration data</span>
+</div>
+<img alt="PartPulse V3 workshop wallboard in light theme, demonstration data" decoding="async" height="1080" loading="lazy" src="./assets/img/v3-tv.png" width="1920"/>
+</figure>
+<figcaption>
+<span class="shot-caption">A board the whole shift can read from across the workshop. Demonstration data.</span>
+<span class="chip">Demonstration data</span>
+</figcaption>
+</figure>
+</div>
+<div aria-labelledby="en-v3-tab-3" hidden="" id="en-v3-panel-3" role="tabpanel">
+<figure class="shot">
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">V3 · Station at the machine</span>
+<span class="chip">Demonstration data</span>
+</div>
+<img alt="PartPulse V3 machine station screen on a tablet, demonstration data" decoding="async" height="900" loading="lazy" src="./assets/img/v3-station.png" width="1280"/>
+</figure>
+<figcaption>
+<span class="shot-caption">The operator calls a technician without leaving the line. Demonstration data.</span>
+<span class="chip">Demonstration data</span>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="feature-grid reveal">
+<article class="feature">
+<h3>One catalogue for the whole plant</h3>
+<p>One internal code links every brand, manufacturer number, photo, drawing, 3D model, shelf location and stock record. Technicians search in Bulgarian or English, Cyrillic or Latin, and the system forgives typing mistakes.</p>
+</article><article class="feature">
+<h3>The part on the drawing</h3>
+<p>Open the exploded assembly, click a balloon and see the part, its number and how many the machine needs. The same record can carry a 3D model you can turn and measure.</p>
+</article><article class="feature">
+<h3>Downtime inside the same product</h3>
+<p>Andon calls, station tablets, shift reports, tasks, preventive maintenance and analytics are part of V3. The stop, the repair and the part live in the same system.</p>
+</article><article class="feature">
+<h3>Cost per machine, not just stock value</h3>
+<p>See what was issued to each machine and what it cost, separate from lost production. Technicians never see prices.</p>
+</article>
+</div>
+<div class="modules reveal">
+<span class="modules-label">Also inside V3</span>
+<span class="module-tag">Scanner</span><span class="module-tag">Spare parts</span><span class="module-tag">Machines</span><span class="module-tag">Digital twin</span><span class="module-tag">Suppliers</span><span class="module-tag">Requests and quotes</span><span class="module-tag">Downtime</span><span class="module-tag">Knowledge</span><span class="module-tag">Reports</span><span class="module-tag">Users and roles</span>
+</div>
+<p class="section-note">Screenshots use demonstration data.</p>
+</div>
 </section>
-<section class="section twin-section" id="twin" aria-labelledby="twin-title">
-  <div class="wrap">
-    <div class="twin-head reveal">
-      <div>
-        <span class="eyebrow">Digital twin / ACM 17</span>
-        <h2 id="twin-title">Open the machine. Not the manual.</h2>
-      </div>
-      <div>
-        <p class="lede">ACM 17, a real MD 3100 SX parts catalogue. Click a numbered position on the exploded drawing to see the part, its code and how many the machine needs. This is the digital twin at work, not a video of it.</p>
-        <div class="twin-stats">
-          <div class="twin-stat"><strong>29</strong><span>numbered positions</span></div><div class="twin-stat"><strong>36</strong><span>part references</span></div><div class="twin-stat"><strong>1</strong><span>machine, opened up</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="twin-shell reveal" data-twin>
-      <div class="twin-drawing-panel">
-        <div class="twin-toolbar">
-          <span class="twin-toolbar-label">ACM 17 · MD 3100 SX · Digital twin / ACM 17</span>
-          <button class="btn btn-sm" type="button" data-open-twin>Open full screen <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg></button>
-        </div>
-        <div class="twin-canvas">
-          <img src="./assets/img/acm17-drawing.webp" alt="Exploded parts drawing of the ACM 17 MD 3100 SX machine" width="2400" height="2264" loading="lazy" decoding="async">
-          <button class="hotspot" type="button" data-twin-hotspot data-n="1" style="--x:80.28;--y:20.33" aria-label="Select position 1: Main frame" aria-pressed="false">1</button><button class="hotspot" type="button" data-twin-hotspot data-n="2" style="--x:36.51;--y:71.5" aria-label="Select position 2: Press assembly" aria-pressed="false">2</button><button class="hotspot" type="button" data-twin-hotspot data-n="3" style="--x:71.51;--y:68.84" aria-label="Select position 3: Bag magazine base" aria-pressed="false">3</button><button class="hotspot" type="button" data-twin-hotspot data-n="4" style="--x:67.52;--y:58.48" aria-label="Select position 4: Guide support ULC 63" aria-pressed="false">4</button><button class="hotspot" type="button" data-twin-hotspot data-n="5" style="--x:52.21;--y:68.31" aria-label="Select position 5: Guide support TLC 63" aria-pressed="false">5</button><button class="hotspot" type="button" data-twin-hotspot data-n="6" style="--x:33.67;--y:55.22" aria-label="Select position 6: Gearmotor + carriage levers" aria-pressed="false">6</button><button class="hotspot" type="button" data-twin-hotspot data-n="7" style="--x:63.92;--y:52.42" aria-label="Select position 7: Gearmotor + infeed levers" aria-pressed="false">7</button><button class="hotspot" type="button" data-twin-hotspot data-n="8" style="--x:58.07;--y:49.23" aria-label="Select position 8: Zero-position infeed sensor bracket" aria-pressed="false">8</button><button class="hotspot" type="button" data-twin-hotspot data-n="9" style="--x:63.24;--y:63.63" aria-label="Select position 9: Bag pick-up base" aria-pressed="false">9</button><button class="hotspot" type="button" data-twin-hotspot data-n="10" style="--x:61.08;--y:72.53" aria-label="Select position 10: Gearmotor + pick-up levers" aria-pressed="false">10</button><button class="hotspot" type="button" data-twin-hotspot data-n="11" style="--x:67.08;--y:63.89" aria-label="Select position 11: Bag pick-up sensor brackets" aria-pressed="false">11</button><button class="hotspot" type="button" data-twin-hotspot data-n="12" style="--x:58.52;--y:65.78" aria-label="Select position 12: Carriage 720 MW" aria-pressed="false">12</button><button class="hotspot" type="button" data-twin-hotspot data-n="13" style="--x:49.56;--y:36.87" aria-label="Select position 13: Upper linear frame assembly" aria-pressed="false">13</button><button class="hotspot" type="button" data-twin-hotspot data-n="14" style="--x:65.2;--y:54.3" aria-label="Select position 14: Electrical trunking" aria-pressed="false">14</button><button class="hotspot" type="button" data-twin-hotspot data-n="15" style="--x:57.21;--y:28.57" aria-label="Select position 15: Rotating magazine base" aria-pressed="false">15</button><button class="hotspot" type="button" data-twin-hotspot data-n="16" style="--x:54.8;--y:49.23" aria-label="Select position 16: Rotating magazine positioner" aria-pressed="false">16</button><button class="hotspot" type="button" data-twin-hotspot data-n="17" style="--x:54.3;--y:53.8" aria-label="Select position 17: Gearmotor 0.75 kW" aria-pressed="false">17</button><button class="hotspot" type="button" data-twin-hotspot data-n="18" style="--x:59.87;--y:6.46" aria-label="Select position 18: Rotating magazine guard" aria-pressed="false">18</button><button class="hotspot" type="button" data-twin-hotspot data-n="19" style="--x:48.19;--y:45.47" aria-label="Select position 19: Product outfeed belt" aria-pressed="false">19</button><button class="hotspot" type="button" data-twin-hotspot data-n="20" style="--x:34.73;--y:35.59" aria-label="Select position 20: Stainless bag scrap basket" aria-pressed="false">20</button><button class="hotspot" type="button" data-twin-hotspot data-n="21" style="--x:32.79;--y:41.68" aria-label="Select position 21: Electrical panel mounting plate" aria-pressed="false">21</button><button class="hotspot" type="button" data-twin-hotspot data-n="22" style="--x:64.46;--y:36.29" aria-label="Select position 22: Infeed base" aria-pressed="false">22</button><button class="hotspot" type="button" data-twin-hotspot data-n="23" style="--x:10.61;--y:69.97" aria-label="Select position 23: Soundproofing guard assembly" aria-pressed="false">23</button><button class="hotspot" type="button" data-twin-hotspot data-n="24" style="--x:39.33;--y:67.9" aria-label="Select position 24: Press air tank" aria-pressed="false">24</button><button class="hotspot" type="button" data-twin-hotspot data-n="25" style="--x:25.01;--y:56.92" aria-label="Select position 25: Compressed air duct" aria-pressed="false">25</button><button class="hotspot" type="button" data-twin-hotspot data-n="26" style="--x:46.2;--y:74.13" aria-label="Select position 26: Web infeed chute" aria-pressed="false">26</button><button class="hotspot" type="button" data-twin-hotspot data-n="27" style="--x:58.52;--y:34.31" aria-label="Select position 27: Scrap extraction fan" aria-pressed="false">27</button><button class="hotspot" type="button" data-twin-hotspot data-n="28" style="--x:37.39;--y:38.23" aria-label="Select position 28: Chopper extractor support" aria-pressed="false">28</button><button class="hotspot" type="button" data-twin-hotspot data-n="29" style="--x:40.14;--y:22.39" aria-label="Select position 29: Chopper extractor 30-42" aria-pressed="false">29</button>
-        </div>
-        <p class="twin-drawing-note">Manufacturer drawing from the ACM 17 parts catalogue. Demonstration data.</p>
-      </div>
-      <aside class="twin-panel" aria-live="polite">
-        <div class="twin-panel-top">
-          <span class="eyebrow">Selected position</span>
-          <span class="twin-count" id="twin-count">Position 15 of 29</span>
-        </div>
-        <div class="twin-number" id="twin-pos">15</div>
-        <h3 id="twin-name">Rotating magazine base</h3>
-        <dl class="twin-meta">
-          <div><dt>Part number</dt><dd class="mono" id="twin-code">2.040.0027</dd></div>
-          <div><dt>Quantity per machine</dt><dd id="twin-qty">1</dd></div>
-          <div><dt>Manufacturer description</dt><dd class="mono" id="twin-it">MAGAZZINO ROTANTE BASE MD3000SX</dd></div>
-          <div><dt>What it does</dt><dd id="twin-note">The base of the rotating bag magazine.</dd></div>
-        </dl>
-        <div class="twin-panel-actions">
-          <button class="btn btn-light-outline btn-sm" type="button" data-twin-prev>← Previous</button>
-          <button class="btn btn-light-outline btn-sm" type="button" data-twin-next>Next →</button>
-        </div>
-        <button class="btn btn-light-outline btn-sm twin-browse" type="button" data-open-bom>Browse all 36 parts</button>
-      </aside>
-    </div>
-  </div>
-
-  <dialog class="bom-dialog" id="bom-dialog" aria-labelledby="bom-title">
-    <div class="dialog-head">
-      <div>
-        <h3 id="bom-title">ACM 17 · all parts</h3>
-        <p>36 part references in the main assembly. Select a row to open it on the drawing.</p>
-      </div>
-      <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
-    </div>
-    <div class="bom-search-wrap">
-      <label class="sr-only" for="bom-search">Search code or description</label>
-      <input class="bom-search" id="bom-search" type="search" placeholder="Search code or description" autocomplete="off">
-    </div>
-    <div class="bom-scroll">
-      <table class="bom-table">
-        <thead>
-          <tr>
-            <th scope="col">No.</th>
-            <th scope="col">Part number</th>
-            <th scope="col">Description</th>
-            <th scope="col" style="text-align:right">Qty</th>
-            <th scope="col"></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-bom-row data-search="1 2.045.0032 main frame основна рама telaio md3000 sx">
-              <td class="num">1</td>
-              <td class="code">2.045.0032</td>
-              <td class="desc">Main frame</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="1">Open</button></td>
-            </tr><tr data-bom-row data-search="2 2.000.0053 press assembly пресов възел complessivo pressa md3000 sx mw">
-              <td class="num">2</td>
-              <td class="code">2.000.0053</td>
-              <td class="desc">Press assembly</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="2">Open</button></td>
-            </tr><tr data-bom-row data-search="3 2.015.0030 bag magazine base основа на магазин за сашета magazzino sacchetti base sx">
-              <td class="num">3</td>
-              <td class="code">2.015.0030</td>
-              <td class="desc">Bag magazine base</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="3">Open</button></td>
-            </tr><tr data-bom-row data-search="4 3.035.0198 guide support ulc 63 носач на водач ulc 63 supporto guide ulc 63">
-              <td class="num">4</td>
-              <td class="code">3.035.0198</td>
-              <td class="desc">Guide support ULC 63</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="4">Open</button></td>
-            </tr><tr data-bom-row data-search="5 3.035.0145 guide support tlc 63 носач на водач tlc 63 supporto guide tlc 63">
-              <td class="num">5</td>
-              <td class="code">3.035.0145</td>
-              <td class="desc">Guide support TLC 63</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="5">Open</button></td>
-            </tr><tr data-bom-row data-search="6 3.085.0040 gearmotor + carriage levers редуктор с лостове на каретката motoriduttore + leve carro">
-              <td class="num">6</td>
-              <td class="code">3.085.0040</td>
-              <td class="desc">Gearmotor + carriage levers</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="6">Open</button></td>
-            </tr><tr data-bom-row data-search="7 3.085.0080 gearmotor + infeed levers редуктор с лостове на подаването motoriduttore + leve introduzione">
-              <td class="num">7</td>
-              <td class="code">3.085.0080</td>
-              <td class="desc">Gearmotor + infeed levers</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="7">Open</button></td>
-            </tr><tr data-bom-row data-search="8 3.005.0058 zero-position infeed sensor bracket скоба на сензор за нулево положение staffa porta sensore 0 introduzione">
-              <td class="num">8</td>
-              <td class="code">3.005.0058</td>
-              <td class="desc">Zero-position infeed sensor bracket</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="8">Open</button></td>
-            </tr><tr data-bom-row data-search="9 2.055.0014 bag pick-up base основа на вземане на сашета prelievo sacchetti base">
-              <td class="num">9</td>
-              <td class="code">2.055.0014</td>
-              <td class="desc">Bag pick-up base</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="9">Open</button></td>
-            </tr><tr data-bom-row data-search="10 3.085.0081 gearmotor + pick-up levers редуктор с лостове за вземане motoriduttore + leve prelievo">
-              <td class="num">10</td>
-              <td class="code">3.085.0081</td>
-              <td class="desc">Gearmotor + pick-up levers</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="10">Open</button></td>
-            </tr><tr data-bom-row data-search="11 3.005.0062 bag pick-up sensor brackets скоби на сензори за вземане staffe porta sensori prelievo sacchetti">
-              <td class="num">11</td>
-              <td class="code">3.005.0062</td>
-              <td class="desc">Bag pick-up sensor brackets</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="11">Open</button></td>
-            </tr><tr data-bom-row data-search="12 2.035.0042 carriage 720 mw каретка 720 mw carro 720 mw">
-              <td class="num">12</td>
-              <td class="code">2.035.0042</td>
-              <td class="desc">Carriage 720 MW</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="12">Open</button></td>
-            </tr><tr data-bom-row data-search="13 2.080.0021 upper linear frame assembly горна линейна рама assieme castello superiore lineare md sx (mw)">
-              <td class="num">13</td>
-              <td class="code">2.080.0021</td>
-              <td class="desc">Upper linear frame assembly</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="13">Open</button></td>
-            </tr><tr data-bom-row data-search="14 3.165.0013 electrical trunking електрическа канална система canalina elettrica md3000sx">
-              <td class="num">14</td>
-              <td class="code">3.165.0013</td>
-              <td class="desc">Electrical trunking</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="14">Open</button></td>
-            </tr><tr data-bom-row data-search="15 2.040.0027 rotating magazine base основа на ротационен магазин magazzino rotante base md3000sx">
-              <td class="num">15</td>
-              <td class="code">2.040.0027</td>
-              <td class="desc">Rotating magazine base</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="15">Open</button></td>
-            </tr><tr data-bom-row data-search="16 3.210.0003 rotating magazine positioner позиционер на ротационен магазин posizionatore magazzino rotante">
-              <td class="num">16</td>
-              <td class="code">3.210.0003</td>
-              <td class="desc">Rotating magazine positioner</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="16">Open</button></td>
-            </tr><tr data-bom-row data-search="17 3.085.0028 gearmotor 0.75 kw редуктор 0,75 kw motoriduttore 300 l2 51.9 hc p90 o + bn 90s 6poli 0.75kw">
-              <td class="num">17</td>
-              <td class="code">3.085.0028</td>
-              <td class="desc">Gearmotor 0.75 kW</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="17">Open</button></td>
-            </tr><tr data-bom-row data-search="18 3.380.0016 rotating magazine guard защита на ротационен магазин protezione magazzino rotante md3000sx">
-              <td class="num">18</td>
-              <td class="code">3.380.0016</td>
-              <td class="desc">Rotating magazine guard</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="18">Open</button></td>
-            </tr><tr data-bom-row data-search="19 2.070.0007 product outfeed belt изходяща лента за продукта nastro uscita prodotto">
-              <td class="num">19</td>
-              <td class="code">2.070.0007</td>
-              <td class="desc">Product outfeed belt</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="19">Open</button></td>
-            </tr><tr data-bom-row data-search="20 2.115.0007 stainless bag scrap basket кош за отпадъчни сашета, inox cesto sfrido sacchetti inox">
-              <td class="num">20</td>
-              <td class="code">2.115.0007</td>
-              <td class="desc">Stainless bag scrap basket</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="20">Open</button></td>
-            </tr><tr data-bom-row data-search="21 4.090.0358 electrical panel mounting plate монтажна плоча за електротабло lamiera fissaggio quadro elettrico l=303">
-              <td class="num">21</td>
-              <td class="code">4.090.0358</td>
-              <td class="desc">Electrical panel mounting plate</td>
-              <td class="qty">2</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="21">Open</button></td>
-            </tr><tr data-bom-row data-search="22 2.060.0012 infeed base основа на подаването introduzione base">
-              <td class="num">22</td>
-              <td class="code">2.060.0012</td>
-              <td class="desc">Infeed base</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="22">Open</button></td>
-            </tr><tr data-bom-row data-search="23 2.090.0009 soundproofing guard assembly шумоизолиращ кожух assieme protezione insonorizzante md3000sx">
-              <td class="num">23</td>
-              <td class="code">2.090.0009</td>
-              <td class="desc">Soundproofing guard assembly</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="23">Open</button></td>
-            </tr><tr data-bom-row data-search="24 3.155.0004 press air tank въздушен резервоар на пресата serbatoio aria pressa">
-              <td class="num">24</td>
-              <td class="code">3.155.0004</td>
-              <td class="desc">Press air tank</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="24">Open</button></td>
-            </tr><tr data-bom-row data-search="25 3.160.0007 compressed air duct канал за сгъстен въздух canala aria compressa md3000sx mw">
-              <td class="num">25</td>
-              <td class="code">3.160.0007</td>
-              <td class="desc">Compressed air duct</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="25">Open</button></td>
-            </tr><tr data-bom-row data-search="26 2.075.0013 web infeed chute входен улей за материала scivolo entrata falda sx">
-              <td class="num">26</td>
-              <td class="code">2.075.0013</td>
-              <td class="desc">Web infeed chute</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="26">Open</button></td>
-            </tr><tr data-bom-row data-search="27 2.115.0006 scrap extraction fan вентилатор за изсмукване на отпадъци ventola aspirazione sfrido sx">
-              <td class="num">27</td>
-              <td class="code">2.115.0006</td>
-              <td class="desc">Scrap extraction fan</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="27">Open</button></td>
-            </tr><tr data-bom-row data-search="28 4.200.0412 chopper extractor support носач на изсмукващия чопър supporto aspiratore chopper 30/42 sx">
-              <td class="num">28</td>
-              <td class="code">4.200.0412</td>
-              <td class="desc">Chopper extractor support</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="28">Open</button></td>
-            </tr><tr data-bom-row data-search="29 3.235.0005 chopper extractor 30-42 изсмукващ чопър 30-42 aspiratore chopper 30-42 con bocchette ingresso-uscita">
-              <td class="num">29</td>
-              <td class="code">3.235.0005</td>
-              <td class="desc">Chopper extractor 30-42</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="29">Open</button></td>
-            </tr><tr data-bom-row data-search="30 4.695.0002 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
-              <td class="num">30</td>
-              <td class="code">4.695.0002</td>
-              <td class="desc">Bag scrap extraction hose Ø80</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="30">Open</button></td>
-            </tr><tr data-bom-row data-search="31 4.695.0003 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
-              <td class="num">31</td>
-              <td class="code">4.695.0003</td>
-              <td class="desc">Bag scrap extraction hose Ø80</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="31">Open</button></td>
-            </tr><tr data-bom-row data-search="32 4.695.0004 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
-              <td class="num">32</td>
-              <td class="code">4.695.0004</td>
-              <td class="desc">Bag scrap extraction hose Ø80</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="32">Open</button></td>
-            </tr><tr data-bom-row data-search="33 4.695.0020 cotton scrap extraction hose ø140 маркуч за памучни отпадъци ø140 tubo aspirazione sfridi cotone ø140">
-              <td class="num">33</td>
-              <td class="code">4.695.0020</td>
-              <td class="desc">Cotton scrap extraction hose Ø140</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="33">Open</button></td>
-            </tr><tr data-bom-row data-search="34 4.695.0005 cotton scrap extraction hose ø140 маркуч за памучни отпадъци ø140 tubo aspirazione sfridi cotone ø140">
-              <td class="num">34</td>
-              <td class="code">4.695.0005</td>
-              <td class="desc">Cotton scrap extraction hose Ø140</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="34">Open</button></td>
-            </tr><tr data-bom-row data-search="35 4.695.0006 cotton dust extraction hose ø60 маркуч за памучен прах ø60 tubo aspirazione polveri cotone cotone ø60">
-              <td class="num">35</td>
-              <td class="code">4.695.0006</td>
-              <td class="desc">Cotton dust extraction hose Ø60</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="35">Open</button></td>
-            </tr><tr data-bom-row data-search="36 4.695.0021 cotton dust extraction hose ø60 маркуч за памучен прах ø60 tubo aspirazione polveri cotone cotone ø60">
-              <td class="num">36</td>
-              <td class="code">4.695.0021</td>
-              <td class="desc">Cotton dust extraction hose Ø60</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="36">Open</button></td>
-            </tr>
-        </tbody>
-      </table>
-      <p class="bom-empty" id="bom-empty" hidden>No parts match that search.</p>
-    </div>
-  </dialog>
-
-  <dialog class="twin-dialog" id="twin-dialog" aria-labelledby="twin-dialog-title">
-    <div class="dialog-head">
-      <div>
-        <h3 id="twin-dialog-title">ACM 17 · MD 3100 SX</h3>
-      </div>
-      <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
-    </div>
-    <div class="twin-dialog-body">
-      <div class="twin-dialog-readout" id="twin-dialog-readout" aria-live="polite">
-        <strong>15</strong>
-        <span>Rotating magazine base</span>
-        <span class="mono">2.040.0027</span>
-      </div>
-      <div class="twin-full-canvas">
-        <img src="./assets/img/acm17-drawing.webp" alt="Exploded parts drawing of the ACM 17 MD 3100 SX machine" width="2400" height="2264" loading="lazy" decoding="async">
-        <button class="hotspot" type="button" data-twin-hotspot data-n="1" style="--x:80.28;--y:20.33" aria-label="Select position 1: Main frame" aria-pressed="false">1</button><button class="hotspot" type="button" data-twin-hotspot data-n="2" style="--x:36.51;--y:71.5" aria-label="Select position 2: Press assembly" aria-pressed="false">2</button><button class="hotspot" type="button" data-twin-hotspot data-n="3" style="--x:71.51;--y:68.84" aria-label="Select position 3: Bag magazine base" aria-pressed="false">3</button><button class="hotspot" type="button" data-twin-hotspot data-n="4" style="--x:67.52;--y:58.48" aria-label="Select position 4: Guide support ULC 63" aria-pressed="false">4</button><button class="hotspot" type="button" data-twin-hotspot data-n="5" style="--x:52.21;--y:68.31" aria-label="Select position 5: Guide support TLC 63" aria-pressed="false">5</button><button class="hotspot" type="button" data-twin-hotspot data-n="6" style="--x:33.67;--y:55.22" aria-label="Select position 6: Gearmotor + carriage levers" aria-pressed="false">6</button><button class="hotspot" type="button" data-twin-hotspot data-n="7" style="--x:63.92;--y:52.42" aria-label="Select position 7: Gearmotor + infeed levers" aria-pressed="false">7</button><button class="hotspot" type="button" data-twin-hotspot data-n="8" style="--x:58.07;--y:49.23" aria-label="Select position 8: Zero-position infeed sensor bracket" aria-pressed="false">8</button><button class="hotspot" type="button" data-twin-hotspot data-n="9" style="--x:63.24;--y:63.63" aria-label="Select position 9: Bag pick-up base" aria-pressed="false">9</button><button class="hotspot" type="button" data-twin-hotspot data-n="10" style="--x:61.08;--y:72.53" aria-label="Select position 10: Gearmotor + pick-up levers" aria-pressed="false">10</button><button class="hotspot" type="button" data-twin-hotspot data-n="11" style="--x:67.08;--y:63.89" aria-label="Select position 11: Bag pick-up sensor brackets" aria-pressed="false">11</button><button class="hotspot" type="button" data-twin-hotspot data-n="12" style="--x:58.52;--y:65.78" aria-label="Select position 12: Carriage 720 MW" aria-pressed="false">12</button><button class="hotspot" type="button" data-twin-hotspot data-n="13" style="--x:49.56;--y:36.87" aria-label="Select position 13: Upper linear frame assembly" aria-pressed="false">13</button><button class="hotspot" type="button" data-twin-hotspot data-n="14" style="--x:65.2;--y:54.3" aria-label="Select position 14: Electrical trunking" aria-pressed="false">14</button><button class="hotspot" type="button" data-twin-hotspot data-n="15" style="--x:57.21;--y:28.57" aria-label="Select position 15: Rotating magazine base" aria-pressed="false">15</button><button class="hotspot" type="button" data-twin-hotspot data-n="16" style="--x:54.8;--y:49.23" aria-label="Select position 16: Rotating magazine positioner" aria-pressed="false">16</button><button class="hotspot" type="button" data-twin-hotspot data-n="17" style="--x:54.3;--y:53.8" aria-label="Select position 17: Gearmotor 0.75 kW" aria-pressed="false">17</button><button class="hotspot" type="button" data-twin-hotspot data-n="18" style="--x:59.87;--y:6.46" aria-label="Select position 18: Rotating magazine guard" aria-pressed="false">18</button><button class="hotspot" type="button" data-twin-hotspot data-n="19" style="--x:48.19;--y:45.47" aria-label="Select position 19: Product outfeed belt" aria-pressed="false">19</button><button class="hotspot" type="button" data-twin-hotspot data-n="20" style="--x:34.73;--y:35.59" aria-label="Select position 20: Stainless bag scrap basket" aria-pressed="false">20</button><button class="hotspot" type="button" data-twin-hotspot data-n="21" style="--x:32.79;--y:41.68" aria-label="Select position 21: Electrical panel mounting plate" aria-pressed="false">21</button><button class="hotspot" type="button" data-twin-hotspot data-n="22" style="--x:64.46;--y:36.29" aria-label="Select position 22: Infeed base" aria-pressed="false">22</button><button class="hotspot" type="button" data-twin-hotspot data-n="23" style="--x:10.61;--y:69.97" aria-label="Select position 23: Soundproofing guard assembly" aria-pressed="false">23</button><button class="hotspot" type="button" data-twin-hotspot data-n="24" style="--x:39.33;--y:67.9" aria-label="Select position 24: Press air tank" aria-pressed="false">24</button><button class="hotspot" type="button" data-twin-hotspot data-n="25" style="--x:25.01;--y:56.92" aria-label="Select position 25: Compressed air duct" aria-pressed="false">25</button><button class="hotspot" type="button" data-twin-hotspot data-n="26" style="--x:46.2;--y:74.13" aria-label="Select position 26: Web infeed chute" aria-pressed="false">26</button><button class="hotspot" type="button" data-twin-hotspot data-n="27" style="--x:58.52;--y:34.31" aria-label="Select position 27: Scrap extraction fan" aria-pressed="false">27</button><button class="hotspot" type="button" data-twin-hotspot data-n="28" style="--x:37.39;--y:38.23" aria-label="Select position 28: Chopper extractor support" aria-pressed="false">28</button><button class="hotspot" type="button" data-twin-hotspot data-n="29" style="--x:40.14;--y:22.39" aria-label="Select position 29: Chopper extractor 30-42" aria-pressed="false">29</button>
-      </div>
-    </div>
-  </dialog>
-
-  <script type="application/json" id="twin-config">{"initial":"15","labels":{"positionOf":"Position {n} of 29","notNumbered":"Hose listed in the parts table; not numbered in this drawing."},"parts":[{"n":1,"code":"2.045.0032","it":"TELAIO MD3000 SX","name":"Main frame","note":"The base frame that carries the main assemblies.","qty":1,"x":80.28,"y":20.33},{"n":2,"code":"2.000.0053","it":"COMPLESSIVO PRESSA MD3000 SX MW","name":"Press assembly","note":"The main press unit for bag forming.","qty":1,"x":36.51,"y":71.5},{"n":3,"code":"2.015.0030","it":"MAGAZZINO SACCHETTI BASE SX","name":"Bag magazine base","note":"Holds the flat bag magazine at the infeed side.","qty":1,"x":71.51,"y":68.84},{"n":4,"code":"3.035.0198","it":"SUPPORTO GUIDE ULC 63","name":"Guide support ULC 63","note":"Supports the ULC 63 linear guide.","qty":1,"x":67.52,"y":58.48},{"n":5,"code":"3.035.0145","it":"SUPPORTO GUIDE TLC 63","name":"Guide support TLC 63","note":"Supports the TLC 63 linear guide.","qty":1,"x":52.21,"y":68.31},{"n":6,"code":"3.085.0040","it":"MOTORIDUTTORE + LEVE CARRO","name":"Gearmotor + carriage levers","note":"Drives the carriage movement.","qty":1,"x":33.67,"y":55.22},{"n":7,"code":"3.085.0080","it":"MOTORIDUTTORE + LEVE INTRODUZIONE","name":"Gearmotor + infeed levers","note":"Drives the infeed movement.","qty":1,"x":63.92,"y":52.42},{"n":8,"code":"3.005.0058","it":"STAFFA PORTA SENSORE 0 INTRODUZIONE","name":"Zero-position infeed sensor bracket","note":"Holds the zero-position infeed sensor.","qty":1,"x":58.07,"y":49.23},{"n":9,"code":"2.055.0014","it":"PRELIEVO SACCHETTI BASE","name":"Bag pick-up base","note":"Base for the bag pick-up unit.","qty":1,"x":63.24,"y":63.63},{"n":10,"code":"3.085.0081","it":"MOTORIDUTTORE + LEVE PRELIEVO","name":"Gearmotor + pick-up levers","note":"Drives the bag pick-up movement.","qty":1,"x":61.08,"y":72.53},{"n":11,"code":"3.005.0062","it":"STAFFE PORTA SENSORI PRELIEVO SACCHETTI","name":"Bag pick-up sensor brackets","note":"Carry the sensors for the bag pick-up station.","qty":1,"x":67.08,"y":63.89},{"n":12,"code":"2.035.0042","it":"CARRO 720 MW","name":"Carriage 720 MW","note":"The 720 mm carriage on the linear assembly.","qty":1,"x":58.52,"y":65.78},{"n":13,"code":"2.080.0021","it":"ASSIEME CASTELLO SUPERIORE LINEARE MD SX (MW)","name":"Upper linear frame assembly","note":"The upper linear frame and its guide assembly.","qty":1,"x":49.56,"y":36.87},{"n":14,"code":"3.165.0013","it":"CANALINA ELETTRICA MD3000SX","name":"Electrical trunking","note":"Routes cables along the machine frame.","qty":1,"x":65.2,"y":54.3},{"n":15,"code":"2.040.0027","it":"MAGAZZINO ROTANTE BASE MD3000SX","name":"Rotating magazine base","note":"The base of the rotating bag magazine.","qty":1,"x":57.21,"y":28.57},{"n":16,"code":"3.210.0003","it":"POSIZIONATORE MAGAZZINO ROTANTE","name":"Rotating magazine positioner","note":"Positions the rotating magazine.","qty":1,"x":54.8,"y":49.23},{"n":17,"code":"3.085.0028","it":"MOTORIDUTTORE 300 L2 51.9 HC P90 O + BN 90S 6POLI 0.75KW","name":"Gearmotor 0.75 kW","note":"Drives the rotating magazine; 6-pole 0.75 kW gearmotor.","qty":1,"x":54.3,"y":53.8},{"n":18,"code":"3.380.0016","it":"PROTEZIONE MAGAZZINO ROTANTE MD3000SX","name":"Rotating magazine guard","note":"The guard around the rotating magazine.","qty":1,"x":59.87,"y":6.46},{"n":19,"code":"2.070.0007","it":"NASTRO USCITA PRODOTTO","name":"Product outfeed belt","note":"Carries the finished product away.","qty":1,"x":48.19,"y":45.47},{"n":20,"code":"2.115.0007","it":"CESTO SFRIDO SACCHETTI INOX","name":"Stainless bag scrap basket","note":"Collects bag scrap in stainless steel.","qty":1,"x":34.73,"y":35.59},{"n":21,"code":"4.090.0358","it":"LAMIERA FISSAGGIO QUADRO ELETTRICO L=303","name":"Electrical panel mounting plate","note":"Mounting plate for the electrical panel, 303 mm.","qty":2,"x":32.79,"y":41.68},{"n":22,"code":"2.060.0012","it":"INTRODUZIONE BASE","name":"Infeed base","note":"The base of the infeed section.","qty":1,"x":64.46,"y":36.29},{"n":23,"code":"2.090.0009","it":"ASSIEME PROTEZIONE INSONORIZZANTE MD3000SX","name":"Soundproofing guard assembly","note":"The soundproofing enclosure around the machine.","qty":1,"x":10.61,"y":69.97},{"n":24,"code":"3.155.0004","it":"SERBATOIO ARIA PRESSA","name":"Press air tank","note":"Air receiver for the press.","qty":1,"x":39.33,"y":67.9},{"n":25,"code":"3.160.0007","it":"CANALA ARIA COMPRESSA MD3000SX MW","name":"Compressed air duct","note":"Routes compressed air along the machine.","qty":1,"x":25.01,"y":56.92},{"n":26,"code":"2.075.0013","it":"SCIVOLO ENTRATA FALDA SX","name":"Web infeed chute","note":"Guides the web into the infeed.","qty":1,"x":46.2,"y":74.13},{"n":27,"code":"2.115.0006","it":"VENTOLA ASPIRAZIONE SFRIDO SX","name":"Scrap extraction fan","note":"Extracts scrap from the cutting area.","qty":1,"x":58.52,"y":34.31},{"n":28,"code":"4.200.0412","it":"SUPPORTO ASPIRATORE CHOPPER 30/42 SX","name":"Chopper extractor support","note":"Supports the chopper extraction unit.","qty":1,"x":37.39,"y":38.23},{"n":29,"code":"3.235.0005","it":"ASPIRATORE CHOPPER 30-42 CON BOCCHETTE INGRESSO-USCITA","name":"Chopper extractor 30-42","note":"Extractor with inlet and outlet nozzles.","qty":1,"x":40.14,"y":22.39},{"n":30,"code":"4.695.0002","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Bag scrap extraction hose Ø80","note":"Extraction hose for bag scrap.","qty":1},{"n":31,"code":"4.695.0003","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Bag scrap extraction hose Ø80","note":"Extraction hose for bag scrap.","qty":1},{"n":32,"code":"4.695.0004","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Bag scrap extraction hose Ø80","note":"Extraction hose for bag scrap.","qty":1},{"n":33,"code":"4.695.0020","it":"TUBO ASPIRAZIONE SFRIDI COTONE Ø140","name":"Cotton scrap extraction hose Ø140","note":"Extraction hose for cotton scrap.","qty":1},{"n":34,"code":"4.695.0005","it":"TUBO ASPIRAZIONE SFRIDI COTONE Ø140","name":"Cotton scrap extraction hose Ø140","note":"Extraction hose for cotton scrap.","qty":1},{"n":35,"code":"4.695.0006","it":"TUBO ASPIRAZIONE POLVERI COTONE COTONE Ø60","name":"Cotton dust extraction hose Ø60","note":"Extraction hose for cotton dust.","qty":1},{"n":36,"code":"4.695.0021","it":"TUBO ASPIRAZIONE POLVERI COTONE COTONE Ø60","name":"Cotton dust extraction hose Ø60","note":"Extraction hose for cotton dust.","qty":1}]}</script>
+<section aria-labelledby="twin-title" class="section twin-section" id="twin">
+<div class="wrap">
+<div class="twin-head reveal">
+<div>
+<span class="eyebrow">Digital twin / ACM 17</span>
+<h2 id="twin-title">Open the machine. Not the manual.</h2>
+</div>
+<div>
+<p class="lede">ACM 17, a real MD 3100 SX parts catalogue. Click a numbered position on the exploded drawing to see the part, its code and how many the machine needs. This is the digital twin at work, not a video of it.</p>
+<div class="twin-stats">
+<div class="twin-stat"><strong>29</strong><span>numbered positions</span></div><div class="twin-stat"><strong>36</strong><span>part references</span></div><div class="twin-stat"><strong>1</strong><span>machine, opened up</span></div>
+</div>
+</div>
+</div>
+<div class="twin-shell reveal" data-twin="">
+<div class="twin-drawing-panel">
+<div class="twin-toolbar">
+<span class="twin-toolbar-label">ACM 17 · MD 3100 SX · Digital twin / ACM 17</span>
+<button class="btn btn-sm" data-open-twin="" type="button">Open full screen <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg></button>
+</div>
+<div class="twin-canvas">
+<img alt="Exploded parts drawing of the ACM 17 MD 3100 SX machine" decoding="async" height="2264" loading="lazy" src="./assets/img/acm17-drawing.webp" width="2400"/>
+<button aria-label="Select position 1: Main frame" aria-pressed="false" class="hotspot" data-n="1" data-twin-hotspot="" style="--x:80.28;--y:20.33" type="button">1</button><button aria-label="Select position 2: Press assembly" aria-pressed="false" class="hotspot" data-n="2" data-twin-hotspot="" style="--x:36.51;--y:71.5" type="button">2</button><button aria-label="Select position 3: Bag magazine base" aria-pressed="false" class="hotspot" data-n="3" data-twin-hotspot="" style="--x:71.51;--y:68.84" type="button">3</button><button aria-label="Select position 4: Guide support ULC 63" aria-pressed="false" class="hotspot" data-n="4" data-twin-hotspot="" style="--x:67.52;--y:58.48" type="button">4</button><button aria-label="Select position 5: Guide support TLC 63" aria-pressed="false" class="hotspot" data-n="5" data-twin-hotspot="" style="--x:52.21;--y:68.31" type="button">5</button><button aria-label="Select position 6: Gearmotor + carriage levers" aria-pressed="false" class="hotspot" data-n="6" data-twin-hotspot="" style="--x:33.67;--y:55.22" type="button">6</button><button aria-label="Select position 7: Gearmotor + infeed levers" aria-pressed="false" class="hotspot" data-n="7" data-twin-hotspot="" style="--x:63.92;--y:52.42" type="button">7</button><button aria-label="Select position 8: Zero-position infeed sensor bracket" aria-pressed="false" class="hotspot" data-n="8" data-twin-hotspot="" style="--x:58.07;--y:49.23" type="button">8</button><button aria-label="Select position 9: Bag pick-up base" aria-pressed="false" class="hotspot" data-n="9" data-twin-hotspot="" style="--x:63.24;--y:63.63" type="button">9</button><button aria-label="Select position 10: Gearmotor + pick-up levers" aria-pressed="false" class="hotspot" data-n="10" data-twin-hotspot="" style="--x:61.08;--y:72.53" type="button">10</button><button aria-label="Select position 11: Bag pick-up sensor brackets" aria-pressed="false" class="hotspot" data-n="11" data-twin-hotspot="" style="--x:67.08;--y:63.89" type="button">11</button><button aria-label="Select position 12: Carriage 720 MW" aria-pressed="false" class="hotspot" data-n="12" data-twin-hotspot="" style="--x:58.52;--y:65.78" type="button">12</button><button aria-label="Select position 13: Upper linear frame assembly" aria-pressed="false" class="hotspot" data-n="13" data-twin-hotspot="" style="--x:49.56;--y:36.87" type="button">13</button><button aria-label="Select position 14: Electrical trunking" aria-pressed="false" class="hotspot" data-n="14" data-twin-hotspot="" style="--x:65.2;--y:54.3" type="button">14</button><button aria-label="Select position 15: Rotating magazine base" aria-pressed="false" class="hotspot" data-n="15" data-twin-hotspot="" style="--x:57.21;--y:28.57" type="button">15</button><button aria-label="Select position 16: Rotating magazine positioner" aria-pressed="false" class="hotspot" data-n="16" data-twin-hotspot="" style="--x:54.8;--y:49.23" type="button">16</button><button aria-label="Select position 17: Gearmotor 0.75 kW" aria-pressed="false" class="hotspot" data-n="17" data-twin-hotspot="" style="--x:54.3;--y:53.8" type="button">17</button><button aria-label="Select position 18: Rotating magazine guard" aria-pressed="false" class="hotspot" data-n="18" data-twin-hotspot="" style="--x:59.87;--y:6.46" type="button">18</button><button aria-label="Select position 19: Product outfeed belt" aria-pressed="false" class="hotspot" data-n="19" data-twin-hotspot="" style="--x:48.19;--y:45.47" type="button">19</button><button aria-label="Select position 20: Stainless bag scrap basket" aria-pressed="false" class="hotspot" data-n="20" data-twin-hotspot="" style="--x:34.73;--y:35.59" type="button">20</button><button aria-label="Select position 21: Electrical panel mounting plate" aria-pressed="false" class="hotspot" data-n="21" data-twin-hotspot="" style="--x:32.79;--y:41.68" type="button">21</button><button aria-label="Select position 22: Infeed base" aria-pressed="false" class="hotspot" data-n="22" data-twin-hotspot="" style="--x:64.46;--y:36.29" type="button">22</button><button aria-label="Select position 23: Soundproofing guard assembly" aria-pressed="false" class="hotspot" data-n="23" data-twin-hotspot="" style="--x:10.61;--y:69.97" type="button">23</button><button aria-label="Select position 24: Press air tank" aria-pressed="false" class="hotspot" data-n="24" data-twin-hotspot="" style="--x:39.33;--y:67.9" type="button">24</button><button aria-label="Select position 25: Compressed air duct" aria-pressed="false" class="hotspot" data-n="25" data-twin-hotspot="" style="--x:25.01;--y:56.92" type="button">25</button><button aria-label="Select position 26: Web infeed chute" aria-pressed="false" class="hotspot" data-n="26" data-twin-hotspot="" style="--x:46.2;--y:74.13" type="button">26</button><button aria-label="Select position 27: Scrap extraction fan" aria-pressed="false" class="hotspot" data-n="27" data-twin-hotspot="" style="--x:58.52;--y:34.31" type="button">27</button><button aria-label="Select position 28: Chopper extractor support" aria-pressed="false" class="hotspot" data-n="28" data-twin-hotspot="" style="--x:37.39;--y:38.23" type="button">28</button><button aria-label="Select position 29: Chopper extractor 30-42" aria-pressed="false" class="hotspot" data-n="29" data-twin-hotspot="" style="--x:40.14;--y:22.39" type="button">29</button>
+</div>
+<p class="twin-drawing-note">Manufacturer drawing from the ACM 17 parts catalogue. Demonstration data.</p>
+</div>
+<aside aria-live="polite" class="twin-panel">
+<div class="twin-panel-top">
+<span class="eyebrow">Selected position</span>
+<span class="twin-count" id="twin-count">Position 15 of 29</span>
+</div>
+<div class="twin-number" id="twin-pos">15</div>
+<h3 id="twin-name">Rotating magazine base</h3>
+<dl class="twin-meta">
+<div><dt>Part number</dt><dd class="mono" id="twin-code">2.040.0027</dd></div>
+<div><dt>Quantity per machine</dt><dd id="twin-qty">1</dd></div>
+<div><dt>Manufacturer description</dt><dd class="mono" id="twin-it">MAGAZZINO ROTANTE BASE MD3000SX</dd></div>
+<div><dt>What it does</dt><dd id="twin-note">The base of the rotating bag magazine.</dd></div>
+</dl>
+<div class="twin-panel-actions">
+<button class="btn btn-light-outline btn-sm" data-twin-prev="" type="button">← Previous</button>
+<button class="btn btn-light-outline btn-sm" data-twin-next="" type="button">Next →</button>
+</div>
+<button class="btn btn-light-outline btn-sm twin-browse" data-open-bom="" type="button">Browse all 36 parts</button>
+</aside>
+</div>
+</div>
+<dialog aria-labelledby="bom-title" class="bom-dialog" id="bom-dialog">
+<div class="dialog-head">
+<div>
+<h3 id="bom-title">ACM 17 · all parts</h3>
+<p>36 part references in the main assembly. Select a row to open it on the drawing.</p>
+</div>
+<button aria-label="Close" class="icon-btn dialog-close" data-close-dialog="" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
+</div>
+<div class="bom-search-wrap">
+<label class="sr-only" for="bom-search">Search code or description</label>
+<input autocomplete="off" class="bom-search" id="bom-search" placeholder="Search code or description" type="search"/>
+</div>
+<div class="bom-scroll">
+<table class="bom-table">
+<thead>
+<tr>
+<th scope="col">No.</th>
+<th scope="col">Part number</th>
+<th scope="col">Description</th>
+<th scope="col" style="text-align:right">Qty</th>
+<th scope="col"></th>
+</tr>
+</thead>
+<tbody>
+<tr data-bom-row="" data-search="1 2.045.0032 main frame основна рама telaio md3000 sx">
+<td class="num">1</td>
+<td class="code">2.045.0032</td>
+<td class="desc">Main frame</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="1" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="2 2.000.0053 press assembly пресов възел complessivo pressa md3000 sx mw">
+<td class="num">2</td>
+<td class="code">2.000.0053</td>
+<td class="desc">Press assembly</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="2" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="3 2.015.0030 bag magazine base основа на магазин за сашета magazzino sacchetti base sx">
+<td class="num">3</td>
+<td class="code">2.015.0030</td>
+<td class="desc">Bag magazine base</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="3" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="4 3.035.0198 guide support ulc 63 носач на водач ulc 63 supporto guide ulc 63">
+<td class="num">4</td>
+<td class="code">3.035.0198</td>
+<td class="desc">Guide support ULC 63</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="4" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="5 3.035.0145 guide support tlc 63 носач на водач tlc 63 supporto guide tlc 63">
+<td class="num">5</td>
+<td class="code">3.035.0145</td>
+<td class="desc">Guide support TLC 63</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="5" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="6 3.085.0040 gearmotor + carriage levers редуктор с лостове на каретката motoriduttore + leve carro">
+<td class="num">6</td>
+<td class="code">3.085.0040</td>
+<td class="desc">Gearmotor + carriage levers</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="6" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="7 3.085.0080 gearmotor + infeed levers редуктор с лостове на подаването motoriduttore + leve introduzione">
+<td class="num">7</td>
+<td class="code">3.085.0080</td>
+<td class="desc">Gearmotor + infeed levers</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="7" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="8 3.005.0058 zero-position infeed sensor bracket скоба на сензор за нулево положение staffa porta sensore 0 introduzione">
+<td class="num">8</td>
+<td class="code">3.005.0058</td>
+<td class="desc">Zero-position infeed sensor bracket</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="8" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="9 2.055.0014 bag pick-up base основа на вземане на сашета prelievo sacchetti base">
+<td class="num">9</td>
+<td class="code">2.055.0014</td>
+<td class="desc">Bag pick-up base</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="9" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="10 3.085.0081 gearmotor + pick-up levers редуктор с лостове за вземане motoriduttore + leve prelievo">
+<td class="num">10</td>
+<td class="code">3.085.0081</td>
+<td class="desc">Gearmotor + pick-up levers</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="10" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="11 3.005.0062 bag pick-up sensor brackets скоби на сензори за вземане staffe porta sensori prelievo sacchetti">
+<td class="num">11</td>
+<td class="code">3.005.0062</td>
+<td class="desc">Bag pick-up sensor brackets</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="11" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="12 2.035.0042 carriage 720 mw каретка 720 mw carro 720 mw">
+<td class="num">12</td>
+<td class="code">2.035.0042</td>
+<td class="desc">Carriage 720 MW</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="12" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="13 2.080.0021 upper linear frame assembly горна линейна рама assieme castello superiore lineare md sx (mw)">
+<td class="num">13</td>
+<td class="code">2.080.0021</td>
+<td class="desc">Upper linear frame assembly</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="13" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="14 3.165.0013 electrical trunking електрическа канална система canalina elettrica md3000sx">
+<td class="num">14</td>
+<td class="code">3.165.0013</td>
+<td class="desc">Electrical trunking</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="14" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="15 2.040.0027 rotating magazine base основа на ротационен магазин magazzino rotante base md3000sx">
+<td class="num">15</td>
+<td class="code">2.040.0027</td>
+<td class="desc">Rotating magazine base</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="15" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="16 3.210.0003 rotating magazine positioner позиционер на ротационен магазин posizionatore magazzino rotante">
+<td class="num">16</td>
+<td class="code">3.210.0003</td>
+<td class="desc">Rotating magazine positioner</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="16" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="17 3.085.0028 gearmotor 0.75 kw редуктор 0,75 kw motoriduttore 300 l2 51.9 hc p90 o + bn 90s 6poli 0.75kw">
+<td class="num">17</td>
+<td class="code">3.085.0028</td>
+<td class="desc">Gearmotor 0.75 kW</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="17" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="18 3.380.0016 rotating magazine guard защита на ротационен магазин protezione magazzino rotante md3000sx">
+<td class="num">18</td>
+<td class="code">3.380.0016</td>
+<td class="desc">Rotating magazine guard</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="18" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="19 2.070.0007 product outfeed belt изходяща лента за продукта nastro uscita prodotto">
+<td class="num">19</td>
+<td class="code">2.070.0007</td>
+<td class="desc">Product outfeed belt</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="19" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="20 2.115.0007 stainless bag scrap basket кош за отпадъчни сашета, inox cesto sfrido sacchetti inox">
+<td class="num">20</td>
+<td class="code">2.115.0007</td>
+<td class="desc">Stainless bag scrap basket</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="20" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="21 4.090.0358 electrical panel mounting plate монтажна плоча за електротабло lamiera fissaggio quadro elettrico l=303">
+<td class="num">21</td>
+<td class="code">4.090.0358</td>
+<td class="desc">Electrical panel mounting plate</td>
+<td class="qty">2</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="21" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="22 2.060.0012 infeed base основа на подаването introduzione base">
+<td class="num">22</td>
+<td class="code">2.060.0012</td>
+<td class="desc">Infeed base</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="22" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="23 2.090.0009 soundproofing guard assembly шумоизолиращ кожух assieme protezione insonorizzante md3000sx">
+<td class="num">23</td>
+<td class="code">2.090.0009</td>
+<td class="desc">Soundproofing guard assembly</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="23" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="24 3.155.0004 press air tank въздушен резервоар на пресата serbatoio aria pressa">
+<td class="num">24</td>
+<td class="code">3.155.0004</td>
+<td class="desc">Press air tank</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="24" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="25 3.160.0007 compressed air duct канал за сгъстен въздух canala aria compressa md3000sx mw">
+<td class="num">25</td>
+<td class="code">3.160.0007</td>
+<td class="desc">Compressed air duct</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="25" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="26 2.075.0013 web infeed chute входен улей за материала scivolo entrata falda sx">
+<td class="num">26</td>
+<td class="code">2.075.0013</td>
+<td class="desc">Web infeed chute</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="26" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="27 2.115.0006 scrap extraction fan вентилатор за изсмукване на отпадъци ventola aspirazione sfrido sx">
+<td class="num">27</td>
+<td class="code">2.115.0006</td>
+<td class="desc">Scrap extraction fan</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="27" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="28 4.200.0412 chopper extractor support носач на изсмукващия чопър supporto aspiratore chopper 30/42 sx">
+<td class="num">28</td>
+<td class="code">4.200.0412</td>
+<td class="desc">Chopper extractor support</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="28" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="29 3.235.0005 chopper extractor 30-42 изсмукващ чопър 30-42 aspiratore chopper 30-42 con bocchette ingresso-uscita">
+<td class="num">29</td>
+<td class="code">3.235.0005</td>
+<td class="desc">Chopper extractor 30-42</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="29" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="30 4.695.0002 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
+<td class="num">30</td>
+<td class="code">4.695.0002</td>
+<td class="desc">Bag scrap extraction hose Ø80</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="30" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="31 4.695.0003 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
+<td class="num">31</td>
+<td class="code">4.695.0003</td>
+<td class="desc">Bag scrap extraction hose Ø80</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="31" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="32 4.695.0004 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
+<td class="num">32</td>
+<td class="code">4.695.0004</td>
+<td class="desc">Bag scrap extraction hose Ø80</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="32" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="33 4.695.0020 cotton scrap extraction hose ø140 маркуч за памучни отпадъци ø140 tubo aspirazione sfridi cotone ø140">
+<td class="num">33</td>
+<td class="code">4.695.0020</td>
+<td class="desc">Cotton scrap extraction hose Ø140</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="33" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="34 4.695.0005 cotton scrap extraction hose ø140 маркуч за памучни отпадъци ø140 tubo aspirazione sfridi cotone ø140">
+<td class="num">34</td>
+<td class="code">4.695.0005</td>
+<td class="desc">Cotton scrap extraction hose Ø140</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="34" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="35 4.695.0006 cotton dust extraction hose ø60 маркуч за памучен прах ø60 tubo aspirazione polveri cotone cotone ø60">
+<td class="num">35</td>
+<td class="code">4.695.0006</td>
+<td class="desc">Cotton dust extraction hose Ø60</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="35" type="button">Open</button></td>
+</tr><tr data-bom-row="" data-search="36 4.695.0021 cotton dust extraction hose ø60 маркуч за памучен прах ø60 tubo aspirazione polveri cotone cotone ø60">
+<td class="num">36</td>
+<td class="code">4.695.0021</td>
+<td class="desc">Cotton dust extraction hose Ø60</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="36" type="button">Open</button></td>
+</tr>
+</tbody>
+</table>
+<p class="bom-empty" hidden="" id="bom-empty">No parts match that search.</p>
+</div>
+</dialog>
+<dialog aria-labelledby="twin-dialog-title" class="twin-dialog" id="twin-dialog">
+<div class="dialog-head">
+<div>
+<h3 id="twin-dialog-title">ACM 17 · MD 3100 SX</h3>
+</div>
+<button aria-label="Close" class="icon-btn dialog-close" data-close-dialog="" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
+</div>
+<div class="twin-dialog-body">
+<div aria-live="polite" class="twin-dialog-readout" id="twin-dialog-readout">
+<strong>15</strong>
+<span>Rotating magazine base</span>
+<span class="mono">2.040.0027</span>
+</div>
+<div class="twin-full-canvas">
+<img alt="Exploded parts drawing of the ACM 17 MD 3100 SX machine" decoding="async" height="2264" loading="lazy" src="./assets/img/acm17-drawing.webp" width="2400"/>
+<button aria-label="Select position 1: Main frame" aria-pressed="false" class="hotspot" data-n="1" data-twin-hotspot="" style="--x:80.28;--y:20.33" type="button">1</button><button aria-label="Select position 2: Press assembly" aria-pressed="false" class="hotspot" data-n="2" data-twin-hotspot="" style="--x:36.51;--y:71.5" type="button">2</button><button aria-label="Select position 3: Bag magazine base" aria-pressed="false" class="hotspot" data-n="3" data-twin-hotspot="" style="--x:71.51;--y:68.84" type="button">3</button><button aria-label="Select position 4: Guide support ULC 63" aria-pressed="false" class="hotspot" data-n="4" data-twin-hotspot="" style="--x:67.52;--y:58.48" type="button">4</button><button aria-label="Select position 5: Guide support TLC 63" aria-pressed="false" class="hotspot" data-n="5" data-twin-hotspot="" style="--x:52.21;--y:68.31" type="button">5</button><button aria-label="Select position 6: Gearmotor + carriage levers" aria-pressed="false" class="hotspot" data-n="6" data-twin-hotspot="" style="--x:33.67;--y:55.22" type="button">6</button><button aria-label="Select position 7: Gearmotor + infeed levers" aria-pressed="false" class="hotspot" data-n="7" data-twin-hotspot="" style="--x:63.92;--y:52.42" type="button">7</button><button aria-label="Select position 8: Zero-position infeed sensor bracket" aria-pressed="false" class="hotspot" data-n="8" data-twin-hotspot="" style="--x:58.07;--y:49.23" type="button">8</button><button aria-label="Select position 9: Bag pick-up base" aria-pressed="false" class="hotspot" data-n="9" data-twin-hotspot="" style="--x:63.24;--y:63.63" type="button">9</button><button aria-label="Select position 10: Gearmotor + pick-up levers" aria-pressed="false" class="hotspot" data-n="10" data-twin-hotspot="" style="--x:61.08;--y:72.53" type="button">10</button><button aria-label="Select position 11: Bag pick-up sensor brackets" aria-pressed="false" class="hotspot" data-n="11" data-twin-hotspot="" style="--x:67.08;--y:63.89" type="button">11</button><button aria-label="Select position 12: Carriage 720 MW" aria-pressed="false" class="hotspot" data-n="12" data-twin-hotspot="" style="--x:58.52;--y:65.78" type="button">12</button><button aria-label="Select position 13: Upper linear frame assembly" aria-pressed="false" class="hotspot" data-n="13" data-twin-hotspot="" style="--x:49.56;--y:36.87" type="button">13</button><button aria-label="Select position 14: Electrical trunking" aria-pressed="false" class="hotspot" data-n="14" data-twin-hotspot="" style="--x:65.2;--y:54.3" type="button">14</button><button aria-label="Select position 15: Rotating magazine base" aria-pressed="false" class="hotspot" data-n="15" data-twin-hotspot="" style="--x:57.21;--y:28.57" type="button">15</button><button aria-label="Select position 16: Rotating magazine positioner" aria-pressed="false" class="hotspot" data-n="16" data-twin-hotspot="" style="--x:54.8;--y:49.23" type="button">16</button><button aria-label="Select position 17: Gearmotor 0.75 kW" aria-pressed="false" class="hotspot" data-n="17" data-twin-hotspot="" style="--x:54.3;--y:53.8" type="button">17</button><button aria-label="Select position 18: Rotating magazine guard" aria-pressed="false" class="hotspot" data-n="18" data-twin-hotspot="" style="--x:59.87;--y:6.46" type="button">18</button><button aria-label="Select position 19: Product outfeed belt" aria-pressed="false" class="hotspot" data-n="19" data-twin-hotspot="" style="--x:48.19;--y:45.47" type="button">19</button><button aria-label="Select position 20: Stainless bag scrap basket" aria-pressed="false" class="hotspot" data-n="20" data-twin-hotspot="" style="--x:34.73;--y:35.59" type="button">20</button><button aria-label="Select position 21: Electrical panel mounting plate" aria-pressed="false" class="hotspot" data-n="21" data-twin-hotspot="" style="--x:32.79;--y:41.68" type="button">21</button><button aria-label="Select position 22: Infeed base" aria-pressed="false" class="hotspot" data-n="22" data-twin-hotspot="" style="--x:64.46;--y:36.29" type="button">22</button><button aria-label="Select position 23: Soundproofing guard assembly" aria-pressed="false" class="hotspot" data-n="23" data-twin-hotspot="" style="--x:10.61;--y:69.97" type="button">23</button><button aria-label="Select position 24: Press air tank" aria-pressed="false" class="hotspot" data-n="24" data-twin-hotspot="" style="--x:39.33;--y:67.9" type="button">24</button><button aria-label="Select position 25: Compressed air duct" aria-pressed="false" class="hotspot" data-n="25" data-twin-hotspot="" style="--x:25.01;--y:56.92" type="button">25</button><button aria-label="Select position 26: Web infeed chute" aria-pressed="false" class="hotspot" data-n="26" data-twin-hotspot="" style="--x:46.2;--y:74.13" type="button">26</button><button aria-label="Select position 27: Scrap extraction fan" aria-pressed="false" class="hotspot" data-n="27" data-twin-hotspot="" style="--x:58.52;--y:34.31" type="button">27</button><button aria-label="Select position 28: Chopper extractor support" aria-pressed="false" class="hotspot" data-n="28" data-twin-hotspot="" style="--x:37.39;--y:38.23" type="button">28</button><button aria-label="Select position 29: Chopper extractor 30-42" aria-pressed="false" class="hotspot" data-n="29" data-twin-hotspot="" style="--x:40.14;--y:22.39" type="button">29</button>
+</div>
+</div>
+</dialog>
+<script id="twin-config" type="application/json">{"initial":"15","labels":{"positionOf":"Position {n} of 29","notNumbered":"Hose listed in the parts table; not numbered in this drawing."},"parts":[{"n":1,"code":"2.045.0032","it":"TELAIO MD3000 SX","name":"Main frame","note":"The base frame that carries the main assemblies.","qty":1,"x":80.28,"y":20.33},{"n":2,"code":"2.000.0053","it":"COMPLESSIVO PRESSA MD3000 SX MW","name":"Press assembly","note":"The main press unit for bag forming.","qty":1,"x":36.51,"y":71.5},{"n":3,"code":"2.015.0030","it":"MAGAZZINO SACCHETTI BASE SX","name":"Bag magazine base","note":"Holds the flat bag magazine at the infeed side.","qty":1,"x":71.51,"y":68.84},{"n":4,"code":"3.035.0198","it":"SUPPORTO GUIDE ULC 63","name":"Guide support ULC 63","note":"Supports the ULC 63 linear guide.","qty":1,"x":67.52,"y":58.48},{"n":5,"code":"3.035.0145","it":"SUPPORTO GUIDE TLC 63","name":"Guide support TLC 63","note":"Supports the TLC 63 linear guide.","qty":1,"x":52.21,"y":68.31},{"n":6,"code":"3.085.0040","it":"MOTORIDUTTORE + LEVE CARRO","name":"Gearmotor + carriage levers","note":"Drives the carriage movement.","qty":1,"x":33.67,"y":55.22},{"n":7,"code":"3.085.0080","it":"MOTORIDUTTORE + LEVE INTRODUZIONE","name":"Gearmotor + infeed levers","note":"Drives the infeed movement.","qty":1,"x":63.92,"y":52.42},{"n":8,"code":"3.005.0058","it":"STAFFA PORTA SENSORE 0 INTRODUZIONE","name":"Zero-position infeed sensor bracket","note":"Holds the zero-position infeed sensor.","qty":1,"x":58.07,"y":49.23},{"n":9,"code":"2.055.0014","it":"PRELIEVO SACCHETTI BASE","name":"Bag pick-up base","note":"Base for the bag pick-up unit.","qty":1,"x":63.24,"y":63.63},{"n":10,"code":"3.085.0081","it":"MOTORIDUTTORE + LEVE PRELIEVO","name":"Gearmotor + pick-up levers","note":"Drives the bag pick-up movement.","qty":1,"x":61.08,"y":72.53},{"n":11,"code":"3.005.0062","it":"STAFFE PORTA SENSORI PRELIEVO SACCHETTI","name":"Bag pick-up sensor brackets","note":"Carry the sensors for the bag pick-up station.","qty":1,"x":67.08,"y":63.89},{"n":12,"code":"2.035.0042","it":"CARRO 720 MW","name":"Carriage 720 MW","note":"The 720 mm carriage on the linear assembly.","qty":1,"x":58.52,"y":65.78},{"n":13,"code":"2.080.0021","it":"ASSIEME CASTELLO SUPERIORE LINEARE MD SX (MW)","name":"Upper linear frame assembly","note":"The upper linear frame and its guide assembly.","qty":1,"x":49.56,"y":36.87},{"n":14,"code":"3.165.0013","it":"CANALINA ELETTRICA MD3000SX","name":"Electrical trunking","note":"Routes cables along the machine frame.","qty":1,"x":65.2,"y":54.3},{"n":15,"code":"2.040.0027","it":"MAGAZZINO ROTANTE BASE MD3000SX","name":"Rotating magazine base","note":"The base of the rotating bag magazine.","qty":1,"x":57.21,"y":28.57},{"n":16,"code":"3.210.0003","it":"POSIZIONATORE MAGAZZINO ROTANTE","name":"Rotating magazine positioner","note":"Positions the rotating magazine.","qty":1,"x":54.8,"y":49.23},{"n":17,"code":"3.085.0028","it":"MOTORIDUTTORE 300 L2 51.9 HC P90 O + BN 90S 6POLI 0.75KW","name":"Gearmotor 0.75 kW","note":"Drives the rotating magazine; 6-pole 0.75 kW gearmotor.","qty":1,"x":54.3,"y":53.8},{"n":18,"code":"3.380.0016","it":"PROTEZIONE MAGAZZINO ROTANTE MD3000SX","name":"Rotating magazine guard","note":"The guard around the rotating magazine.","qty":1,"x":59.87,"y":6.46},{"n":19,"code":"2.070.0007","it":"NASTRO USCITA PRODOTTO","name":"Product outfeed belt","note":"Carries the finished product away.","qty":1,"x":48.19,"y":45.47},{"n":20,"code":"2.115.0007","it":"CESTO SFRIDO SACCHETTI INOX","name":"Stainless bag scrap basket","note":"Collects bag scrap in stainless steel.","qty":1,"x":34.73,"y":35.59},{"n":21,"code":"4.090.0358","it":"LAMIERA FISSAGGIO QUADRO ELETTRICO L=303","name":"Electrical panel mounting plate","note":"Mounting plate for the electrical panel, 303 mm.","qty":2,"x":32.79,"y":41.68},{"n":22,"code":"2.060.0012","it":"INTRODUZIONE BASE","name":"Infeed base","note":"The base of the infeed section.","qty":1,"x":64.46,"y":36.29},{"n":23,"code":"2.090.0009","it":"ASSIEME PROTEZIONE INSONORIZZANTE MD3000SX","name":"Soundproofing guard assembly","note":"The soundproofing enclosure around the machine.","qty":1,"x":10.61,"y":69.97},{"n":24,"code":"3.155.0004","it":"SERBATOIO ARIA PRESSA","name":"Press air tank","note":"Air receiver for the press.","qty":1,"x":39.33,"y":67.9},{"n":25,"code":"3.160.0007","it":"CANALA ARIA COMPRESSA MD3000SX MW","name":"Compressed air duct","note":"Routes compressed air along the machine.","qty":1,"x":25.01,"y":56.92},{"n":26,"code":"2.075.0013","it":"SCIVOLO ENTRATA FALDA SX","name":"Web infeed chute","note":"Guides the web into the infeed.","qty":1,"x":46.2,"y":74.13},{"n":27,"code":"2.115.0006","it":"VENTOLA ASPIRAZIONE SFRIDO SX","name":"Scrap extraction fan","note":"Extracts scrap from the cutting area.","qty":1,"x":58.52,"y":34.31},{"n":28,"code":"4.200.0412","it":"SUPPORTO ASPIRATORE CHOPPER 30/42 SX","name":"Chopper extractor support","note":"Supports the chopper extraction unit.","qty":1,"x":37.39,"y":38.23},{"n":29,"code":"3.235.0005","it":"ASPIRATORE CHOPPER 30-42 CON BOCCHETTE INGRESSO-USCITA","name":"Chopper extractor 30-42","note":"Extractor with inlet and outlet nozzles.","qty":1,"x":40.14,"y":22.39},{"n":30,"code":"4.695.0002","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Bag scrap extraction hose Ø80","note":"Extraction hose for bag scrap.","qty":1},{"n":31,"code":"4.695.0003","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Bag scrap extraction hose Ø80","note":"Extraction hose for bag scrap.","qty":1},{"n":32,"code":"4.695.0004","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Bag scrap extraction hose Ø80","note":"Extraction hose for bag scrap.","qty":1},{"n":33,"code":"4.695.0020","it":"TUBO ASPIRAZIONE SFRIDI COTONE Ø140","name":"Cotton scrap extraction hose Ø140","note":"Extraction hose for cotton scrap.","qty":1},{"n":34,"code":"4.695.0005","it":"TUBO ASPIRAZIONE SFRIDI COTONE Ø140","name":"Cotton scrap extraction hose Ø140","note":"Extraction hose for cotton scrap.","qty":1},{"n":35,"code":"4.695.0006","it":"TUBO ASPIRAZIONE POLVERI COTONE COTONE Ø60","name":"Cotton dust extraction hose Ø60","note":"Extraction hose for cotton dust.","qty":1},{"n":36,"code":"4.695.0021","it":"TUBO ASPIRAZIONE POLVERI COTONE COTONE Ø60","name":"Cotton dust extraction hose Ø60","note":"Extraction hose for cotton dust.","qty":1}]}</script>
 </section>
-<section class="section section-3d" id="part3d" aria-labelledby="viewer-title">
-  <div class="wrap">
-    <div class="split-head reveal">
-      <div>
-        <span class="eyebrow">3D part viewer</span>
-        <h2 id="viewer-title">A part you can turn in your hand.</h2>
-      </div>
-      <div class="split-side">
-        <p class="lede">This is the real 3D model of part 100263 from the PartPulse catalogue, not a marketing render. Drag to rotate, scroll to zoom, and open it full screen.</p>
-      </div>
-    </div>
-    <div class="model-layout reveal">
-      <div class="model-stage">
-        <model-viewer
-          id="part-viewer"
-          src="./assets/models/100263.glb"
-          alt="Държач Глави Принтери 100263 markem ENM6206"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="1800"
-          rotation-per-second="16deg"
-          camera-orbit="35deg 70deg 110%"
-          min-camera-orbit="auto 0deg auto"
-          max-camera-orbit="auto 100deg auto"
-          field-of-view="30deg"
-          environment-image="neutral"
-          shadow-intensity="0.7"
-          exposure="1"
-          touch-action="pan-y"
-          loading="eager">
-        </model-viewer>
-        <div class="model-loading" aria-hidden="false">
-          <span class="spinner" aria-hidden="true"></span>
-          <span>Loading 3D model</span>
-        </div>
-        <div class="model-toolbar">
-          <button class="model-tool" type="button" data-model-fullscreen aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg></button>
-          <button class="model-tool" type="button" data-model-reset aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"></path><path d="M3 3v5h5"></path></svg></button>
-        </div>
-        <div class="model-hint">Drag to rotate · Scroll to zoom</div>
-        <div class="model-error" hidden>The 3D model could not load in this browser.</div>
-      </div>
-      <aside class="part-card">
-        <span class="part-number">3D part viewer</span>
-        <h3>Държач Глави Принтери 100263 markem ENM6206</h3>
-        <p class="part-subtitle">Print-head holder · Markem-Imaje</p>
-        <dl class="part-meta">
-          <div><dt>Part number</dt><dd class="mono">100263</dd></div>
-          <div><dt>Manufacturer</dt><dd>Markem-Imaje</dd></div>
-          <div><dt>Category</dt><dd>Fasteners</dd></div>
-          <div><dt>Model</dt><dd>3D model from the catalogue</dd></div>
-        </dl>
-        <p class="part-note">Public demo shows part identity and geometry only. No stock or cost data is shown.</p>
-      </aside>
-    </div>
-  </div>
+<section aria-labelledby="viewer-title" class="section section-3d" id="part3d">
+<div class="wrap">
+<div class="split-head reveal">
+<div>
+<span class="eyebrow">3D part viewer</span>
+<h2 id="viewer-title">A part you can turn in your hand.</h2>
+</div>
+<div class="split-side">
+<p class="lede">This is the real 3D model of part 100263 from the PartPulse catalogue, not a marketing render. Drag to rotate, scroll to zoom, and open it full screen.</p>
+</div>
+</div>
+<div class="model-layout reveal">
+<div class="model-stage">
+<model-viewer alt="Държач Глави Принтери 100263 markem ENM6206" auto-rotate="" auto-rotate-delay="1800" camera-controls="" camera-orbit="35deg 70deg 110%" environment-image="neutral" exposure="1" field-of-view="30deg" id="part-viewer" loading="eager" max-camera-orbit="auto 100deg auto" min-camera-orbit="auto 0deg auto" rotation-per-second="16deg" shadow-intensity="0.7" src="./assets/models/100263.glb" touch-action="pan-y">
+</model-viewer>
+<div aria-hidden="false" class="model-loading">
+<span aria-hidden="true" class="spinner"></span>
+<span>Loading 3D model</span>
+</div>
+<div class="model-toolbar">
+<button aria-label="Full screen" class="model-tool" data-model-fullscreen="" title="Full screen" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg></button>
+<button aria-label="Reset view" class="model-tool" data-model-reset="" title="Reset view" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+</div>
+<div class="model-hint">Drag to rotate · Scroll to zoom</div>
+<div class="model-error" hidden="">The 3D model could not load in this browser.</div>
+</div>
+<aside class="part-card">
+<span class="part-number">3D part viewer</span>
+<h3>Държач Глави Принтери 100263 markem ENM6206</h3>
+<p class="part-subtitle">Print-head holder · Markem-Imaje</p>
+<dl class="part-meta">
+<div><dt>Part number</dt><dd class="mono">100263</dd></div>
+<div><dt>Manufacturer</dt><dd>Markem-Imaje</dd></div>
+<div><dt>Category</dt><dd>Fasteners</dd></div>
+<div><dt>Model</dt><dd>3D model from the catalogue</dd></div>
+</dl>
+<p class="part-note">Public demo shows part identity and geometry only. No stock or cost data is shown.</p>
+</aside>
+</div>
+</div>
 </section>
-<section class="section section-orders" id="orders" aria-labelledby="orders-title">
-  <div class="wrap">
-    <div class="split-head reveal">
-      <div>
-        <span class="eyebrow">02 / PartPulse Orders</span>
-        <h2 id="orders-title">One request. From photo to hand.</h2>
-      </div>
-      <div class="split-side">
-        <p class="lede">A technician asks for a part from a phone. Purchasing compares suppliers, gets the offer approved, orders, receives and hands over. Everyone follows the same request number, so nobody has to phone to ask where it is.</p>
-        <span class="status-pill">December 2026 release</span>
-      </div>
-    </div>
-    <blockquote class="orders-quote reveal">One request number, from the technician's photo to the part in their hand.</blockquote>
-    <div class="workflow reveal">
-      <article class="workflow-step">
-        <span class="step-num">01</span>
-        <h3>Request</h3>
-        <p>Photo, picture catalogue or code; quantity, machine and needed-by date. A stopped machine can jump the queue.</p>
-      </article><article class="workflow-step">
-        <span class="step-num">02</span>
-        <h3>RFQ</h3>
-        <p>One request to several suppliers, with their offers side by side.</p>
-      </article><article class="workflow-step">
-        <span class="step-num">03</span>
-        <h3>Approval</h3>
-        <p>On screen, or record a quote signed on paper.</p>
-      </article><article class="workflow-step">
-        <span class="step-num">04</span>
-        <h3>Purchase order</h3>
-        <p>Bulgarian and English PDF, generated from the approved prices.</p>
-      </article><article class="workflow-step">
-        <span class="step-num">05</span>
-        <h3>Delivery</h3>
-        <p>Split quantities across suppliers; receive and hand over separately.</p>
-      </article><article class="workflow-step">
-        <span class="step-num">06</span>
-        <h3>Handover</h3>
-        <p>The technician gets the part, and the record stays with the order.</p>
-      </article>
-    </div>
-    <div class="feature-grid feature-grid--orders reveal">
-      <article class="feature">
-        <h3>One request, several suppliers</h3>
-        <p>Split a quantity across up to 20 suppliers, each with its own price, currency, date and progress. The technician still sees one request.</p>
-      </article><article class="feature">
-        <h3>Received is not handed over</h3>
-        <p>Partial receipts and handovers are counted separately, so it is clear what the supplier still owes and what is waiting on the shelf.</p>
-      </article><article class="feature">
-        <h3>Problems stay with the order</h3>
-        <p>A damaged, wrong or missing item can be reported with a photo, even after handover, then followed up, resolved or reopened.</p>
-      </article><article class="feature">
-        <h3>External repairs</h3>
-        <p>A shaft or a welding torch sent to an outside workshop: conversation, photos, transport, expected return, costs and documents in one place.</p>
-      </article><article class="feature">
-        <h3>Supplier advice from your own purchases</h3>
-        <p>Up to three ranked suppliers with the reasons shown: past price, delivery times, open problems, corrections. The buyer decides.</p>
-      </article><article class="feature">
-        <h3>Paper or digital approval</h3>
-        <p>Sign on screen, or record a quote signed on paper with the corrected quantities. Internal approval with an audit trail, not a qualified electronic signature.</p>
-      </article>
-    </div>
-    <div class="orders-gallery reveal" data-orders-gallery>
-      <div class="gallery-stage" id="orders-stage" role="tabpanel" aria-live="polite">
-        <img id="orders-image" src="./assets/img/orders-balances.png" alt="PartPulse Orders screen with two suppliers on one request, demonstration data" loading="lazy" decoding="async">
-        <div class="gallery-caption">
-          <span id="orders-caption">Two suppliers, one request: who still owes what.</span>
-          <span class="chip">Demonstration data</span>
-        </div>
-      </div>
-      <div class="gallery-tabs" role="tablist" aria-label="02 / PartPulse Orders">
-        <button class="gallery-tab" id="orders-tab-0" type="button" role="tab" aria-selected="true" aria-controls="orders-stage" tabindex="0" data-img="./assets/img/orders-balances.png" data-alt="PartPulse Orders screen with two suppliers on one request, demonstration data" data-caption="Two suppliers, one request: who still owes what."><span class="idx">01</span><span>Supplier balances</span></button><button class="gallery-tab" id="orders-tab-1" type="button" role="tab" aria-selected="false" aria-controls="orders-stage" tabindex="-1" data-img="./assets/img/orders-advice.png" data-alt="PartPulse Orders supplier advice screen with past price and delivery information" data-caption="Past price, delivery time and open problems, side by side."><span class="idx">02</span><span>Supplier advice</span></button><button class="gallery-tab" id="orders-tab-2" type="button" role="tab" aria-selected="false" aria-controls="orders-stage" tabindex="-1" data-img="./assets/img/orders-split.png" data-alt="PartPulse Orders split delivery screen for bearings, demonstration data" data-caption="Split the quantity, keep one request number."><span class="idx">03</span><span>Split delivery</span></button><button class="gallery-tab" id="orders-tab-3" type="button" role="tab" aria-selected="false" aria-controls="orders-stage" tabindex="-1" data-img="./assets/img/orders-problem.png" data-alt="PartPulse Orders damaged bearing report, demonstration data" data-caption="A problem found during fitting stays with the order."><span class="idx">04</span><span>Delivery problem</span></button><button class="gallery-tab" id="orders-tab-4" type="button" role="tab" aria-selected="false" aria-controls="orders-stage" tabindex="-1" data-img="./assets/img/orders-repair.png" data-alt="PartPulse Orders external repair record for a shaft, demonstration data" data-caption="Conversation, movement and costs in one place."><span class="idx">05</span><span>External repair</span></button><button class="gallery-tab" id="orders-tab-5" type="button" role="tab" aria-selected="false" aria-controls="orders-stage" tabindex="-1" data-img="./assets/img/orders-repair-phone.png" data-alt="PartPulse Orders external repair screen on a phone, demonstration data" data-caption="The technician answers from the phone."><span class="idx">06</span><span>Technician on the phone</span></button>
-      </div>
-    </div>
-    <p class="gallery-note">Bulgarian interface shown. Screenshots are from a test installation with demonstration data.</p>
-    <div class="boundary-panel reveal">
-      <h3>Good to know</h3>
-      <ul class="boundary-list">
-        <li>Suggestions are ranked from your own order history. The buyer decides.</li><li>Past prices are historical, not live supplier prices.</li><li>Approval is an internal electronic record with an audit trail, not a qualified electronic signature.</li><li>Scanned documents are suggested to an order; a person confirms. Nothing posts to ERP automatically.</li>
-      </ul>
-    </div>
-  </div>
+<section aria-labelledby="orders-title" class="section section-orders" id="orders">
+<div class="wrap">
+<div class="split-head reveal">
+<div>
+<span class="eyebrow">02 / PartPulse Orders</span>
+<h2 id="orders-title">One request. From photo to hand.</h2>
+</div>
+<div class="split-side">
+<p class="lede">A technician asks for a part from a phone. Purchasing compares suppliers, gets the offer approved, orders, receives and hands over. Everyone follows the same request number, so nobody has to phone to ask where it is.</p>
+<span class="status-pill">December 2026 release</span>
+</div>
+</div>
+<blockquote class="orders-quote reveal">One request number, from the technician's photo to the part in their hand.</blockquote>
+<div class="workflow reveal">
+<article class="workflow-step">
+<span class="step-num">01</span>
+<h3>Request</h3>
+<p>Photo, picture catalogue or code; quantity, machine and needed-by date. A stopped machine can jump the queue.</p>
+</article><article class="workflow-step">
+<span class="step-num">02</span>
+<h3>RFQ</h3>
+<p>One request to several suppliers, with their offers side by side.</p>
+</article><article class="workflow-step">
+<span class="step-num">03</span>
+<h3>Approval</h3>
+<p>On screen, or record a quote signed on paper.</p>
+</article><article class="workflow-step">
+<span class="step-num">04</span>
+<h3>Purchase order</h3>
+<p>Bulgarian and English PDF, generated from the approved prices.</p>
+</article><article class="workflow-step">
+<span class="step-num">05</span>
+<h3>Delivery</h3>
+<p>Split quantities across suppliers; receive and hand over separately.</p>
+</article><article class="workflow-step">
+<span class="step-num">06</span>
+<h3>Handover</h3>
+<p>The technician gets the part, and the record stays with the order.</p>
+</article>
+</div>
+<div class="feature-grid feature-grid--orders reveal">
+<article class="feature">
+<h3>One request, several suppliers</h3>
+<p>Split a quantity across up to 20 suppliers, each with its own price, currency, date and progress. The technician still sees one request.</p>
+</article><article class="feature">
+<h3>Received is not handed over</h3>
+<p>Partial receipts and handovers are counted separately, so it is clear what the supplier still owes and what is waiting on the shelf.</p>
+</article><article class="feature">
+<h3>Problems stay with the order</h3>
+<p>A damaged, wrong or missing item can be reported with a photo, even after handover, then followed up, resolved or reopened.</p>
+</article><article class="feature">
+<h3>External repairs</h3>
+<p>A shaft or a welding torch sent to an outside workshop: conversation, photos, transport, expected return, costs and documents in one place.</p>
+</article><article class="feature">
+<h3>Supplier advice from your own purchases</h3>
+<p>Up to three ranked suppliers with the reasons shown: past price, delivery times, open problems, corrections. The buyer decides.</p>
+</article><article class="feature">
+<h3>Paper or digital approval</h3>
+<p>Sign on screen, or record a quote signed on paper with the corrected quantities. Internal approval with an audit trail, not a qualified electronic signature.</p>
+</article>
+</div>
+<div class="orders-gallery reveal" data-orders-gallery="">
+<div aria-live="polite" class="gallery-stage" id="orders-stage" role="tabpanel">
+<img alt="PartPulse Orders screen with two suppliers on one request, demonstration data" decoding="async" id="orders-image" loading="lazy" src="./assets/img/orders-balances.png"/>
+<div class="gallery-caption">
+<span id="orders-caption">Two suppliers, one request: who still owes what.</span>
+<span class="chip">Demonstration data</span>
+</div>
+</div>
+<div aria-label="02 / PartPulse Orders" class="gallery-tabs" role="tablist">
+<button aria-controls="orders-stage" aria-selected="true" class="gallery-tab" data-alt="PartPulse Orders screen with two suppliers on one request, demonstration data" data-caption="Two suppliers, one request: who still owes what." data-img="./assets/img/orders-balances.png" id="orders-tab-0" role="tab" tabindex="0" type="button"><span class="idx">01</span><span>Supplier balances</span></button><button aria-controls="orders-stage" aria-selected="false" class="gallery-tab" data-alt="PartPulse Orders supplier advice screen with past price and delivery information" data-caption="Past price, delivery time and open problems, side by side." data-img="./assets/img/orders-advice.png" id="orders-tab-1" role="tab" tabindex="-1" type="button"><span class="idx">02</span><span>Supplier advice</span></button><button aria-controls="orders-stage" aria-selected="false" class="gallery-tab" data-alt="PartPulse Orders split delivery screen for bearings, demonstration data" data-caption="Split the quantity, keep one request number." data-img="./assets/img/orders-split.png" id="orders-tab-2" role="tab" tabindex="-1" type="button"><span class="idx">03</span><span>Split delivery</span></button><button aria-controls="orders-stage" aria-selected="false" class="gallery-tab" data-alt="PartPulse Orders damaged bearing report, demonstration data" data-caption="A problem found during fitting stays with the order." data-img="./assets/img/orders-problem.png" id="orders-tab-3" role="tab" tabindex="-1" type="button"><span class="idx">04</span><span>Delivery problem</span></button><button aria-controls="orders-stage" aria-selected="false" class="gallery-tab" data-alt="PartPulse Orders external repair record for a shaft, demonstration data" data-caption="Conversation, movement and costs in one place." data-img="./assets/img/orders-repair.png" id="orders-tab-4" role="tab" tabindex="-1" type="button"><span class="idx">05</span><span>External repair</span></button><button aria-controls="orders-stage" aria-selected="false" class="gallery-tab" data-alt="PartPulse Orders external repair screen on a phone, demonstration data" data-caption="The technician answers from the phone." data-img="./assets/img/orders-repair-phone.png" id="orders-tab-5" role="tab" tabindex="-1" type="button"><span class="idx">06</span><span>Technician on the phone</span></button>
+</div>
+</div>
+<p class="gallery-note">Bulgarian interface shown. Screenshots are from a test installation with demonstration data.</p>
+<div class="boundary-panel reveal">
+<h3>Good to know</h3>
+<ul class="boundary-list">
+<li>Suggestions are ranked from your own order history. The buyer decides.</li><li>Past prices are historical, not live supplier prices.</li><li>Approval is an internal electronic record with an audit trail, not a qualified electronic signature.</li><li>Scanned documents are suggested to an order; a person confirms. Nothing posts to ERP automatically.</li>
+</ul>
+</div>
+</div>
 </section>
-<section class="section platform-section" id="platform" aria-labelledby="platform-title">
-  <div class="wrap">
-    <div class="split-head reveal">
-      <div>
-        <span class="eyebrow">One family</span>
-        <h2 id="platform-title">Two products. Separate databases. One language to learn.</h2>
-      </div>
-      <div class="split-side">
-        <p class="lede">V3 and Orders are designed as separate modules, so an outage in one does not take the other down. They share the PartPulse look, the same plain-language approach and the same self-hosted promise.</p>
-      </div>
-    </div>
-    <div class="platform-grid reveal">
-      <article class="platform-item">
-        <span class="p-num">01</span>
-        <h3>Your server, your data</h3>
-        <p>Both run on infrastructure you control. No mandatory cloud subscription. Backups are set up during installation.</p>
-      </article><article class="platform-item">
-        <span class="p-num">02</span>
-        <h3>Roles that match the floor</h3>
-        <p>Technicians see the work, not the prices. Buyers see the commercial picture. Managers see both sides.</p>
-      </article><article class="platform-item">
-        <span class="p-num">03</span>
-        <h3>Separate by design</h3>
-        <p>Each product keeps its own database. A problem in one does not stop the other.</p>
-      </article><article class="platform-item">
-        <span class="p-num">04</span>
-        <h3>A clear exit</h3>
-        <p>Your data sits in standard PostgreSQL and MySQL databases. Lists and reports export to CSV. No ready-made SAP connector.</p>
-      </article>
-    </div>
-  </div>
+<section aria-labelledby="platform-title" class="section platform-section" id="platform">
+<div class="wrap">
+<div class="split-head reveal">
+<div>
+<span class="eyebrow">One family</span>
+<h2 id="platform-title">Two products. Separate databases. One language to learn.</h2>
+</div>
+<div class="split-side">
+<p class="lede">V3 and Orders are designed as separate modules, so an outage in one does not take the other down. They share the PartPulse look, the same plain-language approach and the same self-hosted promise.</p>
+</div>
+</div>
+<div class="platform-grid reveal">
+<article class="platform-item">
+<span class="p-num">01</span>
+<h3>Your server, your data</h3>
+<p>Both run on infrastructure you control. No mandatory cloud subscription. Backups are set up during installation.</p>
+</article><article class="platform-item">
+<span class="p-num">02</span>
+<h3>Roles that match the floor</h3>
+<p>Technicians see the work, not the prices. Buyers see the commercial picture. Managers see both sides.</p>
+</article><article class="platform-item">
+<span class="p-num">03</span>
+<h3>Separate by design</h3>
+<p>Each product keeps its own database. A problem in one does not stop the other.</p>
+</article><article class="platform-item">
+<span class="p-num">04</span>
+<h3>A clear exit</h3>
+<p>Your data sits in standard PostgreSQL and MySQL databases. Lists and reports export to CSV. No ready-made SAP connector.</p>
+</article>
+</div>
+</div>
 </section>
-<section class="section training-section" id="training" aria-labelledby="training-title">
-  <div class="wrap">
-    <div class="training-grid">
-      <div class="training-copy reveal">
-        <span class="eyebrow">PartPulse Academy</span>
-        <h2 id="training-title">Teach the system once. Everyone uses it the same way.</h2>
-        <p class="lede">Short, role-based lessons for technicians, buyers, managers and administrators. Each lesson ends with a real task, so the first live request is not the first practice.</p>
-        <div class="role-chips" aria-label="Role paths">
-          <span class="chip">Technician</span><span class="chip">Purchasing</span><span class="chip">Manager</span><span class="chip">Administrator</span>
-        </div>
-        <span class="training-total">18 short lessons</span>
-        <div class="training-cta">
-          <a class="btn btn-dark" href="training/">Open the training portal <span class="arrow" aria-hidden="true">→</span></a>
-          <span class="note">Runs in the browser. Progress stays on your device.</span>
-        </div>
-      </div>
-      <div class="academy-card reveal" aria-label="Interactive preview">
-        <div class="academy-bar">
-          <img src="./assets/img/logo-mark.svg" alt="" width="19" height="15">
-          <strong>PartPulse Academy</strong>
-          <span class="chip chip--accent">Interactive preview</span>
-        </div>
-        <div class="academy-body">
-          <div class="academy-progress-label">
-            <span>Course progress</span>
-            <span>1 of 5 complete</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill"></div></div>
-          <div class="academy-course">
-            <div>
-              <span class="kicker">V3 essentials</span>
-              <h3>Find a spare part</h3>
-            </div>
-            <span class="academy-badge">01</span>
-          </div>
-          <span class="academy-next">Continue lesson <span class="arrow" aria-hidden="true">→</span></span>
-          <p class="academy-note">Progress stays on your device.</p>
-        </div>
-      </div>
-    </div>
-    <div class="course-grid">
-      <a class="course-card reveal" href="training/">
-        <div class="course-meta"><span>5 lessons</span><span>01</span></div>
-        <h3>V3 essentials</h3>
-        <p>Catalogue, scanner, machine, digital twin, downtime.</p>
-        <span class="course-role">Technician · storekeeper</span>
-        <span class="course-arrow" aria-hidden="true">→</span>
-      </a><a class="course-card reveal" href="training/">
-        <div class="course-meta"><span>7 lessons</span><span>02</span></div>
-        <h3>Orders essentials</h3>
-        <p>Request, RFQ, approval, purchase order, delivery, handover.</p>
-        <span class="course-role">Requester · purchasing</span>
-        <span class="course-arrow" aria-hidden="true">→</span>
-      </a><a class="course-card reveal" href="training/">
-        <div class="course-meta"><span>3 lessons</span><span>03</span></div>
-        <h3>Managers and approvers</h3>
-        <p>Approvals, paper signatures, exceptions.</p>
-        <span class="course-role">Manager · approver</span>
-        <span class="course-arrow" aria-hidden="true">→</span>
-      </a><a class="course-card reveal" href="training/">
-        <div class="course-meta"><span>3 lessons</span><span>04</span></div>
-        <h3>Administrators</h3>
-        <p>Users, roles, master data, backups.</p>
-        <span class="course-role">Administrator</span>
-        <span class="course-arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-  </div>
+<section aria-labelledby="training-title" class="section training-section" id="training">
+<div class="wrap">
+<div class="training-grid">
+<div class="training-copy reveal">
+<span class="eyebrow">PartPulse Academy</span>
+<h2 id="training-title">Teach the system once. Everyone uses it the same way.</h2>
+<p class="lede">Short, role-based lessons for technicians, buyers, managers and administrators. Each lesson ends with a real task, so the first live request is not the first practice.</p>
+<div aria-label="Role paths" class="role-chips">
+<span class="chip">Technician</span><span class="chip">Purchasing</span><span class="chip">Manager</span><span class="chip">Administrator</span>
+</div>
+<span class="training-total">18 short lessons</span>
+<div class="training-cta">
+<a class="btn btn-dark" href="training/">Open the training portal <span aria-hidden="true" class="arrow">→</span></a>
+<span class="note">Runs in the browser. Progress stays on your device.</span>
+</div>
+</div>
+<div aria-label="Interactive preview" class="academy-card reveal">
+<div class="academy-bar">
+<img alt="" height="15" src="./assets/img/logo-mark.svg" width="19"/>
+<strong>PartPulse Academy</strong>
+<span class="chip chip--accent">Interactive preview</span>
+</div>
+<div class="academy-body">
+<div class="academy-progress-label">
+<span>Course progress</span>
+<span>1 of 5 complete</span>
+</div>
+<div class="progress-track"><div class="progress-fill"></div></div>
+<div class="academy-course">
+<div>
+<span class="kicker">V3 essentials</span>
+<h3>Find a spare part</h3>
+</div>
+<span class="academy-badge">01</span>
+</div>
+<span class="academy-next">Continue lesson <span aria-hidden="true" class="arrow">→</span></span>
+<p class="academy-note">Progress stays on your device.</p>
+</div>
+</div>
+</div>
+<div class="course-grid">
+<a class="course-card reveal" href="training/">
+<div class="course-meta"><span>5 lessons</span><span>01</span></div>
+<h3>V3 essentials</h3>
+<p>Catalogue, scanner, machine, digital twin, downtime.</p>
+<span class="course-role">Technician · storekeeper</span>
+<span aria-hidden="true" class="course-arrow">→</span>
+</a><a class="course-card reveal" href="training/">
+<div class="course-meta"><span>7 lessons</span><span>02</span></div>
+<h3>Orders essentials</h3>
+<p>Request, RFQ, approval, purchase order, delivery, handover.</p>
+<span class="course-role">Requester · purchasing</span>
+<span aria-hidden="true" class="course-arrow">→</span>
+</a><a class="course-card reveal" href="training/">
+<div class="course-meta"><span>3 lessons</span><span>03</span></div>
+<h3>Managers and approvers</h3>
+<p>Approvals, paper signatures, exceptions.</p>
+<span class="course-role">Manager · approver</span>
+<span aria-hidden="true" class="course-arrow">→</span>
+</a><a class="course-card reveal" href="training/">
+<div class="course-meta"><span>3 lessons</span><span>04</span></div>
+<h3>Administrators</h3>
+<p>Users, roles, master data, backups.</p>
+<span class="course-role">Administrator</span>
+<span aria-hidden="true" class="course-arrow">→</span>
+</a>
+</div>
+</div>
 </section>
-<section class="section film-section" id="film" aria-labelledby="film-title">
-  <div class="wrap">
-    <div class="film-head reveal">
-      <div>
-        <span class="eyebrow">See it working</span>
-        <h2 id="film-title">A short walk through the family.</h2>
-      </div>
-      <div class="split-side">
-        <p class="lede">A narrated tour of V3, the digital twin, the 3D part viewer, Orders and the training portal, built from real application screens.</p>
-        <span class="status-pill">Narrated film · 1:11</span>
-      </div>
-    </div>
-    <div class="film-frame reveal">
-      <video controls preload="metadata" playsinline poster="./assets/img/film-poster.jpg" aria-label="Play the film">
-        <source src="./assets/media/partpulse-launch.mp4" type="video/mp4">
-        <source src="./assets/media/partpulse-launch.webm" type="video/webm">
-      </video>
-    </div>
-    <div class="film-meta reveal">
-      <ul class="film-chapters">
-        <li>The catalogue</li><li>The digital twin</li><li>The order</li><li>The training</li>
-      </ul>
-      <span class="film-note">Demonstration data. Some scenes show the Bulgarian interface.</span>
-    </div>
-  </div>
+<section aria-labelledby="film-title" class="section film-section" id="film">
+<div class="wrap">
+<div class="film-head reveal">
+<div>
+<span class="eyebrow">See it working</span>
+<h2 id="film-title">A short walk through the family.</h2>
+</div>
+<div class="split-side">
+<p class="lede">A narrated tour of V3, the digital twin, the 3D part viewer, Orders and the training portal, built from real application screens.</p>
+<span class="status-pill">Narrated film · 1:11</span>
+</div>
+</div>
+<div class="film-frame reveal">
+<video aria-label="Play the film" controls="" playsinline="" poster="./assets/img/film-poster.jpg" preload="none">
+<source src="./assets/media/partpulse-launch.mp4" type="video/mp4"/>
+<source src="./assets/media/partpulse-launch.webm" type="video/webm"/>
+</video>
+</div>
+<div class="film-meta reveal">
+<ul class="film-chapters">
+<li>The catalogue</li><li>The digital twin</li><li>The order</li><li>The training</li>
+</ul>
+<span class="film-note">Demonstration data. Some scenes show the Bulgarian interface.</span>
+</div>
+</div>
 </section>
-<section class="section pricing-section" id="pricing" aria-labelledby="pricing-title">
-  <div class="wrap pricing-grid">
-    <div class="pricing-copy reveal">
-      <span class="eyebrow">Pricing</span>
-      <h2 id="pricing-title">What buyers ask before they decide.</h2>
-      <p class="lede">A straightforward licence for one application, on your own server. No per-user pricing. No mandatory cloud subscription.</p>
-      <div class="faq" id="faq">
-        <h3 class="faq-title">Straight answers</h3>
-        <details class="faq-item" open>
-          <summary>Is PartPulse cloud or self-hosted?</summary>
-          <p class="faq-answer">Self-hosted on your server. You control the database, the files and the backups. There is no mandatory cloud subscription.</p>
-        </details><details class="faq-item" >
-          <summary>How many users can we add?</summary>
-          <p class="faq-answer">Unlimited users per application. Roles decide what each person can see and change.</p>
-        </details><details class="faq-item" >
-          <summary>Does it work offline?</summary>
-          <p class="faq-answer">PartPulse runs on your server, and workshop devices need a connection to it. Orders keeps unfinished requests on the device, but sending them needs a connection.</p>
-        </details><details class="faq-item" >
-          <summary>Can you import our spare-parts list?</summary>
-          <p class="faq-answer">Yes. Catalogue data can be imported during installation, and drawings or 3D models can be attached to the part record. Installation, import and training are quoted separately.</p>
-        </details><details class="faq-item" >
-          <summary>Does it connect to SAP?</summary>
-          <p class="faq-answer">Ready-made SAP and ERP connectors are in development. Today an API key can be issued for read-only JSON access to the V3 and Orders data, so your ERP can sync what it needs. Lists and reports also export to CSV.</p>
-        </details><details class="faq-item" >
-          <summary>Is the approval legally binding?</summary>
-          <p class="faq-answer">The approval is an internal electronic record with an audit trail. It is not a qualified electronic signature (QES/КЕП).</p>
-        </details><details class="faq-item" >
-          <summary>Do supplier suggestions use AI?</summary>
-          <p class="faq-answer">No. They are ranked from your own order history, with the reasons shown. The buyer decides.</p>
-        </details><details class="faq-item" >
-          <summary>Is Downtime a separate product?</summary>
-          <p class="faq-answer">No. Downtime is part of PartPulse V3.</p>
-        </details><details class="faq-item" >
-          <summary>Can V3 and Orders share one database?</summary>
-          <p class="faq-answer">They are separate products with separate databases by design. A problem in one does not stop the other.</p>
-        </details><details class="faq-item" >
-          <summary>What about support?</summary>
-          <p class="faq-answer">Updates and email support are included. Installation, data import and training are quoted separately.</p>
-        </details>
-      </div>
-    </div>
-    <aside class="price-card reveal">
-      <span class="eyebrow">Pricing</span>
-      <div class="price-line">
-        <span class="price-prefix">from</span>
-        <strong class="price">€2,400</strong>
-        <span class="price-period">per site / year</span>
-      </div>
-      <p class="price-sub">One application. Unlimited users.</p>
-      <ul class="price-features">
-        <li>Updates and email support included</li><li>Installation, data import and training quoted separately</li><li>Prices exclude VAT</li><li>Pilot projects on request</li>
-      </ul>
-      <a class="btn btn-primary" href="#contact">Ask about a pilot <span class="arrow" aria-hidden="true">→</span></a>
-      <p class="bundle-note">V3 and Orders are licensed separately. Ask for a quote for both.</p>
-    </aside>
-  </div>
-</section>
-<section class="section contact-section" id="contact" aria-labelledby="contact-title">
-  <div class="wrap contact-grid">
-    <div class="contact-copy reveal">
-      <span class="eyebrow">Next step</span>
-      <h2 id="contact-title">See PartPulse on your own machines.</h2>
-      <p class="lede">Bring one machine drawing and one real request. We will show you the part, the stop and the order in one screen share.</p>
-      <div class="email-block">
-        <span class="email-label">Write to</span>
-        <a class="email-link" href="mailto:s.kuytov@skuytov.eu">s.kuytov@skuytov.eu</a>
-        <div class="email-actions">
-          <button class="btn btn-ghost btn-sm" type="button" data-copy-email data-email="s.kuytov@skuytov.eu" data-copied="Copied">Copy email</button>
-          <span class="copy-status" hidden aria-live="polite" data-original=""></span>
-        </div>
-        <p class="contact-response">Write in English or Bulgarian.</p>
-      </div>
-      <div class="bring-block">
-        <h3>What to bring</h3>
-        <ul class="bring-list">
-          <li>One machine drawing or parts list</li><li>One real purchase request</li><li>The roles you want to cover</li>
-        </ul>
-      </div>
-    </div>
-    <form class="contact-form reveal" id="contact-form" action="#" method="post" data-email="s.kuytov@skuytov.eu" data-subject="PartPulse demo request">
-      <div class="field">
-        <label for="cf-name">Your name</label>
-        <input id="cf-name" name="name" type="text" autocomplete="name" required>
-      </div>
-      <div class="field">
-        <label for="cf-company">Company</label>
-        <input id="cf-company" name="company" type="text" autocomplete="organization">
-      </div>
-      <div class="field">
-        <label for="cf-email">Work email</label>
-        <input id="cf-email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="cf-message">What would you like to see?</label>
-        <textarea id="cf-message" name="message" required></textarea>
-      </div>
-      <button class="btn btn-primary" type="submit">Open email draft <span class="arrow" aria-hidden="true">→</span></button>
-      <p class="form-note">This opens your email app. Nothing is sent by this website.</p>
-    </form>
-  </div>
+<section class="section pp-activation" id="roi"><div class="wrap"><h2>Build your own business case.</h2><p>Illustrative scenario, not a guarantee. Change assumptions to match your data and avoid double counting savings. Server costs and internal implementation time are excluded.</p><form class="pp-inputs" data-lang="en" data-pp-roi=""><label for="pp-hours">Downtime (hours/month)<input id="pp-hours" min="0" name="hours" required="" step="any" type="number" value="20"/></label><label for="pp-cost">Cost per hour (EUR)<input id="pp-cost" min="0" name="cost" required="" step="any" type="number" value="1200"/></label><label for="pp-spend">Annual spare-parts spend (EUR)<input id="pp-spend" min="0" name="spend" required="" step="any" type="number" value="150000"/></label><label for="pp-down">Assumed downtime reduction (%)<input id="pp-down" max="100" min="0" name="down" required="" step="any" type="number" value="10"/></label><label for="pp-parts">Assumed parts-spend reduction (%)<input id="pp-parts" max="100" min="0" name="parts" required="" step="any" type="number" value="5"/></label><label for="pp-setup">Onboarding cost (EUR)<input id="pp-setup" min="0" name="setup" required="" step="any" type="number" value="2000"/></label></form><output aria-live="polite" data-pp-result=""></output><noscript>Enable JavaScript to calculate this scenario.</noscript></div></section><section class="section pp-activation" id="pricing"><div class="wrap"><span class="eyebrow">Transparent licensing</span><h2>One flat site license. Unlimited users.</h2><div class="pp-grid"><article class="pp-card"><h3>PartPulse V3</h3><p class="pp-price">EUR 3,900<small> / site / year</small></p><p>Spare parts, digital twin, 3D viewer and downtime.</p><a class="btn btn-primary" href="#contact">Request a demo</a></article><article class="pp-card pp-featured"><h3>Factory Suite</h3><p class="pp-price">EUR 5,900<small> / site / year</small></p><p>V3 + Orders. Save EUR 1,200 per year.</p><a class="btn btn-primary" href="#contact">Request a demo</a></article><article class="pp-card"><h3>PartPulse Orders</h3><p class="pp-price">EUR 3,200<small> / site / year</small></p><p>Requests, RFQs, approvals, deliveries and external repairs.</p><a class="btn btn-primary" href="#contact">Request a demo</a></article></div><p>Updates and email support included. Prices exclude VAT. Onboarding: EUR 2,000 once for installation, initial CSV import and one day of training. Ask about the 25% Founding Partner pilot rate.</p></div></section>
+<section aria-labelledby="contact-title" class="section contact-section" id="contact">
+<div class="wrap contact-grid">
+<div class="contact-copy reveal">
+<span class="eyebrow">Next step</span>
+<h2 id="contact-title">See PartPulse on your own machines.</h2>
+<p class="lede">Bring one machine drawing and one real request. We will show you the part, the stop and the order in one screen share.</p>
+<div class="email-block">
+<span class="email-label">Write to</span>
+<a class="email-link" href="mailto:s.kuytov@skuytov.eu">s.kuytov@skuytov.eu</a>
+<div class="email-actions">
+<button class="btn btn-ghost btn-sm" data-copied="Copied" data-copy-email="" data-email="s.kuytov@skuytov.eu" type="button">Copy email</button>
+<span aria-live="polite" class="copy-status" data-original="" hidden=""></span>
+</div>
+<p class="contact-response">Write in English or Bulgarian.</p>
+</div>
+<div class="bring-block">
+<h3>What to bring</h3>
+<ul class="bring-list">
+<li>One machine drawing or parts list</li><li>One real purchase request</li><li>The roles you want to cover</li>
+</ul>
+</div>
+</div>
+<form action="#" class="contact-form reveal" data-email="s.kuytov@skuytov.eu" data-subject="PartPulse demo request" id="contact-form" method="post">
+<div class="field">
+<label for="cf-name">Your name</label>
+<input autocomplete="name" id="cf-name" name="name" required="" type="text"/>
+</div>
+<div class="field">
+<label for="cf-company">Company</label>
+<input autocomplete="organization" id="cf-company" name="company" type="text"/>
+</div>
+<div class="field">
+<label for="cf-email">Work email</label>
+<input autocomplete="email" id="cf-email" name="email" required="" type="email"/>
+</div>
+<div class="field">
+<label for="cf-message">What would you like to see?</label>
+<textarea id="cf-message" name="message" required=""></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Open email draft <span aria-hidden="true" class="arrow">→</span></button>
+<p class="form-note">This opens your email app. Nothing is sent by this website.</p>
+</form>
+</div>
 </section>
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="./" aria-label="PartPulse home">
-          <img src="./assets/img/logo-mark.svg" alt="" width="28" height="22">
-          <span>PartPulse</span>
-        </a>
-        <p class="footer-tagline">Self-hosted software for the factory floor.</p>
-        <p class="footer-built">Developed in Bulgaria (European Union).</p>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h3>Product</h3>
-          <ul>
-            <li><a href="#v3">V3</a></li><li><a href="#orders">Orders</a></li><li><a href="#twin">Digital twin</a></li><li><a href="training/">Training</a></li>
-          </ul>
-        </div><div class="footer-col">
-          <h3>More</h3>
-          <ul>
-            <li><a href="#pricing">Pricing</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-legal">
-        <p>© 2026 PartPulse. Prices exclude VAT. Screenshots use demonstration data.</p>
-        <p>PartPulse (partpulse.eu) is not related to PartsPulse (partspulse.ai).</p>
-      </div>
-      <a class="back-to-top" href="#top">Back to top ↑</a>
-    </div>
-  </div>
+<div class="wrap">
+<div class="footer-top">
+<div class="footer-brand">
+<a aria-label="PartPulse home" class="brand" href="./">
+<img alt="" height="22" src="./assets/img/logo-mark.svg" width="28"/>
+<span>PartPulse</span>
+</a>
+<p class="footer-tagline">Self-hosted software for the factory floor.</p>
+<p class="footer-built">Developed in Bulgaria (European Union).</p>
+</div>
+<div class="footer-cols">
+<div class="footer-col">
+<h3>Product</h3>
+<ul>
+<li><a href="#v3">V3</a></li><li><a href="#orders">Orders</a></li><li><a href="#twin">Digital twin</a></li><li><a href="training/">Training</a></li>
+</ul>
+</div><div class="footer-col">
+<h3>More</h3>
+<ul>
+<li><a href="#pricing">Pricing</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<div class="footer-legal">
+<p>© 2026 PartPulse. Prices exclude VAT. Screenshots use demonstration data.</p>
+<p>PartPulse (partpulse.eu) is not related to PartsPulse (partspulse.ai).</p>
+</div>
+<a class="back-to-top" href="#top">Back to top ↑</a>
+</div>
+</div>
 </footer>
-<script type="module" src="./assets/vendor/model-viewer.min.js"></script>
-<script src="./assets/js/app.js" defer></script>
-</body>
+<script src="./assets/vendor/model-viewer.min.js" type="module"></script>
+<script defer="" src="./assets/js/app.js"></script>
+<script defer="" src="./assets/js/activation.js?v=20261226"></script></body>
 </html>

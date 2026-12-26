@@ -1,1007 +1,933 @@
-<!doctype html>
-<html lang="bg" dir="ltr" data-theme="light">
+<!DOCTYPE html>
+
+<html data-theme="light" dir="ltr" lang="bg">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PartPulse: софтуер за поддръжка и снабдяване</title>
-  <meta name="description" content="PartPulse събира резервните части, престоите и снабдяването в едно семейство приложения на собствен сървър. Разгледайте дигиталния двойник, 3D визуализацията и PartPulse Orders.">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#1B3A5F">
-  <link rel="canonical" href="https://partpulse.eu/bg/">
-  <link rel="alternate" hreflang="en" href="https://partpulse.eu/">
-  <link rel="alternate" hreflang="bg" href="https://partpulse.eu/bg/">
-  <link rel="alternate" hreflang="x-default" href="https://partpulse.eu/">
-  <link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/img/logo-mark.svg">
-  <link rel="preload" href="../assets/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/inter-cyrillic-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="PartPulse">
-  <meta property="og:url" content="https://partpulse.eu/bg/">
-  <meta property="og:title" content="PartPulse: всяка част. Всяка минута. Един пулс.">
-  <meta property="og:description" content="Софтуер за фабрики на собствен сървър: резервни части, дигитален двойник, престои и снабдяване. Разработено в България.">
-  <meta property="og:image" content="https://partpulse.eu/assets/img/og-partpulse-bg.jpg">
-  <meta property="og:image:alt" content="Всяка част. Всяка минута. Един пулс.">
-  <meta property="og:locale" content="bg_BG">
-  <meta property="og:locale:alternate" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PartPulse: всяка част. Всяка минута. Един пулс.">
-  <meta name="twitter:description" content="Софтуер за фабрики на собствен сървър: резервни части, дигитален двойник, престои и снабдяване. Разработено в България.">
-  <meta name="twitter:image" content="https://partpulse.eu/assets/img/og-partpulse-bg.jpg">
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>PartPulse: поддръжка и снабдяване на собствен сървър</title>
+<meta content="Всяка част. Всяка минута. На вашия сървър. Софтуер за поддръжка, дигитален близнак, престои и снабдяване с неограничени потребители." name="description"/>
+<meta content="index,follow,max-image-preview:large" name="robots"/>
+<meta content="#1B3A5F" name="theme-color"/>
+<link href="https://partpulse.eu/bg/" rel="canonical"/>
+<link href="https://partpulse.eu/" hreflang="en" rel="alternate"/>
+<link href="https://partpulse.eu/bg/" hreflang="bg" rel="alternate"/>
+<link href="https://partpulse.eu/" hreflang="x-default" rel="alternate"/>
+<link href="../assets/img/logo-mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="../assets/img/logo-mark.svg" rel="apple-touch-icon"/>
+<link as="font" crossorigin="" href="../assets/fonts/inter-latin-opsz-normal.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="../assets/fonts/inter-cyrillic-opsz-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+<meta content="website" property="og:type"/>
+<meta content="PartPulse" property="og:site_name"/>
+<meta content="https://partpulse.eu/bg/" property="og:url"/>
+<meta content="PartPulse — Zero-Blindspot Factory Control" property="og:title"/>
+<meta content="Всяка част. Всяка минута. На вашия сървър. Софтуер за поддръжка, дигитален близнак, престои и снабдяване с неограничени потребители." property="og:description"/>
+<meta content="https://partpulse.eu/assets/img/og-partpulse-bg.jpg" property="og:image"/>
+<meta content="PartPulse" property="og:image:alt"/>
+<meta content="bg_BG" property="og:locale"/>
+<meta content="en_GB" property="og:locale:alternate"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="PartPulse — Zero-Blindspot Factory Control" name="twitter:title"/>
+<meta content="Всяка част. Всяка минута. На вашия сървър. Софтуер за поддръжка, дигитален близнак, престои и снабдяване с неограничени потребители." name="twitter:description"/>
+<meta content="https://partpulse.eu/assets/img/og-partpulse-bg.jpg" name="twitter:image"/>
+<script>
     document.documentElement.classList.add("js");
     try {
       var savedTheme = localStorage.getItem("pp-theme");
       if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
     } catch (error) {}
   </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://partpulse.eu/#organization","name":"PartPulse","url":"https://partpulse.eu/","logo":"https://partpulse.eu/assets/img/logo-mark.svg","email":"s.kuytov@skuytov.eu","address":{"@type":"PostalAddress","addressCountry":"BG"},"description":"Софтуер за фабрики на собствен сървър: резервни части, дигитален двойник, престои и снабдяване."},{"@type":"WebSite","@id":"https://partpulse.eu/#website","url":"https://partpulse.eu/","name":"PartPulse","inLanguage":["en","bg"],"publisher":{"@id":"https://partpulse.eu/#organization"}},{"@type":"WebPage","@id":"https://partpulse.eu/bg/#webpage","url":"https://partpulse.eu/bg/","name":"PartPulse: софтуер за поддръжка и снабдяване","description":"PartPulse събира резервните части, престоите и снабдяването в едно семейство приложения на собствен сървър. Разгледайте дигиталния двойник, 3D визуализацията и PartPulse Orders.","isPartOf":{"@id":"https://partpulse.eu/#website"},"inLanguage":"bg","about":[{"@id":"https://partpulse.eu/#v3"},{"@id":"https://partpulse.eu/#orders"}]},{"@type":"SoftwareApplication","@id":"https://partpulse.eu/#v3","name":"PartPulse V3","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["en","bg"],"description":"Каталог на резервни части, машини, дигитален двойник и престои на собствен сървър.","publisher":{"@id":"https://partpulse.eu/#organization"}},{"@type":"SoftwareApplication","@id":"https://partpulse.eu/#orders","name":"PartPulse Orders","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["en","bg"],"description":"Заявки, оферти, одобрения, поръчки, доставки и външни ремонти в една система.","publisher":{"@id":"https://partpulse.eu/#organization"}},{"@type":"FAQPage","@id":"https://partpulse.eu/bg/#faq","mainEntity":[{"@type":"Question","name":"PartPulse е в облака или на собствен сървър?","acceptedAnswer":{"@type":"Answer","text":"На собствен сървър. Вие контролирате базата, файловете и архивите. Няма задължителен облачен абонамент."}},{"@type":"Question","name":"Колко потребители можем да добавим?","acceptedAnswer":{"@type":"Answer","text":"Неограничени потребители за едно приложение. Ролите определят какво вижда и променя всеки."}},{"@type":"Question","name":"Работи ли офлайн?","acceptedAnswer":{"@type":"Answer","text":"PartPulse работи на вашия сървър, а устройствата в цеха имат нужда от връзка с него. Orders пази незавършените заявки на устройството, но изпращането им изисква връзка."}},{"@type":"Question","name":"Можете ли да импортирате нашия списък с резервни части?","acceptedAnswer":{"@type":"Answer","text":"Да. Каталожните данни могат да се импортират при инсталацията, а към записа на частта могат да се добавят чертежи или 3D модели. Инсталацията, импортът и обучението се оферират отделно."}},{"@type":"Question","name":"Свързва ли се със SAP?","acceptedAnswer":{"@type":"Answer","text":"Готови конектори за SAP и други ERP системи са в процес на разработка. Още сега може да се издаде API ключ за достъп само за четене в JSON формат до данните на V3 и Orders, така че вашата ERP система да синхронизира нужното. Списъците и отчетите се експортират и в CSV."}},{"@type":"Question","name":"Одобрението има ли юридическа сила?","acceptedAnswer":{"@type":"Answer","text":"Одобрението е вътрешен електронен запис с одитна следа. То не е квалифициран електронен подпис (КЕП/QES)."}},{"@type":"Question","name":"Използва ли се изкуствен интелект за предложенията за доставчици?","acceptedAnswer":{"@type":"Answer","text":"Не. Предложенията са подредени от собствената ви история на поръчки, с показани причини. Купувачът решава."}},{"@type":"Question","name":"Downtime отделен продукт ли е?","acceptedAnswer":{"@type":"Answer","text":"Не. Downtime е част от PartPulse V3."}},{"@type":"Question","name":"Могат ли V3 и Orders да споделят една база?","acceptedAnswer":{"@type":"Answer","text":"Това са отделни продукти с отделни бази данни по дизайн. Проблем в единия не спира другия."}},{"@type":"Question","name":"А поддръжката?","acceptedAnswer":{"@type":"Answer","text":"Обновяванията и имейл поддръжката са включени. Инсталацията, импортът на данни и обучението се оферират отделно."}}]}]}</script>
-</head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://partpulse.eu/#organization","name":"PartPulse","url":"https://partpulse.eu/","logo":"https://partpulse.eu/assets/img/logo-mark.svg","email":"s.kuytov@skuytov.eu","address":{"@type":"PostalAddress","addressCountry":"BG"},"description":"Софтуер за фабрики на собствен сървър: резервни части, дигитален двойник, престои и снабдяване."},{"@type":"WebSite","@id":"https://partpulse.eu/#website","url":"https://partpulse.eu/","name":"PartPulse","inLanguage":["en","bg"],"publisher":{"@id":"https://partpulse.eu/#organization"}},{"@type":"WebPage","@id":"https://partpulse.eu/bg/#webpage","url":"https://partpulse.eu/bg/","name":"PartPulse: поддръжка и снабдяване на собствен сървър","description":"Всяка част. Всяка минута. На вашия сървър. Софтуер за поддръжка, дигитален близнак, престои и снабдяване с неограничени потребители.","isPartOf":{"@id":"https://partpulse.eu/#website"},"inLanguage":"bg","about":[{"@id":"https://partpulse.eu/#v3"},{"@id":"https://partpulse.eu/#orders"}]},{"@type":"SoftwareApplication","@id":"https://partpulse.eu/#v3","name":"PartPulse V3","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["en","bg"],"description":"Каталог на резервни части, машини, дигитален двойник и престои на собствен сървър.","publisher":{"@id":"https://partpulse.eu/#organization"},"offers":{"@type":"Offer","price":"3900","priceCurrency":"EUR","description":"Annual per-site licence; unlimited users; VAT excluded."}},{"@type":"SoftwareApplication","@id":"https://partpulse.eu/#orders","name":"PartPulse Orders","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":["en","bg"],"description":"Заявки, оферти, одобрения, поръчки, доставки и външни ремонти в една система.","publisher":{"@id":"https://partpulse.eu/#organization"},"offers":{"@type":"Offer","price":"3200","priceCurrency":"EUR","description":"Annual per-site licence; unlimited users; VAT excluded."}},{"@type":"FAQPage","@id":"https://partpulse.eu/bg/#faq","mainEntity":[{"@type":"Question","name":"PartPulse е в облака или на собствен сървър?","acceptedAnswer":{"@type":"Answer","text":"На собствен сървър. Вие контролирате базата, файловете и архивите. Няма задължителен облачен абонамент."}},{"@type":"Question","name":"Колко потребители можем да добавим?","acceptedAnswer":{"@type":"Answer","text":"Неограничени потребители за едно приложение. Ролите определят какво вижда и променя всеки."}},{"@type":"Question","name":"Работи ли офлайн?","acceptedAnswer":{"@type":"Answer","text":"PartPulse работи на вашия сървър, а устройствата в цеха имат нужда от връзка с него. Orders пази незавършените заявки на устройството, но изпращането им изисква връзка."}},{"@type":"Question","name":"Можете ли да импортирате нашия списък с резервни части?","acceptedAnswer":{"@type":"Answer","text":"Да. Каталожните данни могат да се импортират при инсталацията, а към записа на частта могат да се добавят чертежи или 3D модели. Инсталацията, импортът и обучението се оферират отделно."}},{"@type":"Question","name":"Свързва ли се със SAP?","acceptedAnswer":{"@type":"Answer","text":"Готови конектори за SAP и други ERP системи са в процес на разработка. Още сега може да се издаде API ключ за достъп само за четене в JSON формат до данните на V3 и Orders, така че вашата ERP система да синхронизира нужното. Списъците и отчетите се експортират и в CSV."}},{"@type":"Question","name":"Одобрението има ли юридическа сила?","acceptedAnswer":{"@type":"Answer","text":"Одобрението е вътрешен електронен запис с одитна следа. То не е квалифициран електронен подпис (КЕП/QES)."}},{"@type":"Question","name":"Използва ли се изкуствен интелект за предложенията за доставчици?","acceptedAnswer":{"@type":"Answer","text":"Не. Предложенията са подредени от собствената ви история на поръчки, с показани причини. Купувачът решава."}},{"@type":"Question","name":"Downtime отделен продукт ли е?","acceptedAnswer":{"@type":"Answer","text":"Не. Downtime е част от PartPulse V3."}},{"@type":"Question","name":"Могат ли V3 и Orders да споделят една база?","acceptedAnswer":{"@type":"Answer","text":"Това са отделни продукти с отделни бази данни по дизайн. Проблем в единия не спира другия."}},{"@type":"Question","name":"А поддръжката?","acceptedAnswer":{"@type":"Answer","text":"Обновяванията и имейл поддръжката са включени. Инсталацията, импортът на данни и обучението се оферират отделно."}}]}]}</script>
+<link href="../assets/css/activation.css?v=20261226" rel="stylesheet"/></head>
 <body id="top">
 <a class="skip-link" href="#main">Към съдържанието</a>
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="../" aria-label="Начало на PartPulse">
-      <img src="../assets/img/logo-mark.svg" alt="" width="28" height="22">
-      <span>PartPulse</span>
-    </a>
-    <nav class="nav" id="site-nav" aria-label="Primary">
-      <a href="#v3">V3</a>
-      <a href="#twin">Дигитален двойник</a>
-      <a href="#orders">Orders</a>
-      <a href="#training">Обучение</a>
-      <a href="#pricing">Цени</a>
-      <a href="#contact">Контакт</a>
-    </nav>
-    <div class="header-actions">
-      <div class="lang-switch" aria-label="Смяна на езика">
-        <a href="./" class="is-active" aria-current="page">BG</a>
-        <a href="../">EN</a>
-      </div>
-      <button class="icon-btn theme-toggle" type="button" aria-label="Смяна на цветовата тема" aria-pressed="false" title="Смяна на цветовата тема">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.2 8.2 0 0 1 9.5 3.5 8.3 8.3 0 1 0 20.5 14.5Z"></path></svg>
-      </button>
-      <a class="btn btn-primary header-cta" href="#contact">Заявете демонстрация</a>
-      <button class="icon-btn menu-toggle" type="button" aria-label="Отвори менюто" aria-controls="site-nav" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
-      </button>
-    </div>
-  </div>
+<div class="wrap header-inner">
+<a aria-label="Начало на PartPulse" class="brand" href="../">
+<img alt="" height="22" src="../assets/img/logo-mark.svg" width="28"/>
+<span>PartPulse</span>
+</a>
+<nav aria-label="Primary" class="nav" id="site-nav">
+<a href="#v3">V3</a>
+<a href="#twin">Дигитален двойник</a>
+<a href="#orders">Orders</a>
+<a href="#training">Обучение</a>
+<a href="#pricing">Цени</a>
+<a href="#contact">Контакт</a>
+</nav>
+<div class="header-actions">
+<div aria-label="Смяна на езика" class="lang-switch">
+<a aria-current="page" class="is-active" href="./">BG</a>
+<a href="../">EN</a>
+</div>
+<button aria-label="Смяна на цветовата тема" aria-pressed="false" class="icon-btn theme-toggle" title="Смяна на цветовата тема" type="button">
+<svg aria-hidden="true" class="icon-sun" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg aria-hidden="true" class="icon-moon" viewbox="0 0 24 24"><path d="M20.5 14.5A8.2 8.2 0 0 1 9.5 3.5 8.3 8.3 0 1 0 20.5 14.5Z"></path></svg>
+</button>
+<a class="btn btn-primary header-cta" href="#contact">Заявете демонстрация</a>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Отвори менюто" class="icon-btn menu-toggle" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+</button>
+</div>
+</div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-    <div class="hero-copy reveal">
-      <span class="eyebrow">Софтуер за фабрики на собствен сървър</span>
-      <h1 id="hero-title"><span>Всяка част.</span><span>Всяка минута.</span><span class="accent">Един пулс.</span></h1>
-      <p class="lede">PartPulse събира резервните части, престоите и снабдяването в едно семейство приложения на собствен сървър. Каталогът, чертежът, заявката и поръчката най-после разказват една история.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Заявете демонстрация <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="text-link" href="#family">Вижте как работи <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <ul class="trust-list">
-        <li>На собствен сървър</li><li>Неограничени потребители</li><li>Разработено в България (ЕС)</li>
-      </ul>
-    </div>
-    <div class="hero-visual reveal">
-      <figure class="app-frame hero-main">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">V3 · състояние на машините</span>
-    <span class="chip">Демонстрационни данни</span>
-  </div>
-  <img src="../assets/img/v3-overview.png" alt="Екран за състояние на машините в PartPulse V3 с производствени машини и отворени сигнали, демонстрационни данни" width="1600" height="1000" loading="eager" decoding="async" fetchpriority="high">
-</figure>
-      <figure class="app-frame hero-float">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">Orders · разделена доставка</span>
-    <span class="chip">Демонстрационни данни</span>
-  </div>
-  <img src="../assets/img/orders-balances.png" alt="Екран за разделена доставка в PartPulse Orders с една заявка от двама доставчици, демонстрационни данни" width="1440" height="1030" loading="lazy" decoding="async">
-</figure>
-      <div class="hero-caption">Реални екранни снимки на приложенията. Демонстрационни данни.</div>
-    </div>
-  </div>
-</section>
-<div class="signal-strip" aria-hidden="true">
-  <div class="wrap signal-inner">
-    <span class="signal-item">Резервни части</span><span class="signal-item">Машини</span><span class="signal-item">Дигитален двойник</span><span class="signal-item">Престои</span><span class="signal-item">Поръчки</span><span class="signal-item">Обучение</span>
-  </div>
+<section aria-labelledby="hero-title" class="hero">
+<div class="wrap hero-grid">
+<div class="hero-copy reveal">
+<span class="eyebrow">Контрол над фабриката без слепи петна</span>
+<h1 id="hero-title">Спрете да губите часове в търсене на части и проследяване на поръчки.</h1>
+<p class="lede">Всяка част. Всяка минута. На вашия сървър. Софтуер за поддръжка, дигитален близнак, престои и снабдяване с неограничени потребители.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#contact">Запазете 20-минутна демонстрация</a>
+<a class="text-link" href="#twin">Изпробвайте дигиталния близнак</a>
 </div>
-<section class="section" id="family" aria-labelledby="family-title">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Семейството</span>
-      <h2 id="family-title">Два продукта. Един език на фабриката.</h2>
-      <p class="lede">V3 управлява света на поддръжката и резервните части. Orders разказва историята на снабдяването. Споделят същия дизайн, същия език и същото обещание: записът следва частта.</p>
-    </div>
-    <div class="family-grid">
-      <article class="family-card reveal">
-        <div class="card-top">
-          <span class="card-num">01</span>
-          <span class="card-kicker">Поддръжка и резервни части</span>
-        </div>
-        <div>
-          <h3>PartPulse V3</h3>
-          <p>Резервни части, машини, дигитален двойник и престои на едно място. Вижте какво е нужно на машината, колко струва и защо е спряла.</p>
-          <ul class="check-list">
-            <li>Каталог на резервните части</li><li>Дигитален двойник с клик</li><li>Престои и анализи</li>
-          </ul>
-        </div>
-        <div class="card-actions">
-          <a class="text-link" href="#v3">Разгледайте V3 <span class="arrow" aria-hidden="true">→</span></a>
-          <span class="note-pill">Включва Downtime</span>
-        </div>
-        <figure>
-          <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">PartPulse V3</span>
-    <span class="chip">Демонстрационни данни</span>
-  </div>
-  <img src="../assets/img/v3-overview.png" alt="Табло за състояние на машините в PartPulse V3, демонстрационни данни" width="1600" height="1000" loading="lazy" decoding="async">
+<ul class="trust-list">
+<li>На собствен сървър</li><li>Неограничени потребители</li><li>Разработено в България (ЕС)</li>
+</ul>
+</div>
+<div class="hero-visual reveal">
+<figure class="app-frame hero-main">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">V3 · състояние на машините</span>
+<span class="chip">Демонстрационни данни</span>
+</div>
+<img alt="Екран за състояние на машините в PartPulse V3 с производствени машини и отворени сигнали, демонстрационни данни" decoding="async" fetchpriority="high" height="1000" loading="eager" src="../assets/img/v3-overview.png" width="1600"/>
 </figure>
-          <figcaption><span>Състояние на машините · демонстрационни данни</span><span>V3</span></figcaption>
-        </figure>
-      </article>
+<figure class="app-frame hero-float">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">Orders · разделена доставка</span>
+<span class="chip">Демонстрационни данни</span>
+</div>
+<img alt="Екран за разделена доставка в PartPulse Orders с една заявка от двама доставчици, демонстрационни данни" decoding="async" height="1030" loading="lazy" src="../assets/img/orders-balances.png" width="1440"/>
+</figure>
+<div class="hero-caption">Реални екранни снимки на приложенията. Демонстрационни данни.</div>
+</div>
+</div>
+</section><section class="section pp-activation" id="decision-makers"><div class="wrap"><h2>Контрол за целия екип.</h2><div class="pp-grid"><article class="pp-card"><h3>За ръководители</h3><p>Табло за цеха и разходи по машини без такси на потребител.</p></article><article class="pp-card"><h3>За поддръжката</h3><p>Открийте частта върху чертежа. Прегледайте 3D модела и историята на престоя.</p></article><article class="pp-card"><h3>За снабдяване и финанси</h3><p>Заявки, оферти, одобрения и разделени доставки с проследима история.</p></article></div></div></section>
+<div aria-hidden="true" class="signal-strip">
+<div class="wrap signal-inner">
+<span class="signal-item">Резервни части</span><span class="signal-item">Машини</span><span class="signal-item">Дигитален двойник</span><span class="signal-item">Престои</span><span class="signal-item">Поръчки</span><span class="signal-item">Обучение</span>
+</div>
+</div>
+<section aria-labelledby="family-title" class="section" id="family">
+<div class="wrap">
+<div class="section-head reveal">
+<span class="eyebrow">Семейството</span>
+<h2 id="family-title">Два продукта. Един език на фабриката.</h2>
+<p class="lede">V3 управлява света на поддръжката и резервните части. Orders разказва историята на снабдяването. Споделят същия дизайн, същия език и същото обещание: записът следва частта.</p>
+</div>
+<div class="family-grid">
 <article class="family-card reveal">
-        <div class="card-top">
-          <span class="card-num">02</span>
-          <span class="card-kicker">Снабдяване</span>
-        </div>
-        <div>
-          <h3>PartPulse Orders</h3>
-          <p>Един номер на заявка, от снимката на техника до частта в ръката му. Заявки, оферти, одобрения, поръчки, доставки и външни ремонти.</p>
-          <ul class="check-list">
-            <li>Заявки и оферти</li><li>Одобрения и поръчки</li><li>Доставки и ремонти</li>
-          </ul>
-        </div>
-        <div class="card-actions">
-          <a class="text-link" href="#orders">Разгледайте Orders <span class="arrow" aria-hidden="true">→</span></a>
-          <span class="note-pill">Издание декември 2026</span>
-        </div>
-        <figure>
-          <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">PartPulse Orders</span>
-    <span class="chip">Демонстрационни данни</span>
-  </div>
-  <img src="../assets/img/orders-balances.png" alt="Екран за баланси по доставчици в PartPulse Orders, демонстрационни данни" width="1440" height="1030" loading="lazy" decoding="async">
+<div class="card-top">
+<span class="card-num">01</span>
+<span class="card-kicker">Поддръжка и резервни части</span>
+</div>
+<div>
+<h3>PartPulse V3</h3>
+<p>Резервни части, машини, дигитален двойник и престои на едно място. Вижте какво е нужно на машината, колко струва и защо е спряла.</p>
+<ul class="check-list">
+<li>Каталог на резервните части</li><li>Дигитален двойник с клик</li><li>Престои и анализи</li>
+</ul>
+</div>
+<div class="card-actions">
+<a class="text-link" href="#v3">Разгледайте V3 <span aria-hidden="true" class="arrow">→</span></a>
+<span class="note-pill">Включва Downtime</span>
+</div>
+<figure>
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">PartPulse V3</span>
+<span class="chip">Демонстрационни данни</span>
+</div>
+<img alt="Табло за състояние на машините в PartPulse V3, демонстрационни данни" decoding="async" height="1000" loading="lazy" src="../assets/img/v3-overview.png" width="1600"/>
 </figure>
-          <figcaption><span>Баланси по доставчици · демонстрационни данни</span><span>ORDERS</span></figcaption>
-        </figure>
-      </article>
-    </div>
-  </div>
-</section>
-<section class="section section-v3" id="v3" aria-labelledby="v3-title">
-  <div class="wrap">
-    <div class="split-head reveal">
-      <div>
-        <span class="eyebrow">01 / PartPulse V3</span>
-        <h2 id="v3-title">Машината знае какво ѝ трябва.</h2>
-      </div>
-      <div class="split-side">
-        <p class="lede">Каталог на резервните части, дигитален двойник с клик и запис на престоите, които са свързани с една машина. Намерете частта на чертежа, вземете я с карта и вижте цената и престоя, който я е направил необходима.</p>
-        <span class="status-pill">Downtime вече е част от V3</span>
-      </div>
-    </div>
-    <div class="tabs-shell reveal">
-      <div class="tabs" role="tablist" data-tabs aria-label="01 / PartPulse V3">
-        <button class="tab" id="bg-v3-tab-0" type="button" role="tab" aria-selected="true" aria-controls="bg-v3-panel-0" tabindex="0">Състояние на машините</button><button class="tab" id="bg-v3-tab-1" type="button" role="tab" aria-selected="false" aria-controls="bg-v3-panel-1" tabindex="-1">Анализ на престоите</button><button class="tab" id="bg-v3-tab-2" type="button" role="tab" aria-selected="false" aria-controls="bg-v3-panel-2" tabindex="-1">Табло за цеха</button><button class="tab" id="bg-v3-tab-3" type="button" role="tab" aria-selected="false" aria-controls="bg-v3-panel-3" tabindex="-1">Станция при машината</button>
-      </div>
-      <div class="tab-panels">
-        <div role="tabpanel" id="bg-v3-panel-0" aria-labelledby="bg-v3-tab-0" >
-          <figure class="shot">
-            <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">V3 · Състояние на машините</span>
-    <span class="chip">Демонстрационни данни</span>
-  </div>
-  <img src="../assets/img/v3-overview.png" alt="Табло за състояние на машините в PartPulse V3, демонстрационни данни" width="1600" height="1000" loading="eager" decoding="async">
+<figcaption><span>Състояние на машините · демонстрационни данни</span><span>V3</span></figcaption>
 </figure>
-            <figcaption>
-              <span class="shot-caption">Всяка машина и всеки отворен сигнал на едно табло. Демонстрационни данни.</span>
-              <span class="chip">Демонстрационни данни</span>
-            </figcaption>
-          </figure>
-        </div>
-<div role="tabpanel" id="bg-v3-panel-1" aria-labelledby="bg-v3-tab-1" hidden>
-          <figure class="shot">
-            <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">V3 · Анализ на престоите</span>
-    <span class="chip">Демонстрационни данни</span>
-  </div>
-  <img src="../assets/img/v3-analytics.png" alt="Аналитично табло за престоите в PartPulse V3, демонстрационни данни" width="1600" height="1000" loading="lazy" decoding="async">
+</article>
+<article class="family-card reveal">
+<div class="card-top">
+<span class="card-num">02</span>
+<span class="card-kicker">Снабдяване</span>
+</div>
+<div>
+<h3>PartPulse Orders</h3>
+<p>Един номер на заявка, от снимката на техника до частта в ръката му. Заявки, оферти, одобрения, поръчки, доставки и външни ремонти.</p>
+<ul class="check-list">
+<li>Заявки и оферти</li><li>Одобрения и поръчки</li><li>Доставки и ремонти</li>
+</ul>
+</div>
+<div class="card-actions">
+<a class="text-link" href="#orders">Разгледайте Orders <span aria-hidden="true" class="arrow">→</span></a>
+<span class="note-pill">Издание декември 2026</span>
+</div>
+<figure>
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">PartPulse Orders</span>
+<span class="chip">Демонстрационни данни</span>
+</div>
+<img alt="Екран за баланси по доставчици в PartPulse Orders, демонстрационни данни" decoding="async" height="1030" loading="lazy" src="../assets/img/orders-balances.png" width="1440"/>
 </figure>
-            <figcaption>
-              <span class="shot-caption">Къде отиват минутите, по машина, отдел и причина. Демонстрационни данни.</span>
-              <span class="chip">Демонстрационни данни</span>
-            </figcaption>
-          </figure>
-        </div>
-<div role="tabpanel" id="bg-v3-panel-2" aria-labelledby="bg-v3-tab-2" hidden>
-          <figure class="shot">
-            <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">V3 · Табло за цеха</span>
-    <span class="chip">Демонстрационни данни</span>
-  </div>
-  <img src="../assets/img/v3-tv.png" alt="Табло за цеха в PartPulse V3, светла тема, демонстрационни данни" width="1920" height="1080" loading="lazy" decoding="async">
+<figcaption><span>Баланси по доставчици · демонстрационни данни</span><span>ORDERS</span></figcaption>
 </figure>
-            <figcaption>
-              <span class="shot-caption">Табло, което цялата смяна чете от другия край на цеха. Демонстрационни данни.</span>
-              <span class="chip">Демонстрационни данни</span>
-            </figcaption>
-          </figure>
-        </div>
-<div role="tabpanel" id="bg-v3-panel-3" aria-labelledby="bg-v3-tab-3" hidden>
-          <figure class="shot">
-            <figure class="app-frame">
-  <div class="app-bar">
-    <span class="app-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-    <span class="app-label">V3 · Станция при машината</span>
-    <span class="chip">Демонстрационни данни</span>
-  </div>
-  <img src="../assets/img/v3-station.png" alt="Станция при машината в PartPulse V3 на таблет, демонстрационни данни" width="1280" height="900" loading="lazy" decoding="async">
+</article>
+</div>
+</div>
+</section>
+<section aria-labelledby="v3-title" class="section section-v3" id="v3">
+<div class="wrap">
+<div class="split-head reveal">
+<div>
+<span class="eyebrow">01 / PartPulse V3</span>
+<h2 id="v3-title">Машината знае какво ѝ трябва.</h2>
+</div>
+<div class="split-side">
+<p class="lede">Каталог на резервните части, дигитален двойник с клик и запис на престоите, които са свързани с една машина. Намерете частта на чертежа, вземете я с карта и вижте цената и престоя, който я е направил необходима.</p>
+<span class="status-pill">Downtime вече е част от V3</span>
+</div>
+</div>
+<div class="tabs-shell reveal">
+<div aria-label="01 / PartPulse V3" class="tabs" data-tabs="" role="tablist">
+<button aria-controls="bg-v3-panel-0" aria-selected="true" class="tab" id="bg-v3-tab-0" role="tab" tabindex="0" type="button">Състояние на машините</button><button aria-controls="bg-v3-panel-1" aria-selected="false" class="tab" id="bg-v3-tab-1" role="tab" tabindex="-1" type="button">Анализ на престоите</button><button aria-controls="bg-v3-panel-2" aria-selected="false" class="tab" id="bg-v3-tab-2" role="tab" tabindex="-1" type="button">Табло за цеха</button><button aria-controls="bg-v3-panel-3" aria-selected="false" class="tab" id="bg-v3-tab-3" role="tab" tabindex="-1" type="button">Станция при машината</button>
+</div>
+<div class="tab-panels">
+<div aria-labelledby="bg-v3-tab-0" id="bg-v3-panel-0" role="tabpanel">
+<figure class="shot">
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">V3 · Състояние на машините</span>
+<span class="chip">Демонстрационни данни</span>
+</div>
+<img alt="Табло за състояние на машините в PartPulse V3, демонстрационни данни" decoding="async" height="1000" loading="eager" src="../assets/img/v3-overview.png" width="1600"/>
 </figure>
-            <figcaption>
-              <span class="shot-caption">Операторът вика техник, без да напуска линията. Демонстрационни данни.</span>
-              <span class="chip">Демонстрационни данни</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-    <div class="feature-grid reveal">
-      <article class="feature">
-        <h3>Един каталог за целия завод</h3>
-        <p>Един вътрешен код свързва всяка марка, номер на производител, снимка, чертеж, 3D модел, място на рафта и складов запис. Техниците търсят на български или английски, с кирилица или латиница, а системата прощава печатни грешки.</p>
-      </article><article class="feature">
-        <h3>Частта върху чертежа</h3>
-        <p>Отворете разглобения възел, натиснете балон и вижте частта, номера и колко бройки са нужни на машината. Същият запис може да носи 3D модел, който да завъртите и измерите.</p>
-      </article><article class="feature">
-        <h3>Престоят в същия продукт</h3>
-        <p>Andon обаждания, станции с таблети, отчети на смени, задачи, превантивна поддръжка и анализи са част от V3. Престоят, ремонтът и частта живеят в една система.</p>
-      </article><article class="feature">
-        <h3>Цена на машина, не само стойност на склада</h3>
-        <p>Вижте какво е издадено за всяка машина и колко е струвало, отделно от загубеното производство. Техниците не виждат цени.</p>
-      </article>
-    </div>
-    <div class="modules reveal">
-      <span class="modules-label">Още във V3</span>
-      <span class="module-tag">Скенер</span><span class="module-tag">Резервни части</span><span class="module-tag">Машини</span><span class="module-tag">Дигитален двойник</span><span class="module-tag">Доставчици</span><span class="module-tag">Заявки и оферти</span><span class="module-tag">Престои</span><span class="module-tag">Знания</span><span class="module-tag">Отчети</span><span class="module-tag">Потребители и роли</span>
-    </div>
-    <p class="section-note">Екранните снимки са с демонстрационни данни.</p>
-  </div>
+<figcaption>
+<span class="shot-caption">Всяка машина и всеки отворен сигнал на едно табло. Демонстрационни данни.</span>
+<span class="chip">Демонстрационни данни</span>
+</figcaption>
+</figure>
+</div>
+<div aria-labelledby="bg-v3-tab-1" hidden="" id="bg-v3-panel-1" role="tabpanel">
+<figure class="shot">
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">V3 · Анализ на престоите</span>
+<span class="chip">Демонстрационни данни</span>
+</div>
+<img alt="Аналитично табло за престоите в PartPulse V3, демонстрационни данни" decoding="async" height="1000" loading="lazy" src="../assets/img/v3-analytics.png" width="1600"/>
+</figure>
+<figcaption>
+<span class="shot-caption">Къде отиват минутите, по машина, отдел и причина. Демонстрационни данни.</span>
+<span class="chip">Демонстрационни данни</span>
+</figcaption>
+</figure>
+</div>
+<div aria-labelledby="bg-v3-tab-2" hidden="" id="bg-v3-panel-2" role="tabpanel">
+<figure class="shot">
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">V3 · Табло за цеха</span>
+<span class="chip">Демонстрационни данни</span>
+</div>
+<img alt="Табло за цеха в PartPulse V3, светла тема, демонстрационни данни" decoding="async" height="1080" loading="lazy" src="../assets/img/v3-tv.png" width="1920"/>
+</figure>
+<figcaption>
+<span class="shot-caption">Табло, което цялата смяна чете от другия край на цеха. Демонстрационни данни.</span>
+<span class="chip">Демонстрационни данни</span>
+</figcaption>
+</figure>
+</div>
+<div aria-labelledby="bg-v3-tab-3" hidden="" id="bg-v3-panel-3" role="tabpanel">
+<figure class="shot">
+<figure class="app-frame">
+<div class="app-bar">
+<span aria-hidden="true" class="app-dots"><span></span><span></span><span></span></span>
+<span class="app-label">V3 · Станция при машината</span>
+<span class="chip">Демонстрационни данни</span>
+</div>
+<img alt="Станция при машината в PartPulse V3 на таблет, демонстрационни данни" decoding="async" height="900" loading="lazy" src="../assets/img/v3-station.png" width="1280"/>
+</figure>
+<figcaption>
+<span class="shot-caption">Операторът вика техник, без да напуска линията. Демонстрационни данни.</span>
+<span class="chip">Демонстрационни данни</span>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="feature-grid reveal">
+<article class="feature">
+<h3>Един каталог за целия завод</h3>
+<p>Един вътрешен код свързва всяка марка, номер на производител, снимка, чертеж, 3D модел, място на рафта и складов запис. Техниците търсят на български или английски, с кирилица или латиница, а системата прощава печатни грешки.</p>
+</article><article class="feature">
+<h3>Частта върху чертежа</h3>
+<p>Отворете разглобения възел, натиснете балон и вижте частта, номера и колко бройки са нужни на машината. Същият запис може да носи 3D модел, който да завъртите и измерите.</p>
+</article><article class="feature">
+<h3>Престоят в същия продукт</h3>
+<p>Andon обаждания, станции с таблети, отчети на смени, задачи, превантивна поддръжка и анализи са част от V3. Престоят, ремонтът и частта живеят в една система.</p>
+</article><article class="feature">
+<h3>Цена на машина, не само стойност на склада</h3>
+<p>Вижте какво е издадено за всяка машина и колко е струвало, отделно от загубеното производство. Техниците не виждат цени.</p>
+</article>
+</div>
+<div class="modules reveal">
+<span class="modules-label">Още във V3</span>
+<span class="module-tag">Скенер</span><span class="module-tag">Резервни части</span><span class="module-tag">Машини</span><span class="module-tag">Дигитален двойник</span><span class="module-tag">Доставчици</span><span class="module-tag">Заявки и оферти</span><span class="module-tag">Престои</span><span class="module-tag">Знания</span><span class="module-tag">Отчети</span><span class="module-tag">Потребители и роли</span>
+</div>
+<p class="section-note">Екранните снимки са с демонстрационни данни.</p>
+</div>
 </section>
-<section class="section twin-section" id="twin" aria-labelledby="twin-title">
-  <div class="wrap">
-    <div class="twin-head reveal">
-      <div>
-        <span class="eyebrow">Дигитален двойник / ACM 17</span>
-        <h2 id="twin-title">Отворете машината. Не ръководството.</h2>
-      </div>
-      <div>
-        <p class="lede">ACM 17, реален каталог на MD 3100 SX. Натиснете номерирана позиция върху разглобения чертеж, за да видите частта, кода и колко бройки са нужни на машината. Това е дигиталният двойник в действие, не видео за него.</p>
-        <div class="twin-stats">
-          <div class="twin-stat"><strong>29</strong><span>номерирани позиции</span></div><div class="twin-stat"><strong>36</strong><span>каталожни позиции</span></div><div class="twin-stat"><strong>1</strong><span>машина, отворена</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="twin-shell reveal" data-twin>
-      <div class="twin-drawing-panel">
-        <div class="twin-toolbar">
-          <span class="twin-toolbar-label">ACM 17 · MD 3100 SX · Дигитален двойник / ACM 17</span>
-          <button class="btn btn-sm" type="button" data-open-twin>Отвори на цял екран <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg></button>
-        </div>
-        <div class="twin-canvas">
-          <img src="../assets/img/acm17-drawing.webp" alt="Разглобен чертеж на частите на ACM 17 MD 3100 SX" width="2400" height="2264" loading="lazy" decoding="async">
-          <button class="hotspot" type="button" data-twin-hotspot data-n="1" style="--x:80.28;--y:20.33" aria-label="Избери позиция 1: Основна рама" aria-pressed="false">1</button><button class="hotspot" type="button" data-twin-hotspot data-n="2" style="--x:36.51;--y:71.5" aria-label="Избери позиция 2: Пресов възел" aria-pressed="false">2</button><button class="hotspot" type="button" data-twin-hotspot data-n="3" style="--x:71.51;--y:68.84" aria-label="Избери позиция 3: Основа на магазин за сашета" aria-pressed="false">3</button><button class="hotspot" type="button" data-twin-hotspot data-n="4" style="--x:67.52;--y:58.48" aria-label="Избери позиция 4: Носач на водач ULC 63" aria-pressed="false">4</button><button class="hotspot" type="button" data-twin-hotspot data-n="5" style="--x:52.21;--y:68.31" aria-label="Избери позиция 5: Носач на водач TLC 63" aria-pressed="false">5</button><button class="hotspot" type="button" data-twin-hotspot data-n="6" style="--x:33.67;--y:55.22" aria-label="Избери позиция 6: Редуктор с лостове на каретката" aria-pressed="false">6</button><button class="hotspot" type="button" data-twin-hotspot data-n="7" style="--x:63.92;--y:52.42" aria-label="Избери позиция 7: Редуктор с лостове на подаването" aria-pressed="false">7</button><button class="hotspot" type="button" data-twin-hotspot data-n="8" style="--x:58.07;--y:49.23" aria-label="Избери позиция 8: Скоба на сензор за нулево положение" aria-pressed="false">8</button><button class="hotspot" type="button" data-twin-hotspot data-n="9" style="--x:63.24;--y:63.63" aria-label="Избери позиция 9: Основа на вземане на сашета" aria-pressed="false">9</button><button class="hotspot" type="button" data-twin-hotspot data-n="10" style="--x:61.08;--y:72.53" aria-label="Избери позиция 10: Редуктор с лостове за вземане" aria-pressed="false">10</button><button class="hotspot" type="button" data-twin-hotspot data-n="11" style="--x:67.08;--y:63.89" aria-label="Избери позиция 11: Скоби на сензори за вземане" aria-pressed="false">11</button><button class="hotspot" type="button" data-twin-hotspot data-n="12" style="--x:58.52;--y:65.78" aria-label="Избери позиция 12: Каретка 720 MW" aria-pressed="false">12</button><button class="hotspot" type="button" data-twin-hotspot data-n="13" style="--x:49.56;--y:36.87" aria-label="Избери позиция 13: Горна линейна рама" aria-pressed="false">13</button><button class="hotspot" type="button" data-twin-hotspot data-n="14" style="--x:65.2;--y:54.3" aria-label="Избери позиция 14: Електрическа канална система" aria-pressed="false">14</button><button class="hotspot" type="button" data-twin-hotspot data-n="15" style="--x:57.21;--y:28.57" aria-label="Избери позиция 15: Основа на ротационен магазин" aria-pressed="false">15</button><button class="hotspot" type="button" data-twin-hotspot data-n="16" style="--x:54.8;--y:49.23" aria-label="Избери позиция 16: Позиционер на ротационен магазин" aria-pressed="false">16</button><button class="hotspot" type="button" data-twin-hotspot data-n="17" style="--x:54.3;--y:53.8" aria-label="Избери позиция 17: Редуктор 0,75 kW" aria-pressed="false">17</button><button class="hotspot" type="button" data-twin-hotspot data-n="18" style="--x:59.87;--y:6.46" aria-label="Избери позиция 18: Защита на ротационен магазин" aria-pressed="false">18</button><button class="hotspot" type="button" data-twin-hotspot data-n="19" style="--x:48.19;--y:45.47" aria-label="Избери позиция 19: Изходяща лента за продукта" aria-pressed="false">19</button><button class="hotspot" type="button" data-twin-hotspot data-n="20" style="--x:34.73;--y:35.59" aria-label="Избери позиция 20: Кош за отпадъчни сашета, INOX" aria-pressed="false">20</button><button class="hotspot" type="button" data-twin-hotspot data-n="21" style="--x:32.79;--y:41.68" aria-label="Избери позиция 21: Монтажна плоча за електротабло" aria-pressed="false">21</button><button class="hotspot" type="button" data-twin-hotspot data-n="22" style="--x:64.46;--y:36.29" aria-label="Избери позиция 22: Основа на подаването" aria-pressed="false">22</button><button class="hotspot" type="button" data-twin-hotspot data-n="23" style="--x:10.61;--y:69.97" aria-label="Избери позиция 23: Шумоизолиращ кожух" aria-pressed="false">23</button><button class="hotspot" type="button" data-twin-hotspot data-n="24" style="--x:39.33;--y:67.9" aria-label="Избери позиция 24: Въздушен резервоар на пресата" aria-pressed="false">24</button><button class="hotspot" type="button" data-twin-hotspot data-n="25" style="--x:25.01;--y:56.92" aria-label="Избери позиция 25: Канал за сгъстен въздух" aria-pressed="false">25</button><button class="hotspot" type="button" data-twin-hotspot data-n="26" style="--x:46.2;--y:74.13" aria-label="Избери позиция 26: Входен улей за материала" aria-pressed="false">26</button><button class="hotspot" type="button" data-twin-hotspot data-n="27" style="--x:58.52;--y:34.31" aria-label="Избери позиция 27: Вентилатор за изсмукване на отпадъци" aria-pressed="false">27</button><button class="hotspot" type="button" data-twin-hotspot data-n="28" style="--x:37.39;--y:38.23" aria-label="Избери позиция 28: Носач на изсмукващия чопър" aria-pressed="false">28</button><button class="hotspot" type="button" data-twin-hotspot data-n="29" style="--x:40.14;--y:22.39" aria-label="Избери позиция 29: Изсмукващ чопър 30-42" aria-pressed="false">29</button>
-        </div>
-        <p class="twin-drawing-note">Чертеж на производителя от каталога на ACM 17. Демонстрационни данни.</p>
-      </div>
-      <aside class="twin-panel" aria-live="polite">
-        <div class="twin-panel-top">
-          <span class="eyebrow">Избрана позиция</span>
-          <span class="twin-count" id="twin-count">Позиция 15 от 29</span>
-        </div>
-        <div class="twin-number" id="twin-pos">15</div>
-        <h3 id="twin-name">Основа на ротационен магазин</h3>
-        <dl class="twin-meta">
-          <div><dt>Номер на частта</dt><dd class="mono" id="twin-code">2.040.0027</dd></div>
-          <div><dt>Количество за машина</dt><dd id="twin-qty">1</dd></div>
-          <div><dt>Описание на производителя</dt><dd class="mono" id="twin-it">MAGAZZINO ROTANTE BASE MD3000SX</dd></div>
-          <div><dt>Какво прави</dt><dd id="twin-note">Основата на ротационния магазин за сашета.</dd></div>
-        </dl>
-        <div class="twin-panel-actions">
-          <button class="btn btn-light-outline btn-sm" type="button" data-twin-prev>← Предишна</button>
-          <button class="btn btn-light-outline btn-sm" type="button" data-twin-next>Следваща →</button>
-        </div>
-        <button class="btn btn-light-outline btn-sm twin-browse" type="button" data-open-bom>Разгледай всички 36 части</button>
-      </aside>
-    </div>
-  </div>
-
-  <dialog class="bom-dialog" id="bom-dialog" aria-labelledby="bom-title">
-    <div class="dialog-head">
-      <div>
-        <h3 id="bom-title">ACM 17 · всички части</h3>
-        <p>36 каталожни позиции в основния възел. Изберете ред, за да го отворите на чертежа.</p>
-      </div>
-      <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Затвори"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
-    </div>
-    <div class="bom-search-wrap">
-      <label class="sr-only" for="bom-search">Търсене по код или описание</label>
-      <input class="bom-search" id="bom-search" type="search" placeholder="Търсене по код или описание" autocomplete="off">
-    </div>
-    <div class="bom-scroll">
-      <table class="bom-table">
-        <thead>
-          <tr>
-            <th scope="col">№</th>
-            <th scope="col">Номер</th>
-            <th scope="col">Описание</th>
-            <th scope="col" style="text-align:right">Кол.</th>
-            <th scope="col"></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-bom-row data-search="1 2.045.0032 main frame основна рама telaio md3000 sx">
-              <td class="num">1</td>
-              <td class="code">2.045.0032</td>
-              <td class="desc">Основна рама</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="1">Отвори</button></td>
-            </tr><tr data-bom-row data-search="2 2.000.0053 press assembly пресов възел complessivo pressa md3000 sx mw">
-              <td class="num">2</td>
-              <td class="code">2.000.0053</td>
-              <td class="desc">Пресов възел</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="2">Отвори</button></td>
-            </tr><tr data-bom-row data-search="3 2.015.0030 bag magazine base основа на магазин за сашета magazzino sacchetti base sx">
-              <td class="num">3</td>
-              <td class="code">2.015.0030</td>
-              <td class="desc">Основа на магазин за сашета</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="3">Отвори</button></td>
-            </tr><tr data-bom-row data-search="4 3.035.0198 guide support ulc 63 носач на водач ulc 63 supporto guide ulc 63">
-              <td class="num">4</td>
-              <td class="code">3.035.0198</td>
-              <td class="desc">Носач на водач ULC 63</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="4">Отвори</button></td>
-            </tr><tr data-bom-row data-search="5 3.035.0145 guide support tlc 63 носач на водач tlc 63 supporto guide tlc 63">
-              <td class="num">5</td>
-              <td class="code">3.035.0145</td>
-              <td class="desc">Носач на водач TLC 63</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="5">Отвори</button></td>
-            </tr><tr data-bom-row data-search="6 3.085.0040 gearmotor + carriage levers редуктор с лостове на каретката motoriduttore + leve carro">
-              <td class="num">6</td>
-              <td class="code">3.085.0040</td>
-              <td class="desc">Редуктор с лостове на каретката</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="6">Отвори</button></td>
-            </tr><tr data-bom-row data-search="7 3.085.0080 gearmotor + infeed levers редуктор с лостове на подаването motoriduttore + leve introduzione">
-              <td class="num">7</td>
-              <td class="code">3.085.0080</td>
-              <td class="desc">Редуктор с лостове на подаването</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="7">Отвори</button></td>
-            </tr><tr data-bom-row data-search="8 3.005.0058 zero-position infeed sensor bracket скоба на сензор за нулево положение staffa porta sensore 0 introduzione">
-              <td class="num">8</td>
-              <td class="code">3.005.0058</td>
-              <td class="desc">Скоба на сензор за нулево положение</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="8">Отвори</button></td>
-            </tr><tr data-bom-row data-search="9 2.055.0014 bag pick-up base основа на вземане на сашета prelievo sacchetti base">
-              <td class="num">9</td>
-              <td class="code">2.055.0014</td>
-              <td class="desc">Основа на вземане на сашета</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="9">Отвори</button></td>
-            </tr><tr data-bom-row data-search="10 3.085.0081 gearmotor + pick-up levers редуктор с лостове за вземане motoriduttore + leve prelievo">
-              <td class="num">10</td>
-              <td class="code">3.085.0081</td>
-              <td class="desc">Редуктор с лостове за вземане</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="10">Отвори</button></td>
-            </tr><tr data-bom-row data-search="11 3.005.0062 bag pick-up sensor brackets скоби на сензори за вземане staffe porta sensori prelievo sacchetti">
-              <td class="num">11</td>
-              <td class="code">3.005.0062</td>
-              <td class="desc">Скоби на сензори за вземане</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="11">Отвори</button></td>
-            </tr><tr data-bom-row data-search="12 2.035.0042 carriage 720 mw каретка 720 mw carro 720 mw">
-              <td class="num">12</td>
-              <td class="code">2.035.0042</td>
-              <td class="desc">Каретка 720 MW</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="12">Отвори</button></td>
-            </tr><tr data-bom-row data-search="13 2.080.0021 upper linear frame assembly горна линейна рама assieme castello superiore lineare md sx (mw)">
-              <td class="num">13</td>
-              <td class="code">2.080.0021</td>
-              <td class="desc">Горна линейна рама</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="13">Отвори</button></td>
-            </tr><tr data-bom-row data-search="14 3.165.0013 electrical trunking електрическа канална система canalina elettrica md3000sx">
-              <td class="num">14</td>
-              <td class="code">3.165.0013</td>
-              <td class="desc">Електрическа канална система</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="14">Отвори</button></td>
-            </tr><tr data-bom-row data-search="15 2.040.0027 rotating magazine base основа на ротационен магазин magazzino rotante base md3000sx">
-              <td class="num">15</td>
-              <td class="code">2.040.0027</td>
-              <td class="desc">Основа на ротационен магазин</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="15">Отвори</button></td>
-            </tr><tr data-bom-row data-search="16 3.210.0003 rotating magazine positioner позиционер на ротационен магазин posizionatore magazzino rotante">
-              <td class="num">16</td>
-              <td class="code">3.210.0003</td>
-              <td class="desc">Позиционер на ротационен магазин</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="16">Отвори</button></td>
-            </tr><tr data-bom-row data-search="17 3.085.0028 gearmotor 0.75 kw редуктор 0,75 kw motoriduttore 300 l2 51.9 hc p90 o + bn 90s 6poli 0.75kw">
-              <td class="num">17</td>
-              <td class="code">3.085.0028</td>
-              <td class="desc">Редуктор 0,75 kW</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="17">Отвори</button></td>
-            </tr><tr data-bom-row data-search="18 3.380.0016 rotating magazine guard защита на ротационен магазин protezione magazzino rotante md3000sx">
-              <td class="num">18</td>
-              <td class="code">3.380.0016</td>
-              <td class="desc">Защита на ротационен магазин</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="18">Отвори</button></td>
-            </tr><tr data-bom-row data-search="19 2.070.0007 product outfeed belt изходяща лента за продукта nastro uscita prodotto">
-              <td class="num">19</td>
-              <td class="code">2.070.0007</td>
-              <td class="desc">Изходяща лента за продукта</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="19">Отвори</button></td>
-            </tr><tr data-bom-row data-search="20 2.115.0007 stainless bag scrap basket кош за отпадъчни сашета, inox cesto sfrido sacchetti inox">
-              <td class="num">20</td>
-              <td class="code">2.115.0007</td>
-              <td class="desc">Кош за отпадъчни сашета, INOX</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="20">Отвори</button></td>
-            </tr><tr data-bom-row data-search="21 4.090.0358 electrical panel mounting plate монтажна плоча за електротабло lamiera fissaggio quadro elettrico l=303">
-              <td class="num">21</td>
-              <td class="code">4.090.0358</td>
-              <td class="desc">Монтажна плоча за електротабло</td>
-              <td class="qty">2</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="21">Отвори</button></td>
-            </tr><tr data-bom-row data-search="22 2.060.0012 infeed base основа на подаването introduzione base">
-              <td class="num">22</td>
-              <td class="code">2.060.0012</td>
-              <td class="desc">Основа на подаването</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="22">Отвори</button></td>
-            </tr><tr data-bom-row data-search="23 2.090.0009 soundproofing guard assembly шумоизолиращ кожух assieme protezione insonorizzante md3000sx">
-              <td class="num">23</td>
-              <td class="code">2.090.0009</td>
-              <td class="desc">Шумоизолиращ кожух</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="23">Отвори</button></td>
-            </tr><tr data-bom-row data-search="24 3.155.0004 press air tank въздушен резервоар на пресата serbatoio aria pressa">
-              <td class="num">24</td>
-              <td class="code">3.155.0004</td>
-              <td class="desc">Въздушен резервоар на пресата</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="24">Отвори</button></td>
-            </tr><tr data-bom-row data-search="25 3.160.0007 compressed air duct канал за сгъстен въздух canala aria compressa md3000sx mw">
-              <td class="num">25</td>
-              <td class="code">3.160.0007</td>
-              <td class="desc">Канал за сгъстен въздух</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="25">Отвори</button></td>
-            </tr><tr data-bom-row data-search="26 2.075.0013 web infeed chute входен улей за материала scivolo entrata falda sx">
-              <td class="num">26</td>
-              <td class="code">2.075.0013</td>
-              <td class="desc">Входен улей за материала</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="26">Отвори</button></td>
-            </tr><tr data-bom-row data-search="27 2.115.0006 scrap extraction fan вентилатор за изсмукване на отпадъци ventola aspirazione sfrido sx">
-              <td class="num">27</td>
-              <td class="code">2.115.0006</td>
-              <td class="desc">Вентилатор за изсмукване на отпадъци</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="27">Отвори</button></td>
-            </tr><tr data-bom-row data-search="28 4.200.0412 chopper extractor support носач на изсмукващия чопър supporto aspiratore chopper 30/42 sx">
-              <td class="num">28</td>
-              <td class="code">4.200.0412</td>
-              <td class="desc">Носач на изсмукващия чопър</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="28">Отвори</button></td>
-            </tr><tr data-bom-row data-search="29 3.235.0005 chopper extractor 30-42 изсмукващ чопър 30-42 aspiratore chopper 30-42 con bocchette ingresso-uscita">
-              <td class="num">29</td>
-              <td class="code">3.235.0005</td>
-              <td class="desc">Изсмукващ чопър 30-42</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="29">Отвори</button></td>
-            </tr><tr data-bom-row data-search="30 4.695.0002 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
-              <td class="num">30</td>
-              <td class="code">4.695.0002</td>
-              <td class="desc">Маркуч за отпадъчни сашета Ø80</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="30">Отвори</button></td>
-            </tr><tr data-bom-row data-search="31 4.695.0003 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
-              <td class="num">31</td>
-              <td class="code">4.695.0003</td>
-              <td class="desc">Маркуч за отпадъчни сашета Ø80</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="31">Отвори</button></td>
-            </tr><tr data-bom-row data-search="32 4.695.0004 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
-              <td class="num">32</td>
-              <td class="code">4.695.0004</td>
-              <td class="desc">Маркуч за отпадъчни сашета Ø80</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="32">Отвори</button></td>
-            </tr><tr data-bom-row data-search="33 4.695.0020 cotton scrap extraction hose ø140 маркуч за памучни отпадъци ø140 tubo aspirazione sfridi cotone ø140">
-              <td class="num">33</td>
-              <td class="code">4.695.0020</td>
-              <td class="desc">Маркуч за памучни отпадъци Ø140</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="33">Отвори</button></td>
-            </tr><tr data-bom-row data-search="34 4.695.0005 cotton scrap extraction hose ø140 маркуч за памучни отпадъци ø140 tubo aspirazione sfridi cotone ø140">
-              <td class="num">34</td>
-              <td class="code">4.695.0005</td>
-              <td class="desc">Маркуч за памучни отпадъци Ø140</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="34">Отвори</button></td>
-            </tr><tr data-bom-row data-search="35 4.695.0006 cotton dust extraction hose ø60 маркуч за памучен прах ø60 tubo aspirazione polveri cotone cotone ø60">
-              <td class="num">35</td>
-              <td class="code">4.695.0006</td>
-              <td class="desc">Маркуч за памучен прах Ø60</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="35">Отвори</button></td>
-            </tr><tr data-bom-row data-search="36 4.695.0021 cotton dust extraction hose ø60 маркуч за памучен прах ø60 tubo aspirazione polveri cotone cotone ø60">
-              <td class="num">36</td>
-              <td class="code">4.695.0021</td>
-              <td class="desc">Маркуч за памучен прах Ø60</td>
-              <td class="qty">1</td>
-              <td class="open-cell"><button class="bom-open" type="button" data-bom-select data-n="36">Отвори</button></td>
-            </tr>
-        </tbody>
-      </table>
-      <p class="bom-empty" id="bom-empty" hidden>Няма части по това търсене.</p>
-    </div>
-  </dialog>
-
-  <dialog class="twin-dialog" id="twin-dialog" aria-labelledby="twin-dialog-title">
-    <div class="dialog-head">
-      <div>
-        <h3 id="twin-dialog-title">ACM 17 · MD 3100 SX</h3>
-      </div>
-      <button class="icon-btn dialog-close" type="button" data-close-dialog aria-label="Затвори"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
-    </div>
-    <div class="twin-dialog-body">
-      <div class="twin-dialog-readout" id="twin-dialog-readout" aria-live="polite">
-        <strong>15</strong>
-        <span>Основа на ротационен магазин</span>
-        <span class="mono">2.040.0027</span>
-      </div>
-      <div class="twin-full-canvas">
-        <img src="../assets/img/acm17-drawing.webp" alt="Разглобен чертеж на частите на ACM 17 MD 3100 SX" width="2400" height="2264" loading="lazy" decoding="async">
-        <button class="hotspot" type="button" data-twin-hotspot data-n="1" style="--x:80.28;--y:20.33" aria-label="Избери позиция 1: Основна рама" aria-pressed="false">1</button><button class="hotspot" type="button" data-twin-hotspot data-n="2" style="--x:36.51;--y:71.5" aria-label="Избери позиция 2: Пресов възел" aria-pressed="false">2</button><button class="hotspot" type="button" data-twin-hotspot data-n="3" style="--x:71.51;--y:68.84" aria-label="Избери позиция 3: Основа на магазин за сашета" aria-pressed="false">3</button><button class="hotspot" type="button" data-twin-hotspot data-n="4" style="--x:67.52;--y:58.48" aria-label="Избери позиция 4: Носач на водач ULC 63" aria-pressed="false">4</button><button class="hotspot" type="button" data-twin-hotspot data-n="5" style="--x:52.21;--y:68.31" aria-label="Избери позиция 5: Носач на водач TLC 63" aria-pressed="false">5</button><button class="hotspot" type="button" data-twin-hotspot data-n="6" style="--x:33.67;--y:55.22" aria-label="Избери позиция 6: Редуктор с лостове на каретката" aria-pressed="false">6</button><button class="hotspot" type="button" data-twin-hotspot data-n="7" style="--x:63.92;--y:52.42" aria-label="Избери позиция 7: Редуктор с лостове на подаването" aria-pressed="false">7</button><button class="hotspot" type="button" data-twin-hotspot data-n="8" style="--x:58.07;--y:49.23" aria-label="Избери позиция 8: Скоба на сензор за нулево положение" aria-pressed="false">8</button><button class="hotspot" type="button" data-twin-hotspot data-n="9" style="--x:63.24;--y:63.63" aria-label="Избери позиция 9: Основа на вземане на сашета" aria-pressed="false">9</button><button class="hotspot" type="button" data-twin-hotspot data-n="10" style="--x:61.08;--y:72.53" aria-label="Избери позиция 10: Редуктор с лостове за вземане" aria-pressed="false">10</button><button class="hotspot" type="button" data-twin-hotspot data-n="11" style="--x:67.08;--y:63.89" aria-label="Избери позиция 11: Скоби на сензори за вземане" aria-pressed="false">11</button><button class="hotspot" type="button" data-twin-hotspot data-n="12" style="--x:58.52;--y:65.78" aria-label="Избери позиция 12: Каретка 720 MW" aria-pressed="false">12</button><button class="hotspot" type="button" data-twin-hotspot data-n="13" style="--x:49.56;--y:36.87" aria-label="Избери позиция 13: Горна линейна рама" aria-pressed="false">13</button><button class="hotspot" type="button" data-twin-hotspot data-n="14" style="--x:65.2;--y:54.3" aria-label="Избери позиция 14: Електрическа канална система" aria-pressed="false">14</button><button class="hotspot" type="button" data-twin-hotspot data-n="15" style="--x:57.21;--y:28.57" aria-label="Избери позиция 15: Основа на ротационен магазин" aria-pressed="false">15</button><button class="hotspot" type="button" data-twin-hotspot data-n="16" style="--x:54.8;--y:49.23" aria-label="Избери позиция 16: Позиционер на ротационен магазин" aria-pressed="false">16</button><button class="hotspot" type="button" data-twin-hotspot data-n="17" style="--x:54.3;--y:53.8" aria-label="Избери позиция 17: Редуктор 0,75 kW" aria-pressed="false">17</button><button class="hotspot" type="button" data-twin-hotspot data-n="18" style="--x:59.87;--y:6.46" aria-label="Избери позиция 18: Защита на ротационен магазин" aria-pressed="false">18</button><button class="hotspot" type="button" data-twin-hotspot data-n="19" style="--x:48.19;--y:45.47" aria-label="Избери позиция 19: Изходяща лента за продукта" aria-pressed="false">19</button><button class="hotspot" type="button" data-twin-hotspot data-n="20" style="--x:34.73;--y:35.59" aria-label="Избери позиция 20: Кош за отпадъчни сашета, INOX" aria-pressed="false">20</button><button class="hotspot" type="button" data-twin-hotspot data-n="21" style="--x:32.79;--y:41.68" aria-label="Избери позиция 21: Монтажна плоча за електротабло" aria-pressed="false">21</button><button class="hotspot" type="button" data-twin-hotspot data-n="22" style="--x:64.46;--y:36.29" aria-label="Избери позиция 22: Основа на подаването" aria-pressed="false">22</button><button class="hotspot" type="button" data-twin-hotspot data-n="23" style="--x:10.61;--y:69.97" aria-label="Избери позиция 23: Шумоизолиращ кожух" aria-pressed="false">23</button><button class="hotspot" type="button" data-twin-hotspot data-n="24" style="--x:39.33;--y:67.9" aria-label="Избери позиция 24: Въздушен резервоар на пресата" aria-pressed="false">24</button><button class="hotspot" type="button" data-twin-hotspot data-n="25" style="--x:25.01;--y:56.92" aria-label="Избери позиция 25: Канал за сгъстен въздух" aria-pressed="false">25</button><button class="hotspot" type="button" data-twin-hotspot data-n="26" style="--x:46.2;--y:74.13" aria-label="Избери позиция 26: Входен улей за материала" aria-pressed="false">26</button><button class="hotspot" type="button" data-twin-hotspot data-n="27" style="--x:58.52;--y:34.31" aria-label="Избери позиция 27: Вентилатор за изсмукване на отпадъци" aria-pressed="false">27</button><button class="hotspot" type="button" data-twin-hotspot data-n="28" style="--x:37.39;--y:38.23" aria-label="Избери позиция 28: Носач на изсмукващия чопър" aria-pressed="false">28</button><button class="hotspot" type="button" data-twin-hotspot data-n="29" style="--x:40.14;--y:22.39" aria-label="Избери позиция 29: Изсмукващ чопър 30-42" aria-pressed="false">29</button>
-      </div>
-    </div>
-  </dialog>
-
-  <script type="application/json" id="twin-config">{"initial":"15","labels":{"positionOf":"Позиция {n} от 29","notNumbered":"Маркуч от таблицата с части; не е номериран на този чертеж."},"parts":[{"n":1,"code":"2.045.0032","it":"TELAIO MD3000 SX","name":"Основна рама","note":"Основна рама, която носи основните възли.","qty":1,"x":80.28,"y":20.33},{"n":2,"code":"2.000.0053","it":"COMPLESSIVO PRESSA MD3000 SX MW","name":"Пресов възел","note":"Основен пресов възел за формоване на сашета.","qty":1,"x":36.51,"y":71.5},{"n":3,"code":"2.015.0030","it":"MAGAZZINO SACCHETTI BASE SX","name":"Основа на магазин за сашета","note":"Носи магазина за плоски сашета от страна на подаването.","qty":1,"x":71.51,"y":68.84},{"n":4,"code":"3.035.0198","it":"SUPPORTO GUIDE ULC 63","name":"Носач на водач ULC 63","note":"Носи линейния водач ULC 63.","qty":1,"x":67.52,"y":58.48},{"n":5,"code":"3.035.0145","it":"SUPPORTO GUIDE TLC 63","name":"Носач на водач TLC 63","note":"Носи линейния водач TLC 63.","qty":1,"x":52.21,"y":68.31},{"n":6,"code":"3.085.0040","it":"MOTORIDUTTORE + LEVE CARRO","name":"Редуктор с лостове на каретката","note":"Задвижва движението на каретката.","qty":1,"x":33.67,"y":55.22},{"n":7,"code":"3.085.0080","it":"MOTORIDUTTORE + LEVE INTRODUZIONE","name":"Редуктор с лостове на подаването","note":"Задвижва движението на подаването.","qty":1,"x":63.92,"y":52.42},{"n":8,"code":"3.005.0058","it":"STAFFA PORTA SENSORE 0 INTRODUZIONE","name":"Скоба на сензор за нулево положение","note":"Носи сензора за нулево положение на подаването.","qty":1,"x":58.07,"y":49.23},{"n":9,"code":"2.055.0014","it":"PRELIEVO SACCHETTI BASE","name":"Основа на вземане на сашета","note":"Основа на възела за вземане на сашета.","qty":1,"x":63.24,"y":63.63},{"n":10,"code":"3.085.0081","it":"MOTORIDUTTORE + LEVE PRELIEVO","name":"Редуктор с лостове за вземане","note":"Задвижва движението за вземане на сашета.","qty":1,"x":61.08,"y":72.53},{"n":11,"code":"3.005.0062","it":"STAFFE PORTA SENSORI PRELIEVO SACCHETTI","name":"Скоби на сензори за вземане","note":"Носят сензорите на станцията за вземане на сашета.","qty":1,"x":67.08,"y":63.89},{"n":12,"code":"2.035.0042","it":"CARRO 720 MW","name":"Каретка 720 MW","note":"Каретка 720 mm на линейния възел.","qty":1,"x":58.52,"y":65.78},{"n":13,"code":"2.080.0021","it":"ASSIEME CASTELLO SUPERIORE LINEARE MD SX (MW)","name":"Горна линейна рама","note":"Горната линейна рама с водачите.","qty":1,"x":49.56,"y":36.87},{"n":14,"code":"3.165.0013","it":"CANALINA ELETTRICA MD3000SX","name":"Електрическа канална система","note":"Провежда кабелите по рамата на машината.","qty":1,"x":65.2,"y":54.3},{"n":15,"code":"2.040.0027","it":"MAGAZZINO ROTANTE BASE MD3000SX","name":"Основа на ротационен магазин","note":"Основата на ротационния магазин за сашета.","qty":1,"x":57.21,"y":28.57},{"n":16,"code":"3.210.0003","it":"POSIZIONATORE MAGAZZINO ROTANTE","name":"Позиционер на ротационен магазин","note":"Позиционира ротационния магазин.","qty":1,"x":54.8,"y":49.23},{"n":17,"code":"3.085.0028","it":"MOTORIDUTTORE 300 L2 51.9 HC P90 O + BN 90S 6POLI 0.75KW","name":"Редуктор 0,75 kW","note":"Задвижва ротационния магазин; редуктор 0,75 kW, 6-полюсен.","qty":1,"x":54.3,"y":53.8},{"n":18,"code":"3.380.0016","it":"PROTEZIONE MAGAZZINO ROTANTE MD3000SX","name":"Защита на ротационен магазин","note":"Защитата около ротационния магазин.","qty":1,"x":59.87,"y":6.46},{"n":19,"code":"2.070.0007","it":"NASTRO USCITA PRODOTTO","name":"Изходяща лента за продукта","note":"Извежда готовия продукт.","qty":1,"x":48.19,"y":45.47},{"n":20,"code":"2.115.0007","it":"CESTO SFRIDO SACCHETTI INOX","name":"Кош за отпадъчни сашета, INOX","note":"Събира отпадъчни сашета от неръждаема стомана.","qty":1,"x":34.73,"y":35.59},{"n":21,"code":"4.090.0358","it":"LAMIERA FISSAGGIO QUADRO ELETTRICO L=303","name":"Монтажна плоча за електротабло","note":"Монтажна плоча за електротаблото, 303 mm.","qty":2,"x":32.79,"y":41.68},{"n":22,"code":"2.060.0012","it":"INTRODUZIONE BASE","name":"Основа на подаването","note":"Основата на входната секция.","qty":1,"x":64.46,"y":36.29},{"n":23,"code":"2.090.0009","it":"ASSIEME PROTEZIONE INSONORIZZANTE MD3000SX","name":"Шумоизолиращ кожух","note":"Шумоизолиращият кожух около машината.","qty":1,"x":10.61,"y":69.97},{"n":24,"code":"3.155.0004","it":"SERBATOIO ARIA PRESSA","name":"Въздушен резервоар на пресата","note":"Въздушен резервоар за пресата.","qty":1,"x":39.33,"y":67.9},{"n":25,"code":"3.160.0007","it":"CANALA ARIA COMPRESSA MD3000SX MW","name":"Канал за сгъстен въздух","note":"Провежда сгъстен въздух по машината.","qty":1,"x":25.01,"y":56.92},{"n":26,"code":"2.075.0013","it":"SCIVOLO ENTRATA FALDA SX","name":"Входен улей за материала","note":"Насочва материала към подаването.","qty":1,"x":46.2,"y":74.13},{"n":27,"code":"2.115.0006","it":"VENTOLA ASPIRAZIONE SFRIDO SX","name":"Вентилатор за изсмукване на отпадъци","note":"Изсмуква отпадъците от зоната на рязане.","qty":1,"x":58.52,"y":34.31},{"n":28,"code":"4.200.0412","it":"SUPPORTO ASPIRATORE CHOPPER 30/42 SX","name":"Носач на изсмукващия чопър","note":"Носи възела за изсмукване на чоппера.","qty":1,"x":37.39,"y":38.23},{"n":29,"code":"3.235.0005","it":"ASPIRATORE CHOPPER 30-42 CON BOCCHETTE INGRESSO-USCITA","name":"Изсмукващ чопър 30-42","note":"Изсмукващ възел с входни и изходни дюзи.","qty":1,"x":40.14,"y":22.39},{"n":30,"code":"4.695.0002","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Маркуч за отпадъчни сашета Ø80","note":"Маркуч за изсмукване на отпадъчни сашета.","qty":1},{"n":31,"code":"4.695.0003","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Маркуч за отпадъчни сашета Ø80","note":"Маркуч за изсмукване на отпадъчни сашета.","qty":1},{"n":32,"code":"4.695.0004","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Маркуч за отпадъчни сашета Ø80","note":"Маркуч за изсмукване на отпадъчни сашета.","qty":1},{"n":33,"code":"4.695.0020","it":"TUBO ASPIRAZIONE SFRIDI COTONE Ø140","name":"Маркуч за памучни отпадъци Ø140","note":"Маркуч за изсмукване на памучни отпадъци.","qty":1},{"n":34,"code":"4.695.0005","it":"TUBO ASPIRAZIONE SFRIDI COTONE Ø140","name":"Маркуч за памучни отпадъци Ø140","note":"Маркуч за изсмукване на памучни отпадъци.","qty":1},{"n":35,"code":"4.695.0006","it":"TUBO ASPIRAZIONE POLVERI COTONE COTONE Ø60","name":"Маркуч за памучен прах Ø60","note":"Маркуч за изсмукване на памучен прах.","qty":1},{"n":36,"code":"4.695.0021","it":"TUBO ASPIRAZIONE POLVERI COTONE COTONE Ø60","name":"Маркуч за памучен прах Ø60","note":"Маркуч за изсмукване на памучен прах.","qty":1}]}</script>
+<section aria-labelledby="twin-title" class="section twin-section" id="twin">
+<div class="wrap">
+<div class="twin-head reveal">
+<div>
+<span class="eyebrow">Дигитален двойник / ACM 17</span>
+<h2 id="twin-title">Отворете машината. Не ръководството.</h2>
+</div>
+<div>
+<p class="lede">ACM 17, реален каталог на MD 3100 SX. Натиснете номерирана позиция върху разглобения чертеж, за да видите частта, кода и колко бройки са нужни на машината. Това е дигиталният двойник в действие, не видео за него.</p>
+<div class="twin-stats">
+<div class="twin-stat"><strong>29</strong><span>номерирани позиции</span></div><div class="twin-stat"><strong>36</strong><span>каталожни позиции</span></div><div class="twin-stat"><strong>1</strong><span>машина, отворена</span></div>
+</div>
+</div>
+</div>
+<div class="twin-shell reveal" data-twin="">
+<div class="twin-drawing-panel">
+<div class="twin-toolbar">
+<span class="twin-toolbar-label">ACM 17 · MD 3100 SX · Дигитален двойник / ACM 17</span>
+<button class="btn btn-sm" data-open-twin="" type="button">Отвори на цял екран <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg></button>
+</div>
+<div class="twin-canvas">
+<img alt="Разглобен чертеж на частите на ACM 17 MD 3100 SX" decoding="async" height="2264" loading="lazy" src="../assets/img/acm17-drawing.webp" width="2400"/>
+<button aria-label="Избери позиция 1: Основна рама" aria-pressed="false" class="hotspot" data-n="1" data-twin-hotspot="" style="--x:80.28;--y:20.33" type="button">1</button><button aria-label="Избери позиция 2: Пресов възел" aria-pressed="false" class="hotspot" data-n="2" data-twin-hotspot="" style="--x:36.51;--y:71.5" type="button">2</button><button aria-label="Избери позиция 3: Основа на магазин за сашета" aria-pressed="false" class="hotspot" data-n="3" data-twin-hotspot="" style="--x:71.51;--y:68.84" type="button">3</button><button aria-label="Избери позиция 4: Носач на водач ULC 63" aria-pressed="false" class="hotspot" data-n="4" data-twin-hotspot="" style="--x:67.52;--y:58.48" type="button">4</button><button aria-label="Избери позиция 5: Носач на водач TLC 63" aria-pressed="false" class="hotspot" data-n="5" data-twin-hotspot="" style="--x:52.21;--y:68.31" type="button">5</button><button aria-label="Избери позиция 6: Редуктор с лостове на каретката" aria-pressed="false" class="hotspot" data-n="6" data-twin-hotspot="" style="--x:33.67;--y:55.22" type="button">6</button><button aria-label="Избери позиция 7: Редуктор с лостове на подаването" aria-pressed="false" class="hotspot" data-n="7" data-twin-hotspot="" style="--x:63.92;--y:52.42" type="button">7</button><button aria-label="Избери позиция 8: Скоба на сензор за нулево положение" aria-pressed="false" class="hotspot" data-n="8" data-twin-hotspot="" style="--x:58.07;--y:49.23" type="button">8</button><button aria-label="Избери позиция 9: Основа на вземане на сашета" aria-pressed="false" class="hotspot" data-n="9" data-twin-hotspot="" style="--x:63.24;--y:63.63" type="button">9</button><button aria-label="Избери позиция 10: Редуктор с лостове за вземане" aria-pressed="false" class="hotspot" data-n="10" data-twin-hotspot="" style="--x:61.08;--y:72.53" type="button">10</button><button aria-label="Избери позиция 11: Скоби на сензори за вземане" aria-pressed="false" class="hotspot" data-n="11" data-twin-hotspot="" style="--x:67.08;--y:63.89" type="button">11</button><button aria-label="Избери позиция 12: Каретка 720 MW" aria-pressed="false" class="hotspot" data-n="12" data-twin-hotspot="" style="--x:58.52;--y:65.78" type="button">12</button><button aria-label="Избери позиция 13: Горна линейна рама" aria-pressed="false" class="hotspot" data-n="13" data-twin-hotspot="" style="--x:49.56;--y:36.87" type="button">13</button><button aria-label="Избери позиция 14: Електрическа канална система" aria-pressed="false" class="hotspot" data-n="14" data-twin-hotspot="" style="--x:65.2;--y:54.3" type="button">14</button><button aria-label="Избери позиция 15: Основа на ротационен магазин" aria-pressed="false" class="hotspot" data-n="15" data-twin-hotspot="" style="--x:57.21;--y:28.57" type="button">15</button><button aria-label="Избери позиция 16: Позиционер на ротационен магазин" aria-pressed="false" class="hotspot" data-n="16" data-twin-hotspot="" style="--x:54.8;--y:49.23" type="button">16</button><button aria-label="Избери позиция 17: Редуктор 0,75 kW" aria-pressed="false" class="hotspot" data-n="17" data-twin-hotspot="" style="--x:54.3;--y:53.8" type="button">17</button><button aria-label="Избери позиция 18: Защита на ротационен магазин" aria-pressed="false" class="hotspot" data-n="18" data-twin-hotspot="" style="--x:59.87;--y:6.46" type="button">18</button><button aria-label="Избери позиция 19: Изходяща лента за продукта" aria-pressed="false" class="hotspot" data-n="19" data-twin-hotspot="" style="--x:48.19;--y:45.47" type="button">19</button><button aria-label="Избери позиция 20: Кош за отпадъчни сашета, INOX" aria-pressed="false" class="hotspot" data-n="20" data-twin-hotspot="" style="--x:34.73;--y:35.59" type="button">20</button><button aria-label="Избери позиция 21: Монтажна плоча за електротабло" aria-pressed="false" class="hotspot" data-n="21" data-twin-hotspot="" style="--x:32.79;--y:41.68" type="button">21</button><button aria-label="Избери позиция 22: Основа на подаването" aria-pressed="false" class="hotspot" data-n="22" data-twin-hotspot="" style="--x:64.46;--y:36.29" type="button">22</button><button aria-label="Избери позиция 23: Шумоизолиращ кожух" aria-pressed="false" class="hotspot" data-n="23" data-twin-hotspot="" style="--x:10.61;--y:69.97" type="button">23</button><button aria-label="Избери позиция 24: Въздушен резервоар на пресата" aria-pressed="false" class="hotspot" data-n="24" data-twin-hotspot="" style="--x:39.33;--y:67.9" type="button">24</button><button aria-label="Избери позиция 25: Канал за сгъстен въздух" aria-pressed="false" class="hotspot" data-n="25" data-twin-hotspot="" style="--x:25.01;--y:56.92" type="button">25</button><button aria-label="Избери позиция 26: Входен улей за материала" aria-pressed="false" class="hotspot" data-n="26" data-twin-hotspot="" style="--x:46.2;--y:74.13" type="button">26</button><button aria-label="Избери позиция 27: Вентилатор за изсмукване на отпадъци" aria-pressed="false" class="hotspot" data-n="27" data-twin-hotspot="" style="--x:58.52;--y:34.31" type="button">27</button><button aria-label="Избери позиция 28: Носач на изсмукващия чопър" aria-pressed="false" class="hotspot" data-n="28" data-twin-hotspot="" style="--x:37.39;--y:38.23" type="button">28</button><button aria-label="Избери позиция 29: Изсмукващ чопър 30-42" aria-pressed="false" class="hotspot" data-n="29" data-twin-hotspot="" style="--x:40.14;--y:22.39" type="button">29</button>
+</div>
+<p class="twin-drawing-note">Чертеж на производителя от каталога на ACM 17. Демонстрационни данни.</p>
+</div>
+<aside aria-live="polite" class="twin-panel">
+<div class="twin-panel-top">
+<span class="eyebrow">Избрана позиция</span>
+<span class="twin-count" id="twin-count">Позиция 15 от 29</span>
+</div>
+<div class="twin-number" id="twin-pos">15</div>
+<h3 id="twin-name">Основа на ротационен магазин</h3>
+<dl class="twin-meta">
+<div><dt>Номер на частта</dt><dd class="mono" id="twin-code">2.040.0027</dd></div>
+<div><dt>Количество за машина</dt><dd id="twin-qty">1</dd></div>
+<div><dt>Описание на производителя</dt><dd class="mono" id="twin-it">MAGAZZINO ROTANTE BASE MD3000SX</dd></div>
+<div><dt>Какво прави</dt><dd id="twin-note">Основата на ротационния магазин за сашета.</dd></div>
+</dl>
+<div class="twin-panel-actions">
+<button class="btn btn-light-outline btn-sm" data-twin-prev="" type="button">← Предишна</button>
+<button class="btn btn-light-outline btn-sm" data-twin-next="" type="button">Следваща →</button>
+</div>
+<button class="btn btn-light-outline btn-sm twin-browse" data-open-bom="" type="button">Разгледай всички 36 части</button>
+</aside>
+</div>
+</div>
+<dialog aria-labelledby="bom-title" class="bom-dialog" id="bom-dialog">
+<div class="dialog-head">
+<div>
+<h3 id="bom-title">ACM 17 · всички части</h3>
+<p>36 каталожни позиции в основния възел. Изберете ред, за да го отворите на чертежа.</p>
+</div>
+<button aria-label="Затвори" class="icon-btn dialog-close" data-close-dialog="" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
+</div>
+<div class="bom-search-wrap">
+<label class="sr-only" for="bom-search">Търсене по код или описание</label>
+<input autocomplete="off" class="bom-search" id="bom-search" placeholder="Търсене по код или описание" type="search"/>
+</div>
+<div class="bom-scroll">
+<table class="bom-table">
+<thead>
+<tr>
+<th scope="col">№</th>
+<th scope="col">Номер</th>
+<th scope="col">Описание</th>
+<th scope="col" style="text-align:right">Кол.</th>
+<th scope="col"></th>
+</tr>
+</thead>
+<tbody>
+<tr data-bom-row="" data-search="1 2.045.0032 main frame основна рама telaio md3000 sx">
+<td class="num">1</td>
+<td class="code">2.045.0032</td>
+<td class="desc">Основна рама</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="1" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="2 2.000.0053 press assembly пресов възел complessivo pressa md3000 sx mw">
+<td class="num">2</td>
+<td class="code">2.000.0053</td>
+<td class="desc">Пресов възел</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="2" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="3 2.015.0030 bag magazine base основа на магазин за сашета magazzino sacchetti base sx">
+<td class="num">3</td>
+<td class="code">2.015.0030</td>
+<td class="desc">Основа на магазин за сашета</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="3" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="4 3.035.0198 guide support ulc 63 носач на водач ulc 63 supporto guide ulc 63">
+<td class="num">4</td>
+<td class="code">3.035.0198</td>
+<td class="desc">Носач на водач ULC 63</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="4" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="5 3.035.0145 guide support tlc 63 носач на водач tlc 63 supporto guide tlc 63">
+<td class="num">5</td>
+<td class="code">3.035.0145</td>
+<td class="desc">Носач на водач TLC 63</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="5" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="6 3.085.0040 gearmotor + carriage levers редуктор с лостове на каретката motoriduttore + leve carro">
+<td class="num">6</td>
+<td class="code">3.085.0040</td>
+<td class="desc">Редуктор с лостове на каретката</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="6" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="7 3.085.0080 gearmotor + infeed levers редуктор с лостове на подаването motoriduttore + leve introduzione">
+<td class="num">7</td>
+<td class="code">3.085.0080</td>
+<td class="desc">Редуктор с лостове на подаването</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="7" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="8 3.005.0058 zero-position infeed sensor bracket скоба на сензор за нулево положение staffa porta sensore 0 introduzione">
+<td class="num">8</td>
+<td class="code">3.005.0058</td>
+<td class="desc">Скоба на сензор за нулево положение</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="8" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="9 2.055.0014 bag pick-up base основа на вземане на сашета prelievo sacchetti base">
+<td class="num">9</td>
+<td class="code">2.055.0014</td>
+<td class="desc">Основа на вземане на сашета</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="9" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="10 3.085.0081 gearmotor + pick-up levers редуктор с лостове за вземане motoriduttore + leve prelievo">
+<td class="num">10</td>
+<td class="code">3.085.0081</td>
+<td class="desc">Редуктор с лостове за вземане</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="10" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="11 3.005.0062 bag pick-up sensor brackets скоби на сензори за вземане staffe porta sensori prelievo sacchetti">
+<td class="num">11</td>
+<td class="code">3.005.0062</td>
+<td class="desc">Скоби на сензори за вземане</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="11" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="12 2.035.0042 carriage 720 mw каретка 720 mw carro 720 mw">
+<td class="num">12</td>
+<td class="code">2.035.0042</td>
+<td class="desc">Каретка 720 MW</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="12" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="13 2.080.0021 upper linear frame assembly горна линейна рама assieme castello superiore lineare md sx (mw)">
+<td class="num">13</td>
+<td class="code">2.080.0021</td>
+<td class="desc">Горна линейна рама</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="13" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="14 3.165.0013 electrical trunking електрическа канална система canalina elettrica md3000sx">
+<td class="num">14</td>
+<td class="code">3.165.0013</td>
+<td class="desc">Електрическа канална система</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="14" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="15 2.040.0027 rotating magazine base основа на ротационен магазин magazzino rotante base md3000sx">
+<td class="num">15</td>
+<td class="code">2.040.0027</td>
+<td class="desc">Основа на ротационен магазин</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="15" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="16 3.210.0003 rotating magazine positioner позиционер на ротационен магазин posizionatore magazzino rotante">
+<td class="num">16</td>
+<td class="code">3.210.0003</td>
+<td class="desc">Позиционер на ротационен магазин</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="16" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="17 3.085.0028 gearmotor 0.75 kw редуктор 0,75 kw motoriduttore 300 l2 51.9 hc p90 o + bn 90s 6poli 0.75kw">
+<td class="num">17</td>
+<td class="code">3.085.0028</td>
+<td class="desc">Редуктор 0,75 kW</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="17" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="18 3.380.0016 rotating magazine guard защита на ротационен магазин protezione magazzino rotante md3000sx">
+<td class="num">18</td>
+<td class="code">3.380.0016</td>
+<td class="desc">Защита на ротационен магазин</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="18" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="19 2.070.0007 product outfeed belt изходяща лента за продукта nastro uscita prodotto">
+<td class="num">19</td>
+<td class="code">2.070.0007</td>
+<td class="desc">Изходяща лента за продукта</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="19" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="20 2.115.0007 stainless bag scrap basket кош за отпадъчни сашета, inox cesto sfrido sacchetti inox">
+<td class="num">20</td>
+<td class="code">2.115.0007</td>
+<td class="desc">Кош за отпадъчни сашета, INOX</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="20" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="21 4.090.0358 electrical panel mounting plate монтажна плоча за електротабло lamiera fissaggio quadro elettrico l=303">
+<td class="num">21</td>
+<td class="code">4.090.0358</td>
+<td class="desc">Монтажна плоча за електротабло</td>
+<td class="qty">2</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="21" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="22 2.060.0012 infeed base основа на подаването introduzione base">
+<td class="num">22</td>
+<td class="code">2.060.0012</td>
+<td class="desc">Основа на подаването</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="22" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="23 2.090.0009 soundproofing guard assembly шумоизолиращ кожух assieme protezione insonorizzante md3000sx">
+<td class="num">23</td>
+<td class="code">2.090.0009</td>
+<td class="desc">Шумоизолиращ кожух</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="23" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="24 3.155.0004 press air tank въздушен резервоар на пресата serbatoio aria pressa">
+<td class="num">24</td>
+<td class="code">3.155.0004</td>
+<td class="desc">Въздушен резервоар на пресата</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="24" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="25 3.160.0007 compressed air duct канал за сгъстен въздух canala aria compressa md3000sx mw">
+<td class="num">25</td>
+<td class="code">3.160.0007</td>
+<td class="desc">Канал за сгъстен въздух</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="25" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="26 2.075.0013 web infeed chute входен улей за материала scivolo entrata falda sx">
+<td class="num">26</td>
+<td class="code">2.075.0013</td>
+<td class="desc">Входен улей за материала</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="26" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="27 2.115.0006 scrap extraction fan вентилатор за изсмукване на отпадъци ventola aspirazione sfrido sx">
+<td class="num">27</td>
+<td class="code">2.115.0006</td>
+<td class="desc">Вентилатор за изсмукване на отпадъци</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="27" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="28 4.200.0412 chopper extractor support носач на изсмукващия чопър supporto aspiratore chopper 30/42 sx">
+<td class="num">28</td>
+<td class="code">4.200.0412</td>
+<td class="desc">Носач на изсмукващия чопър</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="28" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="29 3.235.0005 chopper extractor 30-42 изсмукващ чопър 30-42 aspiratore chopper 30-42 con bocchette ingresso-uscita">
+<td class="num">29</td>
+<td class="code">3.235.0005</td>
+<td class="desc">Изсмукващ чопър 30-42</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="29" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="30 4.695.0002 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
+<td class="num">30</td>
+<td class="code">4.695.0002</td>
+<td class="desc">Маркуч за отпадъчни сашета Ø80</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="30" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="31 4.695.0003 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
+<td class="num">31</td>
+<td class="code">4.695.0003</td>
+<td class="desc">Маркуч за отпадъчни сашета Ø80</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="31" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="32 4.695.0004 bag scrap extraction hose ø80 маркуч за отпадъчни сашета ø80 tubi aspirazione sfridi sacchetti ø80">
+<td class="num">32</td>
+<td class="code">4.695.0004</td>
+<td class="desc">Маркуч за отпадъчни сашета Ø80</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="32" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="33 4.695.0020 cotton scrap extraction hose ø140 маркуч за памучни отпадъци ø140 tubo aspirazione sfridi cotone ø140">
+<td class="num">33</td>
+<td class="code">4.695.0020</td>
+<td class="desc">Маркуч за памучни отпадъци Ø140</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="33" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="34 4.695.0005 cotton scrap extraction hose ø140 маркуч за памучни отпадъци ø140 tubo aspirazione sfridi cotone ø140">
+<td class="num">34</td>
+<td class="code">4.695.0005</td>
+<td class="desc">Маркуч за памучни отпадъци Ø140</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="34" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="35 4.695.0006 cotton dust extraction hose ø60 маркуч за памучен прах ø60 tubo aspirazione polveri cotone cotone ø60">
+<td class="num">35</td>
+<td class="code">4.695.0006</td>
+<td class="desc">Маркуч за памучен прах Ø60</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="35" type="button">Отвори</button></td>
+</tr><tr data-bom-row="" data-search="36 4.695.0021 cotton dust extraction hose ø60 маркуч за памучен прах ø60 tubo aspirazione polveri cotone cotone ø60">
+<td class="num">36</td>
+<td class="code">4.695.0021</td>
+<td class="desc">Маркуч за памучен прах Ø60</td>
+<td class="qty">1</td>
+<td class="open-cell"><button class="bom-open" data-bom-select="" data-n="36" type="button">Отвори</button></td>
+</tr>
+</tbody>
+</table>
+<p class="bom-empty" hidden="" id="bom-empty">Няма части по това търсене.</p>
+</div>
+</dialog>
+<dialog aria-labelledby="twin-dialog-title" class="twin-dialog" id="twin-dialog">
+<div class="dialog-head">
+<div>
+<h3 id="twin-dialog-title">ACM 17 · MD 3100 SX</h3>
+</div>
+<button aria-label="Затвори" class="icon-btn dialog-close" data-close-dialog="" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"></path></svg></button>
+</div>
+<div class="twin-dialog-body">
+<div aria-live="polite" class="twin-dialog-readout" id="twin-dialog-readout">
+<strong>15</strong>
+<span>Основа на ротационен магазин</span>
+<span class="mono">2.040.0027</span>
+</div>
+<div class="twin-full-canvas">
+<img alt="Разглобен чертеж на частите на ACM 17 MD 3100 SX" decoding="async" height="2264" loading="lazy" src="../assets/img/acm17-drawing.webp" width="2400"/>
+<button aria-label="Избери позиция 1: Основна рама" aria-pressed="false" class="hotspot" data-n="1" data-twin-hotspot="" style="--x:80.28;--y:20.33" type="button">1</button><button aria-label="Избери позиция 2: Пресов възел" aria-pressed="false" class="hotspot" data-n="2" data-twin-hotspot="" style="--x:36.51;--y:71.5" type="button">2</button><button aria-label="Избери позиция 3: Основа на магазин за сашета" aria-pressed="false" class="hotspot" data-n="3" data-twin-hotspot="" style="--x:71.51;--y:68.84" type="button">3</button><button aria-label="Избери позиция 4: Носач на водач ULC 63" aria-pressed="false" class="hotspot" data-n="4" data-twin-hotspot="" style="--x:67.52;--y:58.48" type="button">4</button><button aria-label="Избери позиция 5: Носач на водач TLC 63" aria-pressed="false" class="hotspot" data-n="5" data-twin-hotspot="" style="--x:52.21;--y:68.31" type="button">5</button><button aria-label="Избери позиция 6: Редуктор с лостове на каретката" aria-pressed="false" class="hotspot" data-n="6" data-twin-hotspot="" style="--x:33.67;--y:55.22" type="button">6</button><button aria-label="Избери позиция 7: Редуктор с лостове на подаването" aria-pressed="false" class="hotspot" data-n="7" data-twin-hotspot="" style="--x:63.92;--y:52.42" type="button">7</button><button aria-label="Избери позиция 8: Скоба на сензор за нулево положение" aria-pressed="false" class="hotspot" data-n="8" data-twin-hotspot="" style="--x:58.07;--y:49.23" type="button">8</button><button aria-label="Избери позиция 9: Основа на вземане на сашета" aria-pressed="false" class="hotspot" data-n="9" data-twin-hotspot="" style="--x:63.24;--y:63.63" type="button">9</button><button aria-label="Избери позиция 10: Редуктор с лостове за вземане" aria-pressed="false" class="hotspot" data-n="10" data-twin-hotspot="" style="--x:61.08;--y:72.53" type="button">10</button><button aria-label="Избери позиция 11: Скоби на сензори за вземане" aria-pressed="false" class="hotspot" data-n="11" data-twin-hotspot="" style="--x:67.08;--y:63.89" type="button">11</button><button aria-label="Избери позиция 12: Каретка 720 MW" aria-pressed="false" class="hotspot" data-n="12" data-twin-hotspot="" style="--x:58.52;--y:65.78" type="button">12</button><button aria-label="Избери позиция 13: Горна линейна рама" aria-pressed="false" class="hotspot" data-n="13" data-twin-hotspot="" style="--x:49.56;--y:36.87" type="button">13</button><button aria-label="Избери позиция 14: Електрическа канална система" aria-pressed="false" class="hotspot" data-n="14" data-twin-hotspot="" style="--x:65.2;--y:54.3" type="button">14</button><button aria-label="Избери позиция 15: Основа на ротационен магазин" aria-pressed="false" class="hotspot" data-n="15" data-twin-hotspot="" style="--x:57.21;--y:28.57" type="button">15</button><button aria-label="Избери позиция 16: Позиционер на ротационен магазин" aria-pressed="false" class="hotspot" data-n="16" data-twin-hotspot="" style="--x:54.8;--y:49.23" type="button">16</button><button aria-label="Избери позиция 17: Редуктор 0,75 kW" aria-pressed="false" class="hotspot" data-n="17" data-twin-hotspot="" style="--x:54.3;--y:53.8" type="button">17</button><button aria-label="Избери позиция 18: Защита на ротационен магазин" aria-pressed="false" class="hotspot" data-n="18" data-twin-hotspot="" style="--x:59.87;--y:6.46" type="button">18</button><button aria-label="Избери позиция 19: Изходяща лента за продукта" aria-pressed="false" class="hotspot" data-n="19" data-twin-hotspot="" style="--x:48.19;--y:45.47" type="button">19</button><button aria-label="Избери позиция 20: Кош за отпадъчни сашета, INOX" aria-pressed="false" class="hotspot" data-n="20" data-twin-hotspot="" style="--x:34.73;--y:35.59" type="button">20</button><button aria-label="Избери позиция 21: Монтажна плоча за електротабло" aria-pressed="false" class="hotspot" data-n="21" data-twin-hotspot="" style="--x:32.79;--y:41.68" type="button">21</button><button aria-label="Избери позиция 22: Основа на подаването" aria-pressed="false" class="hotspot" data-n="22" data-twin-hotspot="" style="--x:64.46;--y:36.29" type="button">22</button><button aria-label="Избери позиция 23: Шумоизолиращ кожух" aria-pressed="false" class="hotspot" data-n="23" data-twin-hotspot="" style="--x:10.61;--y:69.97" type="button">23</button><button aria-label="Избери позиция 24: Въздушен резервоар на пресата" aria-pressed="false" class="hotspot" data-n="24" data-twin-hotspot="" style="--x:39.33;--y:67.9" type="button">24</button><button aria-label="Избери позиция 25: Канал за сгъстен въздух" aria-pressed="false" class="hotspot" data-n="25" data-twin-hotspot="" style="--x:25.01;--y:56.92" type="button">25</button><button aria-label="Избери позиция 26: Входен улей за материала" aria-pressed="false" class="hotspot" data-n="26" data-twin-hotspot="" style="--x:46.2;--y:74.13" type="button">26</button><button aria-label="Избери позиция 27: Вентилатор за изсмукване на отпадъци" aria-pressed="false" class="hotspot" data-n="27" data-twin-hotspot="" style="--x:58.52;--y:34.31" type="button">27</button><button aria-label="Избери позиция 28: Носач на изсмукващия чопър" aria-pressed="false" class="hotspot" data-n="28" data-twin-hotspot="" style="--x:37.39;--y:38.23" type="button">28</button><button aria-label="Избери позиция 29: Изсмукващ чопър 30-42" aria-pressed="false" class="hotspot" data-n="29" data-twin-hotspot="" style="--x:40.14;--y:22.39" type="button">29</button>
+</div>
+</div>
+</dialog>
+<script id="twin-config" type="application/json">{"initial":"15","labels":{"positionOf":"Позиция {n} от 29","notNumbered":"Маркуч от таблицата с части; не е номериран на този чертеж."},"parts":[{"n":1,"code":"2.045.0032","it":"TELAIO MD3000 SX","name":"Основна рама","note":"Основна рама, която носи основните възли.","qty":1,"x":80.28,"y":20.33},{"n":2,"code":"2.000.0053","it":"COMPLESSIVO PRESSA MD3000 SX MW","name":"Пресов възел","note":"Основен пресов възел за формоване на сашета.","qty":1,"x":36.51,"y":71.5},{"n":3,"code":"2.015.0030","it":"MAGAZZINO SACCHETTI BASE SX","name":"Основа на магазин за сашета","note":"Носи магазина за плоски сашета от страна на подаването.","qty":1,"x":71.51,"y":68.84},{"n":4,"code":"3.035.0198","it":"SUPPORTO GUIDE ULC 63","name":"Носач на водач ULC 63","note":"Носи линейния водач ULC 63.","qty":1,"x":67.52,"y":58.48},{"n":5,"code":"3.035.0145","it":"SUPPORTO GUIDE TLC 63","name":"Носач на водач TLC 63","note":"Носи линейния водач TLC 63.","qty":1,"x":52.21,"y":68.31},{"n":6,"code":"3.085.0040","it":"MOTORIDUTTORE + LEVE CARRO","name":"Редуктор с лостове на каретката","note":"Задвижва движението на каретката.","qty":1,"x":33.67,"y":55.22},{"n":7,"code":"3.085.0080","it":"MOTORIDUTTORE + LEVE INTRODUZIONE","name":"Редуктор с лостове на подаването","note":"Задвижва движението на подаването.","qty":1,"x":63.92,"y":52.42},{"n":8,"code":"3.005.0058","it":"STAFFA PORTA SENSORE 0 INTRODUZIONE","name":"Скоба на сензор за нулево положение","note":"Носи сензора за нулево положение на подаването.","qty":1,"x":58.07,"y":49.23},{"n":9,"code":"2.055.0014","it":"PRELIEVO SACCHETTI BASE","name":"Основа на вземане на сашета","note":"Основа на възела за вземане на сашета.","qty":1,"x":63.24,"y":63.63},{"n":10,"code":"3.085.0081","it":"MOTORIDUTTORE + LEVE PRELIEVO","name":"Редуктор с лостове за вземане","note":"Задвижва движението за вземане на сашета.","qty":1,"x":61.08,"y":72.53},{"n":11,"code":"3.005.0062","it":"STAFFE PORTA SENSORI PRELIEVO SACCHETTI","name":"Скоби на сензори за вземане","note":"Носят сензорите на станцията за вземане на сашета.","qty":1,"x":67.08,"y":63.89},{"n":12,"code":"2.035.0042","it":"CARRO 720 MW","name":"Каретка 720 MW","note":"Каретка 720 mm на линейния възел.","qty":1,"x":58.52,"y":65.78},{"n":13,"code":"2.080.0021","it":"ASSIEME CASTELLO SUPERIORE LINEARE MD SX (MW)","name":"Горна линейна рама","note":"Горната линейна рама с водачите.","qty":1,"x":49.56,"y":36.87},{"n":14,"code":"3.165.0013","it":"CANALINA ELETTRICA MD3000SX","name":"Електрическа канална система","note":"Провежда кабелите по рамата на машината.","qty":1,"x":65.2,"y":54.3},{"n":15,"code":"2.040.0027","it":"MAGAZZINO ROTANTE BASE MD3000SX","name":"Основа на ротационен магазин","note":"Основата на ротационния магазин за сашета.","qty":1,"x":57.21,"y":28.57},{"n":16,"code":"3.210.0003","it":"POSIZIONATORE MAGAZZINO ROTANTE","name":"Позиционер на ротационен магазин","note":"Позиционира ротационния магазин.","qty":1,"x":54.8,"y":49.23},{"n":17,"code":"3.085.0028","it":"MOTORIDUTTORE 300 L2 51.9 HC P90 O + BN 90S 6POLI 0.75KW","name":"Редуктор 0,75 kW","note":"Задвижва ротационния магазин; редуктор 0,75 kW, 6-полюсен.","qty":1,"x":54.3,"y":53.8},{"n":18,"code":"3.380.0016","it":"PROTEZIONE MAGAZZINO ROTANTE MD3000SX","name":"Защита на ротационен магазин","note":"Защитата около ротационния магазин.","qty":1,"x":59.87,"y":6.46},{"n":19,"code":"2.070.0007","it":"NASTRO USCITA PRODOTTO","name":"Изходяща лента за продукта","note":"Извежда готовия продукт.","qty":1,"x":48.19,"y":45.47},{"n":20,"code":"2.115.0007","it":"CESTO SFRIDO SACCHETTI INOX","name":"Кош за отпадъчни сашета, INOX","note":"Събира отпадъчни сашета от неръждаема стомана.","qty":1,"x":34.73,"y":35.59},{"n":21,"code":"4.090.0358","it":"LAMIERA FISSAGGIO QUADRO ELETTRICO L=303","name":"Монтажна плоча за електротабло","note":"Монтажна плоча за електротаблото, 303 mm.","qty":2,"x":32.79,"y":41.68},{"n":22,"code":"2.060.0012","it":"INTRODUZIONE BASE","name":"Основа на подаването","note":"Основата на входната секция.","qty":1,"x":64.46,"y":36.29},{"n":23,"code":"2.090.0009","it":"ASSIEME PROTEZIONE INSONORIZZANTE MD3000SX","name":"Шумоизолиращ кожух","note":"Шумоизолиращият кожух около машината.","qty":1,"x":10.61,"y":69.97},{"n":24,"code":"3.155.0004","it":"SERBATOIO ARIA PRESSA","name":"Въздушен резервоар на пресата","note":"Въздушен резервоар за пресата.","qty":1,"x":39.33,"y":67.9},{"n":25,"code":"3.160.0007","it":"CANALA ARIA COMPRESSA MD3000SX MW","name":"Канал за сгъстен въздух","note":"Провежда сгъстен въздух по машината.","qty":1,"x":25.01,"y":56.92},{"n":26,"code":"2.075.0013","it":"SCIVOLO ENTRATA FALDA SX","name":"Входен улей за материала","note":"Насочва материала към подаването.","qty":1,"x":46.2,"y":74.13},{"n":27,"code":"2.115.0006","it":"VENTOLA ASPIRAZIONE SFRIDO SX","name":"Вентилатор за изсмукване на отпадъци","note":"Изсмуква отпадъците от зоната на рязане.","qty":1,"x":58.52,"y":34.31},{"n":28,"code":"4.200.0412","it":"SUPPORTO ASPIRATORE CHOPPER 30/42 SX","name":"Носач на изсмукващия чопър","note":"Носи възела за изсмукване на чоппера.","qty":1,"x":37.39,"y":38.23},{"n":29,"code":"3.235.0005","it":"ASPIRATORE CHOPPER 30-42 CON BOCCHETTE INGRESSO-USCITA","name":"Изсмукващ чопър 30-42","note":"Изсмукващ възел с входни и изходни дюзи.","qty":1,"x":40.14,"y":22.39},{"n":30,"code":"4.695.0002","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Маркуч за отпадъчни сашета Ø80","note":"Маркуч за изсмукване на отпадъчни сашета.","qty":1},{"n":31,"code":"4.695.0003","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Маркуч за отпадъчни сашета Ø80","note":"Маркуч за изсмукване на отпадъчни сашета.","qty":1},{"n":32,"code":"4.695.0004","it":"TUBI ASPIRAZIONE SFRIDI SACCHETTI Ø80","name":"Маркуч за отпадъчни сашета Ø80","note":"Маркуч за изсмукване на отпадъчни сашета.","qty":1},{"n":33,"code":"4.695.0020","it":"TUBO ASPIRAZIONE SFRIDI COTONE Ø140","name":"Маркуч за памучни отпадъци Ø140","note":"Маркуч за изсмукване на памучни отпадъци.","qty":1},{"n":34,"code":"4.695.0005","it":"TUBO ASPIRAZIONE SFRIDI COTONE Ø140","name":"Маркуч за памучни отпадъци Ø140","note":"Маркуч за изсмукване на памучни отпадъци.","qty":1},{"n":35,"code":"4.695.0006","it":"TUBO ASPIRAZIONE POLVERI COTONE COTONE Ø60","name":"Маркуч за памучен прах Ø60","note":"Маркуч за изсмукване на памучен прах.","qty":1},{"n":36,"code":"4.695.0021","it":"TUBO ASPIRAZIONE POLVERI COTONE COTONE Ø60","name":"Маркуч за памучен прах Ø60","note":"Маркуч за изсмукване на памучен прах.","qty":1}]}</script>
 </section>
-<section class="section section-3d" id="part3d" aria-labelledby="viewer-title">
-  <div class="wrap">
-    <div class="split-head reveal">
-      <div>
-        <span class="eyebrow">3D визуализация</span>
-        <h2 id="viewer-title">Част, която можете да завъртите в ръка.</h2>
-      </div>
-      <div class="split-side">
-        <p class="lede">Това е реалният 3D модел на част 100263 от каталога на PartPulse, не маркетингов рендер. Завъртете, приближете и отворете на цял екран.</p>
-      </div>
-    </div>
-    <div class="model-layout reveal">
-      <div class="model-stage">
-        <model-viewer
-          id="part-viewer"
-          src="../assets/models/100263.glb"
-          alt="Държач Глави Принтери 100263 markem ENM6206"
-          camera-controls
-          auto-rotate
-          auto-rotate-delay="1800"
-          rotation-per-second="16deg"
-          camera-orbit="35deg 70deg 110%"
-          min-camera-orbit="auto 0deg auto"
-          max-camera-orbit="auto 100deg auto"
-          field-of-view="30deg"
-          environment-image="neutral"
-          shadow-intensity="0.7"
-          exposure="1"
-          touch-action="pan-y"
-          loading="eager">
-        </model-viewer>
-        <div class="model-loading" aria-hidden="false">
-          <span class="spinner" aria-hidden="true"></span>
-          <span>Зареждане на 3D модела</span>
-        </div>
-        <div class="model-toolbar">
-          <button class="model-tool" type="button" data-model-fullscreen aria-label="На цял екран" title="На цял екран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg></button>
-          <button class="model-tool" type="button" data-model-reset aria-label="Нулирай изгледа" title="Нулирай изгледа"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"></path><path d="M3 3v5h5"></path></svg></button>
-        </div>
-        <div class="model-hint">Плъзнете за завъртане · Приближете</div>
-        <div class="model-error" hidden>3D моделът не можа да се зареди в този браузър.</div>
-      </div>
-      <aside class="part-card">
-        <span class="part-number">3D визуализация</span>
-        <h3>Държач Глави Принтери 100263 markem ENM6206</h3>
-        <p class="part-subtitle">Държач за глави на принтери · Markem-Imaje</p>
-        <dl class="part-meta">
-          <div><dt>Номер на частта</dt><dd class="mono">100263</dd></div>
-          <div><dt>Производител</dt><dd>Markem-Imaje</dd></div>
-          <div><dt>Категория</dt><dd>Крепежни елементи</dd></div>
-          <div><dt>Модел</dt><dd>3D модел от каталога</dd></div>
-        </dl>
-        <p class="part-note">Публичната демонстрация показва само идентичността и геометрията на частта. Няма данни за наличност или цена.</p>
-      </aside>
-    </div>
-  </div>
+<section aria-labelledby="viewer-title" class="section section-3d" id="part3d">
+<div class="wrap">
+<div class="split-head reveal">
+<div>
+<span class="eyebrow">3D визуализация</span>
+<h2 id="viewer-title">Част, която можете да завъртите в ръка.</h2>
+</div>
+<div class="split-side">
+<p class="lede">Това е реалният 3D модел на част 100263 от каталога на PartPulse, не маркетингов рендер. Завъртете, приближете и отворете на цял екран.</p>
+</div>
+</div>
+<div class="model-layout reveal">
+<div class="model-stage">
+<model-viewer alt="Държач Глави Принтери 100263 markem ENM6206" auto-rotate="" auto-rotate-delay="1800" camera-controls="" camera-orbit="35deg 70deg 110%" environment-image="neutral" exposure="1" field-of-view="30deg" id="part-viewer" loading="eager" max-camera-orbit="auto 100deg auto" min-camera-orbit="auto 0deg auto" rotation-per-second="16deg" shadow-intensity="0.7" src="../assets/models/100263.glb" touch-action="pan-y">
+</model-viewer>
+<div aria-hidden="false" class="model-loading">
+<span aria-hidden="true" class="spinner"></span>
+<span>Зареждане на 3D модела</span>
+</div>
+<div class="model-toolbar">
+<button aria-label="На цял екран" class="model-tool" data-model-fullscreen="" title="На цял екран" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"></path></svg></button>
+<button aria-label="Нулирай изгледа" class="model-tool" data-model-reset="" title="Нулирай изгледа" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"></path><path d="M3 3v5h5"></path></svg></button>
+</div>
+<div class="model-hint">Плъзнете за завъртане · Приближете</div>
+<div class="model-error" hidden="">3D моделът не можа да се зареди в този браузър.</div>
+</div>
+<aside class="part-card">
+<span class="part-number">3D визуализация</span>
+<h3>Държач Глави Принтери 100263 markem ENM6206</h3>
+<p class="part-subtitle">Държач за глави на принтери · Markem-Imaje</p>
+<dl class="part-meta">
+<div><dt>Номер на частта</dt><dd class="mono">100263</dd></div>
+<div><dt>Производител</dt><dd>Markem-Imaje</dd></div>
+<div><dt>Категория</dt><dd>Крепежни елементи</dd></div>
+<div><dt>Модел</dt><dd>3D модел от каталога</dd></div>
+</dl>
+<p class="part-note">Публичната демонстрация показва само идентичността и геометрията на частта. Няма данни за наличност или цена.</p>
+</aside>
+</div>
+</div>
 </section>
-<section class="section section-orders" id="orders" aria-labelledby="orders-title">
-  <div class="wrap">
-    <div class="split-head reveal">
-      <div>
-        <span class="eyebrow">02 / PartPulse Orders</span>
-        <h2 id="orders-title">Една заявка. От снимката до ръката.</h2>
-      </div>
-      <div class="split-side">
-        <p class="lede">Техникът заявява част от телефона. Снабдяването сравнява доставчици, получава одобрение, поръчва, приема и предава. Всички следят един номер на заявка, така че никой не трябва да се обажда, за да пита къде е.</p>
-        <span class="status-pill">Издание декември 2026</span>
-      </div>
-    </div>
-    <blockquote class="orders-quote reveal">Един номер на заявка, от снимката на техника до частта в ръката му.</blockquote>
-    <div class="workflow reveal">
-      <article class="workflow-step">
-        <span class="step-num">01</span>
-        <h3>Заявка</h3>
-        <p>Снимка, каталог с картинки или код; количество, машина и срок. Заявка за спряла машина може да мине с предимство.</p>
-      </article><article class="workflow-step">
-        <span class="step-num">02</span>
-        <h3>Оферти</h3>
-        <p>Една заявка до няколко доставчика, с офертите им една до друга.</p>
-      </article><article class="workflow-step">
-        <span class="step-num">03</span>
-        <h3>Одобрение</h3>
-        <p>Одобрение на екран или подпис върху разпечатана оферта.</p>
-      </article><article class="workflow-step">
-        <span class="step-num">04</span>
-        <h3>Поръчка</h3>
-        <p>PDF на български и английски, генериран от одобрените цени.</p>
-      </article><article class="workflow-step">
-        <span class="step-num">05</span>
-        <h3>Доставка</h3>
-        <p>Разделете количествата между доставчици; приемайте и предавайте отделно.</p>
-      </article><article class="workflow-step">
-        <span class="step-num">06</span>
-        <h3>Предаване</h3>
-        <p>Техникът получава частта, а записът остава свързан с поръчката.</p>
-      </article>
-    </div>
-    <div class="feature-grid feature-grid--orders reveal">
-      <article class="feature">
-        <h3>Една заявка, няколко доставчика</h3>
-        <p>Разделете количество между до 20 доставчика, всеки със своята цена, валута, срок и напредък. Техникът вижда една заявка.</p>
-      </article><article class="feature">
-        <h3>Получено не е предадено</h3>
-        <p>Частичните приемания и предавания се броят отделно, така че е ясно какво още дължи доставчикът и какво чака на рафта.</p>
-      </article><article class="feature">
-        <h3>Проблемите остават към поръчката</h3>
-        <p>Повредена, грешна или липсваща част може да се докладва със снимка, дори след предаване, и после да се проследи, реши или отвори отново.</p>
-      </article><article class="feature">
-        <h3>Външни ремонти</h3>
-        <p>Вал или заваръчен пистолет, изпратен във външна работилница: разговори, снимки, транспорт, очаквано връщане, разходи и документи на едно място.</p>
-      </article><article class="feature">
-        <h3>Съвети от собствените ви покупки</h3>
-        <p>До три подредени доставчика с показани причини: минала цена, срокове, отворени проблеми, корекции. Купувачът решава.</p>
-      </article><article class="feature">
-        <h3>Хартиено или електронно одобрение</h3>
-        <p>Подпишете на екран или запишете хартиена оферта с коригирани количества. Вътрешно одобрение с одитна следа, не квалифициран електронен подпис.</p>
-      </article>
-    </div>
-    <div class="orders-gallery reveal" data-orders-gallery>
-      <div class="gallery-stage" id="orders-stage" role="tabpanel" aria-live="polite">
-        <img id="orders-image" src="../assets/img/orders-balances.png" alt="Екран в PartPulse Orders с двама доставчици по една заявка, демонстрационни данни" loading="lazy" decoding="async">
-        <div class="gallery-caption">
-          <span id="orders-caption">Двама доставчици, една заявка: кой какво още дължи.</span>
-          <span class="chip">Демонстрационни данни</span>
-        </div>
-      </div>
-      <div class="gallery-tabs" role="tablist" aria-label="02 / PartPulse Orders">
-        <button class="gallery-tab" id="orders-tab-0" type="button" role="tab" aria-selected="true" aria-controls="orders-stage" tabindex="0" data-img="../assets/img/orders-balances.png" data-alt="Екран в PartPulse Orders с двама доставчици по една заявка, демонстрационни данни" data-caption="Двама доставчици, една заявка: кой какво още дължи."><span class="idx">01</span><span>Баланси по доставчици</span></button><button class="gallery-tab" id="orders-tab-1" type="button" role="tab" aria-selected="false" aria-controls="orders-stage" tabindex="-1" data-img="../assets/img/orders-advice.png" data-alt="Екран със съвети за доставчик в PartPulse Orders с минала цена и срокове" data-caption="Минала цена, срок на доставка и отворени проблеми, едно до друго."><span class="idx">02</span><span>Съвети за доставчик</span></button><button class="gallery-tab" id="orders-tab-2" type="button" role="tab" aria-selected="false" aria-controls="orders-stage" tabindex="-1" data-img="../assets/img/orders-split.png" data-alt="Екран за разделена доставка на лагери в PartPulse Orders, демонстрационни данни" data-caption="Разделете количеството, запазете един номер на заявка."><span class="idx">03</span><span>Разделена доставка</span></button><button class="gallery-tab" id="orders-tab-3" type="button" role="tab" aria-selected="false" aria-controls="orders-stage" tabindex="-1" data-img="../assets/img/orders-problem.png" data-alt="Доклад за повреден лагер в PartPulse Orders, демонстрационни данни" data-caption="Проблем, открит при монтажа, остава към поръчката."><span class="idx">04</span><span>Проблем с доставка</span></button><button class="gallery-tab" id="orders-tab-4" type="button" role="tab" aria-selected="false" aria-controls="orders-stage" tabindex="-1" data-img="../assets/img/orders-repair.png" data-alt="Запис за външен ремонт на вал в PartPulse Orders, демонстрационни данни" data-caption="Разговори, движение и разходи на едно място."><span class="idx">05</span><span>Външен ремонт</span></button><button class="gallery-tab" id="orders-tab-5" type="button" role="tab" aria-selected="false" aria-controls="orders-stage" tabindex="-1" data-img="../assets/img/orders-repair-phone.png" data-alt="Екран за външен ремонт в PartPulse Orders на телефон, демонстрационни данни" data-caption="Техникът отговаря от телефона."><span class="idx">06</span><span>Техник по телефона</span></button>
-      </div>
-    </div>
-    <p class="gallery-note">Показан е български интерфейс. Екранните снимки са от тестова инсталация с демонстрационни данни.</p>
-    <div class="boundary-panel reveal">
-      <h3>Добре е да се знае</h3>
-      <ul class="boundary-list">
-        <li>Предложенията са подредени от собствената ви история на поръчки. Купувачът решава.</li><li>Миналите цени са исторически, не са актуални цени от доставчика.</li><li>Одобрението е вътрешен електронен запис с одитна следа, не квалифициран електронен подпис.</li><li>Сканираните документи се предлагат към поръчка; човек потвърждава. Нищо не се осчетоводява автоматично в ERP.</li>
-      </ul>
-    </div>
-  </div>
+<section aria-labelledby="orders-title" class="section section-orders" id="orders">
+<div class="wrap">
+<div class="split-head reveal">
+<div>
+<span class="eyebrow">02 / PartPulse Orders</span>
+<h2 id="orders-title">Една заявка. От снимката до ръката.</h2>
+</div>
+<div class="split-side">
+<p class="lede">Техникът заявява част от телефона. Снабдяването сравнява доставчици, получава одобрение, поръчва, приема и предава. Всички следят един номер на заявка, така че никой не трябва да се обажда, за да пита къде е.</p>
+<span class="status-pill">Издание декември 2026</span>
+</div>
+</div>
+<blockquote class="orders-quote reveal">Един номер на заявка, от снимката на техника до частта в ръката му.</blockquote>
+<div class="workflow reveal">
+<article class="workflow-step">
+<span class="step-num">01</span>
+<h3>Заявка</h3>
+<p>Снимка, каталог с картинки или код; количество, машина и срок. Заявка за спряла машина може да мине с предимство.</p>
+</article><article class="workflow-step">
+<span class="step-num">02</span>
+<h3>Оферти</h3>
+<p>Една заявка до няколко доставчика, с офертите им една до друга.</p>
+</article><article class="workflow-step">
+<span class="step-num">03</span>
+<h3>Одобрение</h3>
+<p>Одобрение на екран или подпис върху разпечатана оферта.</p>
+</article><article class="workflow-step">
+<span class="step-num">04</span>
+<h3>Поръчка</h3>
+<p>PDF на български и английски, генериран от одобрените цени.</p>
+</article><article class="workflow-step">
+<span class="step-num">05</span>
+<h3>Доставка</h3>
+<p>Разделете количествата между доставчици; приемайте и предавайте отделно.</p>
+</article><article class="workflow-step">
+<span class="step-num">06</span>
+<h3>Предаване</h3>
+<p>Техникът получава частта, а записът остава свързан с поръчката.</p>
+</article>
+</div>
+<div class="feature-grid feature-grid--orders reveal">
+<article class="feature">
+<h3>Една заявка, няколко доставчика</h3>
+<p>Разделете количество между до 20 доставчика, всеки със своята цена, валута, срок и напредък. Техникът вижда една заявка.</p>
+</article><article class="feature">
+<h3>Получено не е предадено</h3>
+<p>Частичните приемания и предавания се броят отделно, така че е ясно какво още дължи доставчикът и какво чака на рафта.</p>
+</article><article class="feature">
+<h3>Проблемите остават към поръчката</h3>
+<p>Повредена, грешна или липсваща част може да се докладва със снимка, дори след предаване, и после да се проследи, реши или отвори отново.</p>
+</article><article class="feature">
+<h3>Външни ремонти</h3>
+<p>Вал или заваръчен пистолет, изпратен във външна работилница: разговори, снимки, транспорт, очаквано връщане, разходи и документи на едно място.</p>
+</article><article class="feature">
+<h3>Съвети от собствените ви покупки</h3>
+<p>До три подредени доставчика с показани причини: минала цена, срокове, отворени проблеми, корекции. Купувачът решава.</p>
+</article><article class="feature">
+<h3>Хартиено или електронно одобрение</h3>
+<p>Подпишете на екран или запишете хартиена оферта с коригирани количества. Вътрешно одобрение с одитна следа, не квалифициран електронен подпис.</p>
+</article>
+</div>
+<div class="orders-gallery reveal" data-orders-gallery="">
+<div aria-live="polite" class="gallery-stage" id="orders-stage" role="tabpanel">
+<img alt="Екран в PartPulse Orders с двама доставчици по една заявка, демонстрационни данни" decoding="async" id="orders-image" loading="lazy" src="../assets/img/orders-balances.png"/>
+<div class="gallery-caption">
+<span id="orders-caption">Двама доставчици, една заявка: кой какво още дължи.</span>
+<span class="chip">Демонстрационни данни</span>
+</div>
+</div>
+<div aria-label="02 / PartPulse Orders" class="gallery-tabs" role="tablist">
+<button aria-controls="orders-stage" aria-selected="true" class="gallery-tab" data-alt="Екран в PartPulse Orders с двама доставчици по една заявка, демонстрационни данни" data-caption="Двама доставчици, една заявка: кой какво още дължи." data-img="../assets/img/orders-balances.png" id="orders-tab-0" role="tab" tabindex="0" type="button"><span class="idx">01</span><span>Баланси по доставчици</span></button><button aria-controls="orders-stage" aria-selected="false" class="gallery-tab" data-alt="Екран със съвети за доставчик в PartPulse Orders с минала цена и срокове" data-caption="Минала цена, срок на доставка и отворени проблеми, едно до друго." data-img="../assets/img/orders-advice.png" id="orders-tab-1" role="tab" tabindex="-1" type="button"><span class="idx">02</span><span>Съвети за доставчик</span></button><button aria-controls="orders-stage" aria-selected="false" class="gallery-tab" data-alt="Екран за разделена доставка на лагери в PartPulse Orders, демонстрационни данни" data-caption="Разделете количеството, запазете един номер на заявка." data-img="../assets/img/orders-split.png" id="orders-tab-2" role="tab" tabindex="-1" type="button"><span class="idx">03</span><span>Разделена доставка</span></button><button aria-controls="orders-stage" aria-selected="false" class="gallery-tab" data-alt="Доклад за повреден лагер в PartPulse Orders, демонстрационни данни" data-caption="Проблем, открит при монтажа, остава към поръчката." data-img="../assets/img/orders-problem.png" id="orders-tab-3" role="tab" tabindex="-1" type="button"><span class="idx">04</span><span>Проблем с доставка</span></button><button aria-controls="orders-stage" aria-selected="false" class="gallery-tab" data-alt="Запис за външен ремонт на вал в PartPulse Orders, демонстрационни данни" data-caption="Разговори, движение и разходи на едно място." data-img="../assets/img/orders-repair.png" id="orders-tab-4" role="tab" tabindex="-1" type="button"><span class="idx">05</span><span>Външен ремонт</span></button><button aria-controls="orders-stage" aria-selected="false" class="gallery-tab" data-alt="Екран за външен ремонт в PartPulse Orders на телефон, демонстрационни данни" data-caption="Техникът отговаря от телефона." data-img="../assets/img/orders-repair-phone.png" id="orders-tab-5" role="tab" tabindex="-1" type="button"><span class="idx">06</span><span>Техник по телефона</span></button>
+</div>
+</div>
+<p class="gallery-note">Показан е български интерфейс. Екранните снимки са от тестова инсталация с демонстрационни данни.</p>
+<div class="boundary-panel reveal">
+<h3>Добре е да се знае</h3>
+<ul class="boundary-list">
+<li>Предложенията са подредени от собствената ви история на поръчки. Купувачът решава.</li><li>Миналите цени са исторически, не са актуални цени от доставчика.</li><li>Одобрението е вътрешен електронен запис с одитна следа, не квалифициран електронен подпис.</li><li>Сканираните документи се предлагат към поръчка; човек потвърждава. Нищо не се осчетоводява автоматично в ERP.</li>
+</ul>
+</div>
+</div>
 </section>
-<section class="section platform-section" id="platform" aria-labelledby="platform-title">
-  <div class="wrap">
-    <div class="split-head reveal">
-      <div>
-        <span class="eyebrow">Едно семейство</span>
-        <h2 id="platform-title">Два продукта. Отделни бази. Един език за учене.</h2>
-      </div>
-      <div class="split-side">
-        <p class="lede">V3 и Orders са проектирани като отделни модули, така че проблем в единия да не спира другия. Споделят дизайна на PartPulse, същия прост език и същото обещание за собствен сървър.</p>
-      </div>
-    </div>
-    <div class="platform-grid reveal">
-      <article class="platform-item">
-        <span class="p-num">01</span>
-        <h3>Вашият сървър, вашите данни</h3>
-        <p>И двете работят на инфраструктура, която контролирате. Без задължителен облачен абонамент. Архивите се настройват при инсталацията.</p>
-      </article><article class="platform-item">
-        <span class="p-num">02</span>
-        <h3>Роли, които отговарят на цеха</h3>
-        <p>Техниците виждат работата, не цените. Купувачите виждат търговската картина. Ръководителите виждат и двете.</p>
-      </article><article class="platform-item">
-        <span class="p-num">03</span>
-        <h3>Отделни по дизайн</h3>
-        <p>Всеки продукт пази собствена база данни. Проблем в единия не спира другия.</p>
-      </article><article class="platform-item">
-        <span class="p-num">04</span>
-        <h3>Ясен изход</h3>
-        <p>Данните са в стандартни PostgreSQL и MySQL бази. Списъците и отчетите се експортират в CSV. Няма готова SAP връзка.</p>
-      </article>
-    </div>
-  </div>
+<section aria-labelledby="platform-title" class="section platform-section" id="platform">
+<div class="wrap">
+<div class="split-head reveal">
+<div>
+<span class="eyebrow">Едно семейство</span>
+<h2 id="platform-title">Два продукта. Отделни бази. Един език за учене.</h2>
+</div>
+<div class="split-side">
+<p class="lede">V3 и Orders са проектирани като отделни модули, така че проблем в единия да не спира другия. Споделят дизайна на PartPulse, същия прост език и същото обещание за собствен сървър.</p>
+</div>
+</div>
+<div class="platform-grid reveal">
+<article class="platform-item">
+<span class="p-num">01</span>
+<h3>Вашият сървър, вашите данни</h3>
+<p>И двете работят на инфраструктура, която контролирате. Без задължителен облачен абонамент. Архивите се настройват при инсталацията.</p>
+</article><article class="platform-item">
+<span class="p-num">02</span>
+<h3>Роли, които отговарят на цеха</h3>
+<p>Техниците виждат работата, не цените. Купувачите виждат търговската картина. Ръководителите виждат и двете.</p>
+</article><article class="platform-item">
+<span class="p-num">03</span>
+<h3>Отделни по дизайн</h3>
+<p>Всеки продукт пази собствена база данни. Проблем в единия не спира другия.</p>
+</article><article class="platform-item">
+<span class="p-num">04</span>
+<h3>Ясен изход</h3>
+<p>Данните са в стандартни PostgreSQL и MySQL бази. Списъците и отчетите се експортират в CSV. Няма готова SAP връзка.</p>
+</article>
+</div>
+</div>
 </section>
-<section class="section training-section" id="training" aria-labelledby="training-title">
-  <div class="wrap">
-    <div class="training-grid">
-      <div class="training-copy reveal">
-        <span class="eyebrow">PartPulse Academy</span>
-        <h2 id="training-title">Научете системата веднъж. Всички я използват еднакво.</h2>
-        <p class="lede">Кратки уроци по роли за техници, купувачи, ръководители и администратори. Всеки урок завършва с реална задача, така че първата жива заявка да не е първата тренировка.</p>
-        <div class="role-chips" aria-label="Пътеки по роли">
-          <span class="chip">Техник</span><span class="chip">Снабдяване</span><span class="chip">Ръководител</span><span class="chip">Администратор</span>
-        </div>
-        <span class="training-total">18 кратки урока</span>
-        <div class="training-cta">
-          <a class="btn btn-dark" href="../training/?lang=bg">Отвори обучителния портал <span class="arrow" aria-hidden="true">→</span></a>
-          <span class="note">Работи в браузъра. Напредъкът остава на вашето устройство.</span>
-        </div>
-      </div>
-      <div class="academy-card reveal" aria-label="Интерактивен преглед">
-        <div class="academy-bar">
-          <img src="../assets/img/logo-mark.svg" alt="" width="19" height="15">
-          <strong>PartPulse Academy</strong>
-          <span class="chip chip--accent">Интерактивен преглед</span>
-        </div>
-        <div class="academy-body">
-          <div class="academy-progress-label">
-            <span>Напредък на курса</span>
-            <span>1 от 5 завършени</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill"></div></div>
-          <div class="academy-course">
-            <div>
-              <span class="kicker">V3 – основни</span>
-              <h3>Намерете резервна част</h3>
-            </div>
-            <span class="academy-badge">01</span>
-          </div>
-          <span class="academy-next">Продължи урока <span class="arrow" aria-hidden="true">→</span></span>
-          <p class="academy-note">Напредъкът остава на вашето устройство.</p>
-        </div>
-      </div>
-    </div>
-    <div class="course-grid">
-      <a class="course-card reveal" href="../training/?lang=bg">
-        <div class="course-meta"><span>5 урока</span><span>01</span></div>
-        <h3>V3 – основни</h3>
-        <p>Каталог, скенер, машина, дигитален двойник, престои.</p>
-        <span class="course-role">Техник · складов работник</span>
-        <span class="course-arrow" aria-hidden="true">→</span>
-      </a><a class="course-card reveal" href="../training/?lang=bg">
-        <div class="course-meta"><span>7 урока</span><span>02</span></div>
-        <h3>Orders – основни</h3>
-        <p>Заявка, оферти, одобрение, поръчка, доставка, предаване.</p>
-        <span class="course-role">Заявител · снабдяване</span>
-        <span class="course-arrow" aria-hidden="true">→</span>
-      </a><a class="course-card reveal" href="../training/?lang=bg">
-        <div class="course-meta"><span>3 урока</span><span>03</span></div>
-        <h3>Ръководители и одобряващи</h3>
-        <p>Одобрения, хартиени подписи, изключения.</p>
-        <span class="course-role">Ръководител · одобряващ</span>
-        <span class="course-arrow" aria-hidden="true">→</span>
-      </a><a class="course-card reveal" href="../training/?lang=bg">
-        <div class="course-meta"><span>3 урока</span><span>04</span></div>
-        <h3>Администратори</h3>
-        <p>Потребители, роли, основни данни, архиви.</p>
-        <span class="course-role">Администратор</span>
-        <span class="course-arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-  </div>
+<section aria-labelledby="training-title" class="section training-section" id="training">
+<div class="wrap">
+<div class="training-grid">
+<div class="training-copy reveal">
+<span class="eyebrow">PartPulse Academy</span>
+<h2 id="training-title">Научете системата веднъж. Всички я използват еднакво.</h2>
+<p class="lede">Кратки уроци по роли за техници, купувачи, ръководители и администратори. Всеки урок завършва с реална задача, така че първата жива заявка да не е първата тренировка.</p>
+<div aria-label="Пътеки по роли" class="role-chips">
+<span class="chip">Техник</span><span class="chip">Снабдяване</span><span class="chip">Ръководител</span><span class="chip">Администратор</span>
+</div>
+<span class="training-total">18 кратки урока</span>
+<div class="training-cta">
+<a class="btn btn-dark" href="../training/?lang=bg">Отвори обучителния портал <span aria-hidden="true" class="arrow">→</span></a>
+<span class="note">Работи в браузъра. Напредъкът остава на вашето устройство.</span>
+</div>
+</div>
+<div aria-label="Интерактивен преглед" class="academy-card reveal">
+<div class="academy-bar">
+<img alt="" height="15" src="../assets/img/logo-mark.svg" width="19"/>
+<strong>PartPulse Academy</strong>
+<span class="chip chip--accent">Интерактивен преглед</span>
+</div>
+<div class="academy-body">
+<div class="academy-progress-label">
+<span>Напредък на курса</span>
+<span>1 от 5 завършени</span>
+</div>
+<div class="progress-track"><div class="progress-fill"></div></div>
+<div class="academy-course">
+<div>
+<span class="kicker">V3 – основни</span>
+<h3>Намерете резервна част</h3>
+</div>
+<span class="academy-badge">01</span>
+</div>
+<span class="academy-next">Продължи урока <span aria-hidden="true" class="arrow">→</span></span>
+<p class="academy-note">Напредъкът остава на вашето устройство.</p>
+</div>
+</div>
+</div>
+<div class="course-grid">
+<a class="course-card reveal" href="../training/?lang=bg">
+<div class="course-meta"><span>5 урока</span><span>01</span></div>
+<h3>V3 – основни</h3>
+<p>Каталог, скенер, машина, дигитален двойник, престои.</p>
+<span class="course-role">Техник · складов работник</span>
+<span aria-hidden="true" class="course-arrow">→</span>
+</a><a class="course-card reveal" href="../training/?lang=bg">
+<div class="course-meta"><span>7 урока</span><span>02</span></div>
+<h3>Orders – основни</h3>
+<p>Заявка, оферти, одобрение, поръчка, доставка, предаване.</p>
+<span class="course-role">Заявител · снабдяване</span>
+<span aria-hidden="true" class="course-arrow">→</span>
+</a><a class="course-card reveal" href="../training/?lang=bg">
+<div class="course-meta"><span>3 урока</span><span>03</span></div>
+<h3>Ръководители и одобряващи</h3>
+<p>Одобрения, хартиени подписи, изключения.</p>
+<span class="course-role">Ръководител · одобряващ</span>
+<span aria-hidden="true" class="course-arrow">→</span>
+</a><a class="course-card reveal" href="../training/?lang=bg">
+<div class="course-meta"><span>3 урока</span><span>04</span></div>
+<h3>Администратори</h3>
+<p>Потребители, роли, основни данни, архиви.</p>
+<span class="course-role">Администратор</span>
+<span aria-hidden="true" class="course-arrow">→</span>
+</a>
+</div>
+</div>
 </section>
-<section class="section film-section" id="film" aria-labelledby="film-title">
-  <div class="wrap">
-    <div class="film-head reveal">
-      <div>
-        <span class="eyebrow">Вижте в действие</span>
-        <h2 id="film-title">Кратко пътуване през семейството.</h2>
-      </div>
-      <div class="split-side">
-        <p class="lede">Разказан преглед на V3, дигиталния двойник, 3D визуализацията, Orders и обучителния портал, с реални екранни снимки.</p>
-        <span class="status-pill">Разказан филм · 1:15</span>
-      </div>
-    </div>
-    <div class="film-frame reveal">
-      <video controls preload="metadata" playsinline poster="../assets/img/film-poster-bg.jpg" aria-label="Пусни филма">
-        <source src="../assets/media/partpulse-launch-bg.mp4" type="video/mp4">
-        <source src="../assets/media/partpulse-launch-bg.webm" type="video/webm">
-      </video>
-    </div>
-    <div class="film-meta reveal">
-      <ul class="film-chapters">
-        <li>Каталогът</li><li>Дигиталният двойник</li><li>Поръчката</li><li>Обучението</li>
-      </ul>
-      <span class="film-note">Демонстрационни данни. Интерфейсът в кадрите е на български.</span>
-    </div>
-  </div>
+<section aria-labelledby="film-title" class="section film-section" id="film">
+<div class="wrap">
+<div class="film-head reveal">
+<div>
+<span class="eyebrow">Вижте в действие</span>
+<h2 id="film-title">Кратко пътуване през семейството.</h2>
+</div>
+<div class="split-side">
+<p class="lede">Разказан преглед на V3, дигиталния двойник, 3D визуализацията, Orders и обучителния портал, с реални екранни снимки.</p>
+<span class="status-pill">Разказан филм · 1:15</span>
+</div>
+</div>
+<div class="film-frame reveal">
+<video aria-label="Пусни филма" controls="" playsinline="" poster="../assets/img/film-poster-bg.jpg" preload="none">
+<source src="../assets/media/partpulse-launch-bg.mp4" type="video/mp4"/>
+<source src="../assets/media/partpulse-launch-bg.webm" type="video/webm"/>
+</video>
+</div>
+<div class="film-meta reveal">
+<ul class="film-chapters">
+<li>Каталогът</li><li>Дигиталният двойник</li><li>Поръчката</li><li>Обучението</li>
+</ul>
+<span class="film-note">Демонстрационни данни. Интерфейсът в кадрите е на български.</span>
+</div>
+</div>
 </section>
-<section class="section pricing-section" id="pricing" aria-labelledby="pricing-title">
-  <div class="wrap pricing-grid">
-    <div class="pricing-copy reveal">
-      <span class="eyebrow">Цени</span>
-      <h2 id="pricing-title">Какво питат купувачите, преди да решат.</h2>
-      <p class="lede">Ясен лиценз за едно приложение, на вашия сървър. Без такса за всеки потребител. Без задължителен облачен абонамент.</p>
-      <div class="faq" id="faq">
-        <h3 class="faq-title">Директни отговори</h3>
-        <details class="faq-item" open>
-          <summary>PartPulse е в облака или на собствен сървър?</summary>
-          <p class="faq-answer">На собствен сървър. Вие контролирате базата, файловете и архивите. Няма задължителен облачен абонамент.</p>
-        </details><details class="faq-item" >
-          <summary>Колко потребители можем да добавим?</summary>
-          <p class="faq-answer">Неограничени потребители за едно приложение. Ролите определят какво вижда и променя всеки.</p>
-        </details><details class="faq-item" >
-          <summary>Работи ли офлайн?</summary>
-          <p class="faq-answer">PartPulse работи на вашия сървър, а устройствата в цеха имат нужда от връзка с него. Orders пази незавършените заявки на устройството, но изпращането им изисква връзка.</p>
-        </details><details class="faq-item" >
-          <summary>Можете ли да импортирате нашия списък с резервни части?</summary>
-          <p class="faq-answer">Да. Каталожните данни могат да се импортират при инсталацията, а към записа на частта могат да се добавят чертежи или 3D модели. Инсталацията, импортът и обучението се оферират отделно.</p>
-        </details><details class="faq-item" >
-          <summary>Свързва ли се със SAP?</summary>
-          <p class="faq-answer">Готови конектори за SAP и други ERP системи са в процес на разработка. Още сега може да се издаде API ключ за достъп само за четене в JSON формат до данните на V3 и Orders, така че вашата ERP система да синхронизира нужното. Списъците и отчетите се експортират и в CSV.</p>
-        </details><details class="faq-item" >
-          <summary>Одобрението има ли юридическа сила?</summary>
-          <p class="faq-answer">Одобрението е вътрешен електронен запис с одитна следа. То не е квалифициран електронен подпис (КЕП/QES).</p>
-        </details><details class="faq-item" >
-          <summary>Използва ли се изкуствен интелект за предложенията за доставчици?</summary>
-          <p class="faq-answer">Не. Предложенията са подредени от собствената ви история на поръчки, с показани причини. Купувачът решава.</p>
-        </details><details class="faq-item" >
-          <summary>Downtime отделен продукт ли е?</summary>
-          <p class="faq-answer">Не. Downtime е част от PartPulse V3.</p>
-        </details><details class="faq-item" >
-          <summary>Могат ли V3 и Orders да споделят една база?</summary>
-          <p class="faq-answer">Това са отделни продукти с отделни бази данни по дизайн. Проблем в единия не спира другия.</p>
-        </details><details class="faq-item" >
-          <summary>А поддръжката?</summary>
-          <p class="faq-answer">Обновяванията и имейл поддръжката са включени. Инсталацията, импортът на данни и обучението се оферират отделно.</p>
-        </details>
-      </div>
-    </div>
-    <aside class="price-card reveal">
-      <span class="eyebrow">Цени</span>
-      <div class="price-line">
-        <span class="price-prefix">от</span>
-        <strong class="price">€2 400</strong>
-        <span class="price-period">на обект / година</span>
-      </div>
-      <p class="price-sub">Едно приложение. Неограничени потребители.</p>
-      <ul class="price-features">
-        <li>Обновяванията и имейл поддръжката са включени</li><li>Инсталация, импорт на данни и обучение се оферират отделно</li><li>Цените са без ДДС</li><li>Пилотни проекти при запитване</li>
-      </ul>
-      <a class="btn btn-primary" href="#contact">Питайте за пилотен проект <span class="arrow" aria-hidden="true">→</span></a>
-      <p class="bundle-note">V3 и Orders се лицензират отделно. Попитайте за оферта за двете.</p>
-    </aside>
-  </div>
-</section>
-<section class="section contact-section" id="contact" aria-labelledby="contact-title">
-  <div class="wrap contact-grid">
-    <div class="contact-copy reveal">
-      <span class="eyebrow">Следваща стъпка</span>
-      <h2 id="contact-title">Вижте PartPulse върху вашите машини.</h2>
-      <p class="lede">Донесете един чертеж на машина и една реална заявка. Ще ви покажем частта, престоя и поръчката на един екран.</p>
-      <div class="email-block">
-        <span class="email-label">Пишете на</span>
-        <a class="email-link" href="mailto:s.kuytov@skuytov.eu">s.kuytov@skuytov.eu</a>
-        <div class="email-actions">
-          <button class="btn btn-ghost btn-sm" type="button" data-copy-email data-email="s.kuytov@skuytov.eu" data-copied="Копирано">Копирайте имейла</button>
-          <span class="copy-status" hidden aria-live="polite" data-original=""></span>
-        </div>
-        <p class="contact-response">Пишете на български или английски.</p>
-      </div>
-      <div class="bring-block">
-        <h3>Какво да донесете</h3>
-        <ul class="bring-list">
-          <li>Един чертеж или списък с части</li><li>Една реална заявка за покупка</li><li>Ролите, които искате да покриете</li>
-        </ul>
-      </div>
-    </div>
-    <form class="contact-form reveal" id="contact-form" action="#" method="post" data-email="s.kuytov@skuytov.eu" data-subject="Заявка за демонстрация на PartPulse">
-      <div class="field">
-        <label for="cf-name">Вашето име</label>
-        <input id="cf-name" name="name" type="text" autocomplete="name" required>
-      </div>
-      <div class="field">
-        <label for="cf-company">Фирма</label>
-        <input id="cf-company" name="company" type="text" autocomplete="organization">
-      </div>
-      <div class="field">
-        <label for="cf-email">Служебен имейл</label>
-        <input id="cf-email" name="email" type="email" autocomplete="email" required>
-      </div>
-      <div class="field">
-        <label for="cf-message">Какво искате да видите?</label>
-        <textarea id="cf-message" name="message" required></textarea>
-      </div>
-      <button class="btn btn-primary" type="submit">Отворете чернова на имейл <span class="arrow" aria-hidden="true">→</span></button>
-      <p class="form-note">Това отваря вашата имейл програма. Нищо не се изпраща от сайта.</p>
-    </form>
-  </div>
+<section class="section pp-activation" id="roi"><div class="wrap"><h2>Оценете потенциалния ефект.</h2><p>Илюстративен сценарий, не гаранция. Променете допусканията според вашите данни. Избягвайте двойно отчитане на икономиите. Не са включени разходите за вашия сървър и вътрешен труд.</p><form class="pp-inputs" data-lang="bg" data-pp-roi=""><label for="pp-hours">Престой (часа/месец)<input id="pp-hours" min="0" name="hours" required="" step="any" type="number" value="20"/></label><label for="pp-cost">Разход за час (EUR)<input id="pp-cost" min="0" name="cost" required="" step="any" type="number" value="1200"/></label><label for="pp-spend">Годишни разходи за части (EUR)<input id="pp-spend" min="0" name="spend" required="" step="any" type="number" value="150000"/></label><label for="pp-down">Допускане: намаление на престоя (%)<input id="pp-down" max="100" min="0" name="down" required="" step="any" type="number" value="10"/></label><label for="pp-parts">Допускане: намаление на разходите за части (%)<input id="pp-parts" max="100" min="0" name="parts" required="" step="any" type="number" value="5"/></label><label for="pp-setup">Внедряване (EUR)<input id="pp-setup" min="0" name="setup" required="" step="any" type="number" value="2000"/></label></form><output aria-live="polite" data-pp-result=""></output><noscript>Активирайте JavaScript за изчисленията.</noscript></div></section><section class="section pp-activation" id="pricing"><div class="wrap"><span class="eyebrow">Прозрачно лицензиране</span><h2>Един лиценз на завод. Неограничени потребители.</h2><div class="pp-grid"><article class="pp-card"><h3>PartPulse V3</h3><p class="pp-price">EUR 3,900<small> / завод / год.</small></p><p>Резервни части, дигитален близнак, 3D преглед и престои.</p><a class="btn btn-primary" href="#contact">Заявете демонстрация</a></article><article class="pp-card pp-featured"><h3>Factory Suite</h3><p class="pp-price">EUR 5,900<small> / завод / год.</small></p><p>V3 + Orders. Спестявате 1 200 EUR годишно.</p><a class="btn btn-primary" href="#contact">Заявете демонстрация</a></article><article class="pp-card"><h3>PartPulse Orders</h3><p class="pp-price">EUR 3,200<small> / завод / год.</small></p><p>Заявки, оферти, одобрения, доставки и външни ремонти.</p><a class="btn btn-primary" href="#contact">Заявете демонстрация</a></article></div><p>Включени обновявания и имейл поддръжка. Цените са без ДДС. Пакет внедряване: 2 000 EUR еднократно за инсталация, първоначален CSV импорт и един ден обучение. Попитайте за 25% пилотна отстъпка.</p></div></section>
+<section aria-labelledby="contact-title" class="section contact-section" id="contact">
+<div class="wrap contact-grid">
+<div class="contact-copy reveal">
+<span class="eyebrow">Следваща стъпка</span>
+<h2 id="contact-title">Вижте PartPulse върху вашите машини.</h2>
+<p class="lede">Донесете един чертеж на машина и една реална заявка. Ще ви покажем частта, престоя и поръчката на един екран.</p>
+<div class="email-block">
+<span class="email-label">Пишете на</span>
+<a class="email-link" href="mailto:s.kuytov@skuytov.eu">s.kuytov@skuytov.eu</a>
+<div class="email-actions">
+<button class="btn btn-ghost btn-sm" data-copied="Копирано" data-copy-email="" data-email="s.kuytov@skuytov.eu" type="button">Копирайте имейла</button>
+<span aria-live="polite" class="copy-status" data-original="" hidden=""></span>
+</div>
+<p class="contact-response">Пишете на български или английски.</p>
+</div>
+<div class="bring-block">
+<h3>Какво да донесете</h3>
+<ul class="bring-list">
+<li>Един чертеж или списък с части</li><li>Една реална заявка за покупка</li><li>Ролите, които искате да покриете</li>
+</ul>
+</div>
+</div>
+<form action="#" class="contact-form reveal" data-email="s.kuytov@skuytov.eu" data-subject="Заявка за демонстрация на PartPulse" id="contact-form" method="post">
+<div class="field">
+<label for="cf-name">Вашето име</label>
+<input autocomplete="name" id="cf-name" name="name" required="" type="text"/>
+</div>
+<div class="field">
+<label for="cf-company">Фирма</label>
+<input autocomplete="organization" id="cf-company" name="company" type="text"/>
+</div>
+<div class="field">
+<label for="cf-email">Служебен имейл</label>
+<input autocomplete="email" id="cf-email" name="email" required="" type="email"/>
+</div>
+<div class="field">
+<label for="cf-message">Какво искате да видите?</label>
+<textarea id="cf-message" name="message" required=""></textarea>
+</div>
+<button class="btn btn-primary" type="submit">Отворете чернова на имейл <span aria-hidden="true" class="arrow">→</span></button>
+<p class="form-note">Това отваря вашата имейл програма. Нищо не се изпраща от сайта.</p>
+</form>
+</div>
 </section>
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="brand" href="../" aria-label="Начало на PartPulse">
-          <img src="../assets/img/logo-mark.svg" alt="" width="28" height="22">
-          <span>PartPulse</span>
-        </a>
-        <p class="footer-tagline">Софтуер на собствен сървър за цеха.</p>
-        <p class="footer-built">Разработено в България (Европейски съюз).</p>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h3>Продукт</h3>
-          <ul>
-            <li><a href="#v3">V3</a></li><li><a href="#orders">Orders</a></li><li><a href="#twin">Дигитален двойник</a></li><li><a href="../training/?lang=bg">Обучение</a></li>
-          </ul>
-        </div><div class="footer-col">
-          <h3>Още</h3>
-          <ul>
-            <li><a href="#pricing">Цени</a></li><li><a href="#faq">Въпроси</a></li><li><a href="#contact">Контакт</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-legal">
-        <p>© 2026 PartPulse. Цените са без ДДС. Екранните снимки са с демонстрационни данни.</p>
-        <p>PartPulse (partpulse.eu) не е свързан с PartsPulse (partspulse.ai).</p>
-      </div>
-      <a class="back-to-top" href="#top">Нагоре ↑</a>
-    </div>
-  </div>
+<div class="wrap">
+<div class="footer-top">
+<div class="footer-brand">
+<a aria-label="Начало на PartPulse" class="brand" href="../">
+<img alt="" height="22" src="../assets/img/logo-mark.svg" width="28"/>
+<span>PartPulse</span>
+</a>
+<p class="footer-tagline">Софтуер на собствен сървър за цеха.</p>
+<p class="footer-built">Разработено в България (Европейски съюз).</p>
+</div>
+<div class="footer-cols">
+<div class="footer-col">
+<h3>Продукт</h3>
+<ul>
+<li><a href="#v3">V3</a></li><li><a href="#orders">Orders</a></li><li><a href="#twin">Дигитален двойник</a></li><li><a href="../training/?lang=bg">Обучение</a></li>
+</ul>
+</div><div class="footer-col">
+<h3>Още</h3>
+<ul>
+<li><a href="#pricing">Цени</a></li><li><a href="#faq">Въпроси</a></li><li><a href="#contact">Контакт</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<div class="footer-legal">
+<p>© 2026 PartPulse. Цените са без ДДС. Екранните снимки са с демонстрационни данни.</p>
+<p>PartPulse (partpulse.eu) не е свързан с PartsPulse (partspulse.ai).</p>
+</div>
+<a class="back-to-top" href="#top">Нагоре ↑</a>
+</div>
+</div>
 </footer>
-<script type="module" src="../assets/vendor/model-viewer.min.js"></script>
-<script src="../assets/js/app.js" defer></script>
-</body>
+<script src="../assets/vendor/model-viewer.min.js" type="module"></script>
+<script defer="" src="../assets/js/app.js"></script>
+<script defer="" src="../assets/js/activation.js?v=20261226"></script></body>
 </html>
