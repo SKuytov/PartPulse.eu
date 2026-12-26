@@ -1,0 +1,265 @@
+/* PartPulse.eu Makeover V2 — Executive Industrial Design Layer */
+:root {
+  --pp-navy: #0f243d;
+  --pp-navy-deep: #091729;
+  --pp-amber: #f59e0b;
+  --pp-amber-dark: #d97706;
+  --pp-teal: #0ea5a4;
+  --pp-surface-elevated: #ffffff;
+  --pp-border-strong: rgba(15, 36, 61, 0.14);
+  --pp-shadow-xl: 0 24px 60px -16px rgba(9, 23, 41, 0.22);
+}
+
+[data-theme="dark"] {
+  --pp-surface-elevated: #122033;
+  --pp-border-strong: rgba(255, 255, 255, 0.14);
+  --pp-shadow-xl: 0 24px 60px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* Pulsing Digital Twin Hotspots */
+@keyframes pp-hotspot-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  70% { box-shadow: 0 0 0 14px rgba(245, 158, 11, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+.hotspot[data-n="15"],
+.hotspot[data-n="17"],
+.hotspot[data-n="29"] {
+  animation: pp-hotspot-pulse 2.4s infinite;
+}
+
+/* Role-Based Executive Value Strip */
+.role-strip {
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--pp-border-strong);
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.role-card {
+  background: var(--pp-surface-elevated);
+  border: 1px solid var(--pp-border-strong);
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 8px 24px -12px rgba(9, 23, 41, 0.12);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--pp-amber);
+}
+
+.role-kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pp-amber-dark);
+  margin-bottom: 0.5rem;
+}
+
+.role-card h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.6rem;
+}
+
+.role-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
+/* Interactive ROI Payback Calculator */
+.roi-section {
+  padding: 4.5rem 0;
+}
+
+.roi-shell {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2rem;
+  background: var(--pp-surface-elevated);
+  border: 1px solid var(--pp-border-strong);
+  border-radius: 20px;
+  padding: 2.25rem;
+  box-shadow: var(--pp-shadow-xl);
+}
+
+.roi-control {
+  margin-bottom: 1.5rem;
+}
+
+.roi-control-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.roi-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--pp-amber-dark);
+  font-weight: 700;
+}
+
+.roi-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--pp-amber);
+  cursor: pointer;
+}
+
+.roi-result {
+  background: linear-gradient(155deg, var(--pp-navy) 0%, var(--pp-navy-deep) 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.roi-payback-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  width: fit-content;
+}
+
+.roi-big-number {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 1rem 0 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.roi-breakdown {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+}
+
+.roi-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 3-Tier Pricing Grid */
+.pricing-v2-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.price-card {
+  background: var(--pp-surface-elevated);
+  border: 1px solid var(--pp-border-strong);
+  border-radius: 18px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.price-card.is-featured {
+  border: 2px solid var(--pp-amber);
+  box-shadow: var(--pp-shadow-xl);
+  position: relative;
+}
+
+.price-badge {
+  position: absolute;
+  top: -13px;
+  right: 1.5rem;
+  background: var(--pp-amber);
+  color: #091729;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.price-amount {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0.75rem 0 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Launch Film Modal */
+.film-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 23, 41, 0.86);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 1000;
+}
+
+.film-modal.is-open {
+  display: flex;
+}
+
+.film-modal-inner {
+  width: min(960px, 100%);
+  background: #091729;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  position: relative;
+}
+
+.film-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  background: rgba(9, 23, 41, 0.75);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  font-size: 1.15rem;
+}
+
+.film-modal video {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+@media (max-width: 900px) {
+  .role-grid,
+  .roi-shell,
+  .pricing-v2-grid {
+    grid-template-columns: 1fr;
+  }
+}
